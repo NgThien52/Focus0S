@@ -3,186 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090d16" />
-  <title>FocusOS - Kỷ Luật & Deep Work</title>
+  <meta name="theme-color" content="#05070a" />
+  <title>FOCUS//OS — TACTICAL DISCIPLINE</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2305070a'/%3E%3Cpolygon points='256,36 456,146 456,366 256,476 56,366 56,146' fill='%230b101b' stroke='%2300f0ff' stroke-width='18'/%3E%3Cpolygon points='256,88 408,172 408,340 256,424 104,340 104,172' fill='none' stroke='%231e293b' stroke-width='8'/%3E%3Cpolygon points='274,125 170,275 248,275 232,388 344,232 264,232' fill='%2300f0ff'/%3E%3Cpolygon points='274,125 264,232 344,232' fill='%23ff5500'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #090d16;
-      --card: #111827;
-      --card-2: #1f2937;
-      --border: #2d3748;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --danger: #ef4444;
-      --warn: #f59e0b;
-      --success: #10b981;
-      --purple: #a855f7;
+      --bg: #05070a;
+      --grid-line: rgba(0, 240, 255, 0.04);
+      --panel: #0b0f17;
+      --panel-2: #121826;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #f8fafc;
+      --muted: #64748b;
+      --cyan: #00f0ff;
+      --cyan-dim: rgba(0, 240, 255, 0.12);
+      --orange: #ff5500;
+      --orange-dim: rgba(255, 85, 0, 0.14);
+      --red: #ff1e42;
+      --red-dim: rgba(255, 30, 66, 0.16);
+      --green: #00ff88;
+      --green-dim: rgba(0, 255, 136, 0.12);
+      --purple: #b829ff;
+      --purple-dim: rgba(184, 41, 255, 0.14);
+      --font-mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
+      --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 84px;
+      line-height: 1.45;
+      padding-bottom: 86px;
       overflow-x: hidden;
     }
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
-    
-    /* Header */
+
+    .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+
+    /* Chamfered Tactical Panels */
+    .tac-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      position: relative;
+      padding: 14px;
+      margin-bottom: 14px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+    .tac-box::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 14px; height: 14px;
+      background: linear-gradient(225deg, var(--cyan) 45%, transparent 46%);
+      opacity: 0.75;
+    }
+    .tac-box.warn-border { border-left-color: var(--orange); }
+    .tac-box.warn-border::after { background: linear-gradient(225deg, var(--orange) 45%, transparent 46%); }
+    .tac-box.danger-border { border-left-color: var(--red); background: #13070b; }
+    .tac-box.danger-border::after { background: linear-gradient(225deg, var(--red) 45%, transparent 46%); }
+
+    /* Header HUD */
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      background: rgba(5, 7, 10, 0.94);
+      border-bottom: 1px solid var(--border-hi);
       position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.3px; }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-weight: 900; font-size: 1.05rem;
+      letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    .brand svg { width: 26px; height: 26px; filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.5)); }
     .bio-badge {
-      font-size: 0.72rem; background: rgba(56, 189, 248, 0.15); color: var(--accent);
-      padding: 3px 8px; border-radius: 99px; border: 1px solid rgba(56, 189, 248, 0.3);
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      background: var(--cyan-dim); color: var(--cyan);
+      padding: 3px 8px; border: 1px solid rgba(0, 240, 255, 0.4);
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
     }
-    .sync-dot {
-      width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--muted);
+    .sync-status {
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+      text-transform: uppercase;
     }
-    .sync-dot.ok { background: var(--success); box-shadow: 0 0 8px var(--success); }
-    .sync-dot.err { background: var(--danger); }
+    .sync-led {
+      width: 10px; height: 10px; background: var(--muted);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+    .sync-led.ok { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .sync-led.err { background: var(--red); box-shadow: 0 0 10px var(--red); }
 
-    /* Cards */
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 14px;
-    }
-    .card-title {
-      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px;
-      color: var(--muted); font-weight: 700; margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center;
+    /* Section Title */
+    .sec-hdr {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 1px; color: var(--cyan);
+      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px dashed var(--border-hi); padding-bottom: 6px;
     }
 
-    /* Entertainment Bank Banner */
-    .bank-box {
-      display: flex; justify-content: space-between; align-items: center;
-      background: linear-gradient(135deg, #111827 0%, #172033 100%);
-      border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    /* Energy Bank */
+    .bank-flex { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .bank-val {
+      font-family: var(--font-mono); font-size: 1.8rem; font-weight: 900;
+      letter-spacing: -0.5px; line-height: 1.1;
     }
-    .bank-box.debt {
-      border-color: var(--danger);
-      background: linear-gradient(135deg, #220b0b 0%, #111827 100%);
-    }
-    .bank-val { font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .bank-val.pos { color: var(--success); }
-    .bank-val.neg { color: var(--danger); }
+    .bank-val.pos { color: var(--green); text-shadow: 0 0 12px rgba(0, 255, 136, 0.35); }
+    .bank-val.neg { color: var(--red); text-shadow: 0 0 12px rgba(255, 30, 66, 0.5); }
 
-    /* Timer Section */
+    /* Mode Tabs */
     .mode-switch {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: var(--bg); padding: 4px; border-radius: 10px; margin-bottom: 12px;
+      margin-bottom: 12px;
     }
     .mode-btn {
-      border: none; background: transparent; color: var(--muted);
-      padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px; font-family: var(--font-mono); font-weight: 700; font-size: 0.78rem;
+      text-transform: uppercase; cursor: pointer; transition: 0.15s;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
     }
-    .mode-btn.active { background: var(--card-2); color: var(--text); }
+    .mode-btn.active {
+      background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan);
+    }
 
+    /* Category Grid */
     .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .cat-btn {
-      background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 10px; border-radius: 10px; text-align: left; cursor: pointer; transition: 0.15s;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+      padding: 10px; text-align: left; cursor: pointer; position: relative; transition: 0.15s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
     }
-    .cat-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.1); }
-    .cat-btn[data-energy="high"].active { border-color: var(--danger); background: rgba(239, 68, 68, 0.12); }
-    .cat-btn[data-energy="craft"].active { border-color: var(--warn); background: rgba(245, 158, 11, 0.12); }
-    .cat-btn[data-energy="low"].active { border-color: var(--success); background: rgba(16, 185, 129, 0.12); }
-    .cat-btn[data-energy="leisure"].active { border-color: var(--purple); background: rgba(168, 85, 247, 0.12); }
-    .cat-name { font-weight: 700; font-size: 0.88rem; display: block; }
-    .cat-tag { font-size: 0.72rem; color: var(--muted); }
+    .cat-btn .cat-name {
+      font-family: var(--font-mono); font-weight: 800; font-size: 0.82rem;
+      text-transform: uppercase; display: block; margin-bottom: 2px;
+    }
+    .cat-btn .cat-tag { font-size: 0.7rem; color: var(--muted); display: block; }
 
+    .cat-btn[data-energy="high"].active { border-color: var(--red); background: var(--red-dim); }
+    .cat-btn[data-energy="high"].active .cat-name { color: #ff6b81; }
+
+    .cat-btn[data-energy="craft"].active { border-color: var(--orange); background: var(--orange-dim); }
+    .cat-btn[data-energy="craft"].active .cat-name { color: #ff9f43; }
+
+    .cat-btn[data-energy="low"].active { border-color: var(--green); background: var(--green-dim); }
+    .cat-btn[data-energy="low"].active .cat-name { color: var(--green); }
+
+    .cat-btn[data-energy="leisure"].active { border-color: var(--purple); background: var(--purple-dim); }
+    .cat-btn[data-energy="leisure"].active .cat-name { color: #d980fa; }
+
+    /* Presets */
     .preset-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
     .preset-chip {
-      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
-      padding: 5px 11px; border-radius: 99px; font-size: 0.78rem; cursor: pointer;
+      background: var(--bg); border: 1px solid var(--border-hi); color: var(--muted);
+      padding: 5px 12px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      cursor: pointer;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
     }
-    .preset-chip.active { background: var(--accent); color: #000; font-weight: 700; border-color: var(--accent); }
+    .preset-chip.active {
+      background: var(--cyan); color: #020617; border-color: var(--cyan);
+    }
 
+    /* Main HUD Timer */
+    .timer-hud {
+      background: #030508;
+      border: 1px solid var(--border-hi);
+      padding: 14px 10px;
+      margin: 10px 0 12px;
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.06);
+    }
+    .timer-hud::before {
+      content: "SYS.CHRONO // ACTIVE_MODULE";
+      display: block; font-family: var(--font-mono); font-size: 0.65rem;
+      color: var(--muted); letter-spacing: 2px; margin-bottom: 4px;
+    }
     .timer-display {
-      text-align: center; font-size: 3.6rem; font-weight: 800;
-      font-variant-numeric: tabular-nums; letter-spacing: 2px;
-      margin: 10px 0; color: var(--text);
+      font-family: var(--font-mono); font-size: 3.7rem; font-weight: 900;
+      letter-spacing: 3px; color: var(--cyan);
+      text-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+      line-height: 1.05;
     }
-    .timer-note {
-      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 12px;
+    .timer-display.running {
+      color: var(--green);
+      text-shadow: 0 0 20px rgba(0, 255, 136, 0.45);
     }
-    .ctrl-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
-    .btn {
-      border: none; border-radius: 10px; padding: 12px 14px; font-weight: 700;
-      font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-primary { background: var(--accent); color: #05101a; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-warn { background: var(--warn); color: #000; }
-    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
 
-    /* Top 3 Goals */
+    /* Inputs & Buttons */
+    .tac-input {
+      width: 100%; background: #030508; border: 1px solid var(--border-hi);
+      color: var(--text); padding: 10px 12px; font-family: var(--font-sans);
+      font-size: 0.88rem; margin-bottom: 10px; outline: none;
+    }
+    .tac-input:focus { border-color: var(--cyan); box-shadow: 0 0 8px rgba(0, 240, 255, 0.25); }
+
+    .ctrl-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; }
+    .btn {
+      border: none; padding: 12px 14px; font-family: var(--font-mono);
+      font-weight: 800; font-size: 0.86rem; text-transform: uppercase;
+      letter-spacing: 0.8px; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; transition: 0.15s;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-cyan { background: var(--cyan); color: #020617; }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-dark { background: var(--panel-2); color: var(--text); border: 1px solid var(--border-hi); }
+    .btn-sm { padding: 7px 11px; font-size: 0.74rem; }
+
+    /* Top 3 Objectives */
     .goal-input-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .goal-input-row .tac-input { margin-bottom: 0; }
     .goal-item {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 10px; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 9px; margin-bottom: 6px; gap: 8px;
+      padding: 9px 10px; background: var(--panel-2); border-left: 3px solid var(--cyan);
+      margin-bottom: 6px; gap: 8px;
     }
-    .goal-item.done span { text-decoration: line-through; color: var(--muted); }
-    .goal-left { display: flex; align-items: center; gap: 8px; flex: 1; cursor: pointer; }
+    .goal-item.done { border-left-color: var(--muted); opacity: 0.55; }
+    .goal-item.done span { text-decoration: line-through; }
+    .goal-left { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; font-size: 0.88rem; }
+    .goal-chk {
+      width: 16px; height: 16px; border: 1px solid var(--cyan);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan);
+    }
 
-    /* Stats Bars */
+    /* Stats */
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-box { background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); text-align: center; }
-    .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
-    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+    .stat-box {
+      background: #030508; padding: 10px 8px; border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan); text-align: center;
+    }
+    .stat-num { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 900; color: var(--cyan); }
+    .stat-lbl { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
 
-    .bar-row { margin-bottom: 8px; }
-    .bar-lbl { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px; }
-    .bar-track { height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s; }
+    .bar-row { margin-bottom: 9px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.76rem; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: #030508; border: 1px solid var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), #0088ff); transition: width 0.3s; }
 
-    /* Logs */
     .log-item {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.84rem;
+      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.83rem;
     }
     .log-item:last-child { border-bottom: none; }
 
-    /* Forms in Settings */
+    /* Form Labels */
     .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-    .form-control {
-      width: 100%; background: var(--bg); border: 1px solid var(--border);
-      color: var(--text); padding: 9px 11px; border-radius: 9px; font-size: 0.9rem;
+    .form-group label {
+      display: block; font-family: var(--font-mono); font-size: 0.74rem;
+      color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 700;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* Bottom Nav */
+    /* Bottom Tactical Nav */
     .nav-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 0; z-index: 60;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(5, 7, 10, 0.96);
+      border-top: 1px solid var(--border-hi);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      z-index: 60; backdrop-filter: blur(8px);
     }
     .nav-btn {
-      background: transparent; border: none; color: var(--muted);
-      font-size: 0.72rem; font-weight: 600; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; padding: 4px; cursor: pointer;
+      background: transparent; border: none; border-top: 2px solid transparent;
+      color: var(--muted); font-family: var(--font-mono);
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 4px; cursor: pointer;
     }
-    .nav-btn.active { color: var(--accent); }
-    .nav-icon { font-size: 1.2rem; }
+    .nav-btn.active {
+      color: var(--cyan); border-top-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.1) 0%, transparent 100%);
+    }
+    .nav-icon { font-size: 1.15rem; }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* Red Alert Overlay when Debt Exceeds */
+    /* Debt Warning */
     .alert-banner {
-      background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger);
-      color: #fca5a5; padding: 10px 12px; border-radius: 10px;
-      font-size: 0.83rem; margin-bottom: 12px; display: none;
+      background: var(--red-dim); border: 1px solid var(--red); border-left: 4px solid var(--red);
+      color: #ff8fa3; padding: 10px 12px; font-size: 0.82rem; margin-bottom: 12px; display: none;
     }
     .alert-banner.show { display: block; }
   </style>
@@ -191,230 +303,246 @@
 
 <header>
   <div class="brand">
-    <span>⚡ FocusOS</span>
-    <span class="bio-badge" id="bioDateBadge">Ngày: --/--</span>
+    <!-- Custom Tactical Shield & Bolt SVG Logo -->
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="256,28 464,142 464,370 256,484 48,370 48,142" fill="#0b101b" stroke="#00f0ff" stroke-width="22"/>
+      <polygon points="274,118 164,274 246,274 230,394 348,230 264,230" fill="#00f0ff"/>
+      <polygon points="274,118 264,230 348,230" fill="#ff5500"/>
+    </svg>
+    <span>FOCUS<span style="color:var(--cyan);">//</span>OS</span>
+    <span class="bio-badge" id="bioDateBadge">DAY --/--</span>
   </div>
-  <div style="display:flex; align-items:center; gap:8px;">
-    <span style="font-size:0.75rem; color:var(--muted);" id="syncLabel">Local</span>
-    <span class="sync-dot" id="syncDot" title="Trạng thái đồng bộ Firebase"></span>
+  <div class="sync-status">
+    <span id="syncLabel">LOCAL</span>
+    <span class="sync-led" id="syncDot" title="Firebase Sync Status"></span>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- Cảnh báo âm quỹ giải trí -->
+  <!-- Cảnh báo vi phạm kỷ luật -->
   <div class="alert-banner" id="debtAlert">
-    ⚠️ <strong>CẢNH BÁO KỶ LUẬT:</strong> Bạn đang dùng lố quỹ giải trí! Hãy tắt mạng xã hội/game ngay và cày một phiên <strong>High Focus</strong> để gỡ nợ.
+    <strong>[!] CẢNH BÁO ÂM QUỸ NĂNG LƯỢNG:</strong> Bạn đã dùng vượt hạn mức giải trí cho phép. Ngắt kết nối MXH/Game ngay và hoàn thành một phiên <strong>HIGH FOCUS</strong> để gỡ nợ.
   </div>
 
-  <!-- TAB 1: FOCUS TIMER -->
+  <!-- TAB 1: COMMAND CENTER / TIMER -->
   <div id="tab-timer" class="tab-pane active">
-    <!-- Quỹ giải trí -->
-    <div class="bank-box" id="bankBox">
-      <div>
-        <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">🎮 QUỸ GIẢI TRÍ KHẢ DỤNG</div>
-        <div style="font-size:0.74rem; color:var(--muted);" id="bankRuleText">Làm 45p High Focus = +15p chơi</div>
-      </div>
-      <div style="text-align:right;">
-        <div class="bank-val pos" id="bankMinutes">30 phút</div>
-        <div style="font-size:0.72rem; color:var(--muted);" id="streakText">🔥 Chuỗi kỷ luật: 0 ngày</div>
+    <!-- Quỹ năng lượng giải trí -->
+    <div class="tac-box" id="bankBox">
+      <div class="bank-flex">
+        <div>
+          <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--cyan); font-weight:800; letter-spacing:0.6px;">
+            ⚡ QUỸ GIẢI TRÍ KHẢ DỤNG
+          </div>
+          <div style="font-size:0.74rem; color:var(--muted); margin-top:2px;" id="bankRuleText">
+            45p High Focus = +15p Giải trí
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="bank-val pos" id="bankMinutes">30m</div>
+          <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--orange); font-weight:700;" id="streakText">
+            STREAK: 0 NGÀY
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Bộ đếm chính -->
-    <div class="card">
+    <!-- Bộ đếm chiến thuật -->
+    <div class="tac-box">
+      <div class="sec-hdr">
+        <span>// BỘ ĐIỀU KHIỂN THỜI GIAN</span>
+        <span style="color:var(--muted); font-size:0.7rem;">MODE SELECT</span>
+      </div>
+
       <div class="mode-switch">
-        <button class="mode-btn active" id="modePomoBtn" onclick="setTimerMode('pomodoro')">⏳ Pomodoro (Đếm ngược)</button>
-        <button class="mode-btn" id="modeStopBtn" onclick="setTimerMode('stopwatch')">⏱️ Stopwatch (Đếm xuôi)</button>
+        <button class="mode-btn active" id="modePomoBtn" onclick="setTimerMode('pomodoro')">[ ĐẾM NGƯỢC ]</button>
+        <button class="mode-btn" id="modeStopBtn" onclick="setTimerMode('stopwatch')">[ ĐẾM XUÔI ]</button>
       </div>
 
       <div class="cat-grid" id="categoryGrid">
         <button class="cat-btn active" data-cat="IELTS 7.0" data-energy="high" onclick="selectCategory(this)">
-          <span class="cat-name">🔴 Học IELTS 7.0</span>
-          <span class="cat-tag">High Focus • Cộng quỹ thưởng</span>
+          <span class="cat-name">▪ IELTS 7.0</span>
+          <span class="cat-tag">HIGH FOCUS • +QUỸ THƯỞNG</span>
         </button>
         <button class="cat-btn" data-cat="Đồ án & PLC/MOS" data-energy="high" onclick="selectCategory(this)">
-          <span class="cat-name">🔴 Đồ án / PLC / MOS</span>
-          <span class="cat-tag">High Focus • Cộng quỹ thưởng</span>
+          <span class="cat-name">▪ ĐỒ ÁN / PLC / MOS</span>
+          <span class="cat-tag">HIGH FOCUS • +QUỸ THƯỞNG</span>
         </button>
         <button class="cat-btn" data-cat="Xưởng NTT Store" data-energy="craft" onclick="selectCategory(this)">
-          <span class="cat-name">🟡 Xưởng NTT Store</span>
-          <span class="cat-tag">Kỹ thuật • Tính giờ công xưởng</span>
+          <span class="cat-name">▪ XƯỞNG NTT STORE</span>
+          <span class="cat-tag">KỸ THUẬT • GIỜ CÔNG XƯỞNG</span>
         </button>
         <button class="cat-btn" data-cat="Việc vặt & Sổ sách" data-energy="low" onclick="selectCategory(this)">
-          <span class="cat-name">🟢 Việc vặt / Nhập liệu</span>
-          <span class="cat-tag">Low Energy • Duy trì nhịp độ</span>
+          <span class="cat-name">▪ VIỆC VẶT / SỔ SÁCH</span>
+          <span class="cat-tag">LOW ENERGY • VẬN HÀNH</span>
         </button>
         <button class="cat-btn" style="grid-column: span 2;" data-cat="Giải trí / MXH / Game" data-energy="leisure" onclick="selectCategory(this)">
-          <span class="cat-name">🟣 Xả hơi (Lướt MXH / Chơi Game)</span>
-          <span class="cat-tag">Trừ trực tiếp vào Quỹ giải trí theo từng phút</span>
+          <span class="cat-name">▪ XẢ HƠI (MXH / GAME / GIẢI TRÍ)</span>
+          <span class="cat-tag">TRỪ TRỰC TIẾP VÀO QUỸ GIẢI TRÍ THEO TỪNG PHÚT</span>
         </button>
       </div>
 
       <div class="preset-row" id="presetRow">
-        <button class="preset-chip" onclick="setPreset(25)">25p</button>
-        <button class="preset-chip active" onclick="setPreset(45)">45p</button>
-        <button class="preset-chip" onclick="setPreset(60)">60p</button>
-        <button class="preset-chip" onclick="setPreset(90)">90p</button>
-        <button class="preset-chip" onclick="setPreset(15)">15p (Xả hơi)</button>
+        <button class="preset-chip" onclick="setPreset(25)">25M</button>
+        <button class="preset-chip active" onclick="setPreset(45)">45M</button>
+        <button class="preset-chip" onclick="setPreset(60)">60M</button>
+        <button class="preset-chip" onclick="setPreset(90)">90M</button>
+        <button class="preset-chip" onclick="setPreset(15)">15M (XẢ HƠI)</button>
       </div>
 
-      <div class="timer-display" id="timerDisplay">45:00</div>
+      <div class="timer-hud">
+        <div class="timer-display" id="timerDisplay">45:00</div>
+      </div>
 
-      <input type="text" class="timer-note" id="sessionNote" placeholder="Ghi chú phiên làm việc (VD: Writing Task 2, Hàn pack 5S2P...)"/>
+      <input type="text" class="tac-input" id="sessionNote" placeholder="NHẬP NHIỆM VỤ CỤ THỂ (VD: Writing Task 2, Hàn pack 5S2P...)"/>
 
       <div class="ctrl-row">
-        <button class="btn btn-primary" id="startPauseBtn" onclick="toggleTimer()">▶ BẮT ĐẦU</button>
-        <button class="btn btn-ghost" id="finishBtn" onclick="finishSession(false)">⏹ Lưu & Kết thúc</button>
+        <button class="btn btn-cyan" id="startPauseBtn" onclick="toggleTimer()">▶ KHỞI CHẠY</button>
+        <button class="btn btn-dark" id="finishBtn" onclick="finishSession(false)">■ LƯU PHIÊN</button>
       </div>
     </div>
 
-    <!-- Top 3 Mục tiêu trong ngày -->
-    <div class="card">
-      <div class="card-title">
-        <span>🎯 TOP 3 MỤC TIÊU SINH HỌC HÔM NAY</span>
+    <!-- Top 3 Nhiệm vụ cốt lõi -->
+    <div class="tac-box warn-border">
+      <div class="sec-hdr" style="color:var(--orange);">
+        <span>// MỤC TIÊU CỐT LÕI TRONG NGÀY</span>
         <span id="goalCount">0/3</span>
       </div>
       <div class="goal-input-row">
-        <input type="text" class="form-control" id="newGoalInput" placeholder="Thêm việc quan trọng nhất (tối đa 3)..." onkeypress="if(event.key==='Enter') addGoal()"/>
-        <button class="btn btn-primary btn-sm" onclick="addGoal()">+ Thêm</button>
+        <input type="text" class="tac-input" id="newGoalInput" placeholder="Thêm nhiệm vụ trọng tâm (Tối đa 3)..." onkeypress="if(event.key==='Enter') addGoal()"/>
+        <button class="btn btn-orange btn-sm" onclick="addGoal()">+ THÊM</button>
       </div>
       <div id="goalList"></div>
     </div>
   </div>
 
-  <!-- TAB 2: THỐNG KÊ & GIỜ CÔNG XƯỞNG -->
+  <!-- TAB 2: ANALYTICS & WORKSHOP HOURS -->
   <div id="tab-stats" class="tab-pane">
-    <div class="card">
-      <div class="card-title">
-        <span>📊 HIỆU SUẤT NGÀY SINH HỌC HÔM NAY</span>
-        <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 Xuất CSV</button>
+    <div class="tac-box">
+      <div class="sec-hdr">
+        <span>// BÁO CÁO HIỆU SUẤT NGÀY SINH HỌC</span>
+        <button class="btn btn-dark btn-sm" onclick="exportCSV()">XUẤT CSV</button>
       </div>
       <div class="stat-grid">
         <div class="stat-box">
           <div class="stat-num" id="statHighFocus">0h 00p</div>
-          <div class="stat-lbl">High Focus (Học)</div>
+          <div class="stat-lbl">High Focus</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-num" style="color:var(--warn);" id="statCraft">0h 00p</div>
-          <div class="stat-lbl">Giờ công NTT Store</div>
+        <div class="stat-box" style="border-top-color:var(--orange);">
+          <div class="stat-num" style="color:var(--orange);" id="statCraft">0h 00p</div>
+          <div class="stat-lbl">NTT Store</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" style="border-top-color:var(--purple);">
           <div class="stat-num" style="color:var(--purple);" id="statLeisure">0p</div>
-          <div class="stat-lbl">Đã giải trí</div>
+          <div class="stat-lbl">Giải trí</div>
         </div>
       </div>
 
       <div id="categoryBars"></div>
     </div>
 
-    <!-- Thống kê 7 ngày & Giờ công tháng -->
-    <div class="card">
-      <div class="card-title"><span>🏭 TỔNG HỢP 7 NGÀY & NHÂN CÔNG XƯỞNG</span></div>
+    <div class="tac-box warn-border">
+      <div class="sec-hdr" style="color:var(--orange);"><span>// TỔNG HỢP 7 NGÀY & GIỜ CÔNG XƯỞNG</span></div>
       <div class="stat-grid" style="grid-template-columns: 1fr 1fr;">
         <div class="stat-box">
-          <div class="stat-num" id="weekFocusTotal">0.0 giờ</div>
-          <div class="stat-lbl">Tổng học & đồ án (7 ngày)</div>
+          <div class="stat-num" id="weekFocusTotal">0.0h</div>
+          <div class="stat-lbl">Học & Đồ án (7 ngày)</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-num" style="color:var(--warn);" id="monthWorkshopHours">0.0 giờ</div>
-          <div class="stat-lbl">Giờ làm NTT Store (Tháng này)</div>
+        <div class="stat-box" style="border-top-color:var(--orange);">
+          <div class="stat-num" style="color:var(--orange);" id="monthWorkshopHours">0.0h</div>
+          <div class="stat-lbl">Công Xưởng (Tháng này)</div>
         </div>
       </div>
-      <div style="font-size:0.78rem; color:var(--muted);">
-        * Mẹo: Dùng số giờ làm NTT Store tháng này chia cho lợi nhuận ròng để biết chính xác lương theo giờ của xưởng pin.
+      <div style="font-size:0.75rem; color:var(--muted); font-family:var(--font-mono);">
+        &gt; TIP: Lấy lợi nhuận ròng tháng chia cho tổng giờ công xưởng để định giá sức lao động thực tế.
       </div>
     </div>
 
-    <!-- Lịch sử phiên làm việc -->
-    <div class="card">
-      <div class="card-title"><span>🕒 NHẬT KÝ PHIÊN GẦN ĐÂY</span></div>
+    <div class="tac-box">
+      <div class="sec-hdr"><span>// NHẬT KÝ HOẠT ĐỘNG HÔM NAY</span></div>
       <div id="sessionLogs"></div>
     </div>
   </div>
 
-  <!-- TAB 3: NHỊP SINH HỌC & GIẤC NGỦ -->
+  <!-- TAB 3: BIORHYTHM & SLEEP -->
   <div id="tab-sleep" class="tab-pane">
-    <div class="card">
-      <div class="card-title"><span>🌙 THEO DÕI GIẤC NGỦ & NHỊP THỨC KHUYA</span></div>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
-        Ghi nhận giờ đi ngủ thực tế (kể cả 1h–3h sáng) để kiểm soát sức khỏe và độ tỉnh táo khi học IELTS / làm PLC.
+    <div class="tac-box">
+      <div class="sec-hdr"><span>// ĐỒNG HỒ SINH HỌC & PHỤC HỒI</span></div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">
+        Ghi nhận thời gian nghỉ ngơi thực tế (kể cả ca đêm 01:00–03:00 sáng) để kiểm soát phong độ trí não.
       </p>
       <div class="grid-2 form-group">
         <div>
           <label>Giờ đi ngủ (VD: 01:30)</label>
-          <input type="time" class="form-control" id="sleepTimeInput" value="01:30"/>
+          <input type="time" class="tac-input" id="sleepTimeInput" value="01:30"/>
         </div>
         <div>
           <label>Giờ thức dậy (VD: 08:00)</label>
-          <input type="time" class="form-control" id="wakeTimeInput" value="08:00"/>
+          <input type="time" class="tac-input" id="wakeTimeInput" value="08:00"/>
         </div>
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="logSleep()">💾 Lưu Giấc Ngủ Ngày Sinh Học Này</button>
+      <button class="btn btn-cyan" style="width:100%;" onclick="logSleep()">LƯU DỮ LIỆU GIẤC NGỦ</button>
     </div>
 
-    <div class="card">
-      <div class="card-title"><span>📅 LỊCH SỬ GIẤC NGỦ 7 NGÀY QUA</span></div>
+    <div class="tac-box">
+      <div class="sec-hdr"><span>// LỊCH SỬ NGỦ 7 NGÀY QUA</span></div>
       <div id="sleepLogs"></div>
     </div>
   </div>
 
-  <!-- TAB 4: CÀI ĐẶT TÙY CHỈNH & FIREBASE -->
+  <!-- TAB 4: SYSTEM CONFIG & CLOUD -->
   <div id="tab-settings" class="tab-pane">
-    <div class="card">
-      <div class="card-title"><span>⚙️ TÙY CHỈNH KỶ LUẬT & TỶ LỆ THƯỞNG PHẠT</span></div>
+    <div class="tac-box">
+      <div class="sec-hdr"><span>// THÔNG SỐ KỶ LUẬT HỆ THỐNG</span></div>
       <div class="grid-2 form-group">
         <div>
           <label>Mốc Reset Ngày Mới (Giờ sáng)</label>
-          <input type="number" class="form-control" id="cfgResetHour" min="0" max="12" value="5"/>
+          <input type="number" class="tac-input" id="cfgResetHour" min="0" max="12" value="5"/>
         </div>
         <div>
-          <label>Quỹ giải trí cơ bản mỗi ngày (Phút)</label>
-          <input type="number" class="form-control" id="cfgBaseLeisure" min="0" max="300" value="30"/>
+          <label>Quỹ giải trí cơ bản/ngày (Phút)</label>
+          <input type="number" class="tac-input" id="cfgBaseLeisure" min="0" max="300" value="30"/>
         </div>
       </div>
       <div class="grid-2 form-group">
         <div>
-          <label>Số phút High Focus để nhận thưởng</label>
-          <input type="number" class="form-control" id="cfgEarnWorkMin" min="5" max="180" value="45"/>
+          <label>Phút High Focus nhận thưởng</label>
+          <input type="number" class="tac-input" id="cfgEarnWorkMin" min="5" max="180" value="45"/>
         </div>
         <div>
-          <label>Số phút giải trí được thưởng thêm</label>
-          <input type="number" class="form-control" id="cfgEarnRewardMin" min="1" max="120" value="15"/>
+          <label>Phút giải trí thưởng thêm</label>
+          <input type="number" class="tac-input" id="cfgEarnRewardMin" min="1" max="120" value="15"/>
         </div>
       </div>
       <div class="form-group">
-        <label>Mục tiêu High Focus tối thiểu/ngày để giữ Streak (Phút)</label>
-        <input type="number" class="form-control" id="cfgStreakTarget" min="15" max="600" value="90"/>
+        <label>Mục tiêu High Focus giữ Streak/ngày (Phút)</label>
+        <input type="number" class="tac-input" id="cfgStreakTarget" min="15" max="600" value="90"/>
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="saveSettings()">💾 Lưu Cấu Hình Kỷ Luật</button>
+      <button class="btn btn-cyan" style="width:100%;" onclick="saveSettings()">CẬP NHẬT THÔNG SỐ</button>
     </div>
 
-    <div class="card">
-      <div class="card-title"><span>☁️ ĐỒNG BỘ FIREBASE REALTIME DATABASE</span></div>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
-        Dán URL Firebase Realtime Database của bạn (có thể dùng chung URL của NTT Store, app tự lưu vào nhánh riêng <code>/discipline_tracker</code>).
-      </p>
+    <div class="tac-box warn-border">
+      <div class="sec-hdr" style="color:var(--orange);"><span>// KẾT NỐI ĐÁM MÂY FIREBASE</span></div>
       <div class="form-group">
-        <label>Firebase Database URL</label>
-        <input type="url" class="form-control" id="cfgFirebaseUrl" placeholder="https://ten-project-default-rtdb.firebaseio.com"/>
+        <label>Firebase Realtime Database URL</label>
+        <input type="url" class="tac-input" id="cfgFirebaseUrl" placeholder="https://ntt-store-44e54-default-rtdb.asia-southeast1.firebasedatabase.app"/>
       </div>
       <div class="form-group">
-        <label>Mã bảo mật cá nhân (User Key / Secret Path)</label>
-        <input type="text" class="form-control" id="cfgUserKey" placeholder="VD: ngthien52_private"/>
+        <label>Mã bảo mật cá nhân (User Key)</label>
+        <input type="text" class="tac-input" id="cfgUserKey" placeholder="ngthien52"/>
       </div>
       <div class="grid-2">
-        <button class="btn btn-primary" onclick="saveFirebaseConfig()">🔗 Kết Nối & Đồng Bộ</button>
-        <button class="btn btn-ghost" onclick="pullFromFirebase()">⬇️ Tải Dữ Liệu Về</button>
+        <button class="btn btn-orange" onclick="saveFirebaseConfig()">ĐỒNG BỘ LÊN</button>
+        <button class="btn btn-dark" onclick="pullFromFirebase()">TẢI DỮ LIỆU VỀ</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title"><span>🛡️ SAO LƯU & KHÔI PHỤC JSON</span></div>
+    <div class="tac-box">
+      <div class="sec-hdr"><span>// SAO LƯU CỤC BỘ (JSON)</span></div>
       <div class="grid-2">
-        <button class="btn btn-ghost" onclick="backupJSON()">📤 Tải File Backup</button>
-        <label class="btn btn-ghost" style="cursor:pointer;">
-          📥 Nhập File Backup
+        <button class="btn btn-dark" onclick="backupJSON()">XUẤT FILE BACKUP</button>
+        <label class="btn btn-dark" style="cursor:pointer;">
+          NẠP FILE BACKUP
           <input type="file" accept=".json" style="display:none;" onchange="restoreJSON(event)"/>
         </label>
       </div>
@@ -423,24 +551,23 @@
 
 </div>
 
-<!-- Bottom Navigation -->
+<!-- Tactical Bottom Navigation -->
 <nav class="nav-bar">
   <button class="nav-btn active" onclick="switchTab('timer', this)">
-    <span class="nav-icon">⏱️</span><span>Tập Trung</span>
+    <span class="nav-icon">⚡</span><span>TẬP TRUNG</span>
   </button>
   <button class="nav-btn" onclick="switchTab('stats', this)">
-    <span class="nav-icon">📊</span><span>Thống Kê</span>
+    <span class="nav-icon">📊</span><span>THỐNG KÊ</span>
   </button>
   <button class="nav-btn" onclick="switchTab('sleep', this)">
-    <span class="nav-icon">🌙</span><span>Giấc Ngủ</span>
+    <span class="nav-icon">🔋</span><span>SINH HỌC</span>
   </button>
   <button class="nav-btn" onclick="switchTab('settings', this)">
-    <span class="nav-icon">⚙️</span><span>Cài Đặt</span>
+    <span class="nav-icon">⚙️</span><span>HỆ THỐNG</span>
   </button>
 </nav>
 
 <script>
-  // ====== STATE & DEFAULT CONFIG ======
   const STORAGE_KEY = 'focus_os_v1_data';
   let appData = {
     settings: {
@@ -452,30 +579,25 @@
       firebaseUrl: '',
       userKey: 'ngthien52'
     },
-    days: {}, // { '2026-12-12': { goals: [], sessions: [], sleep: null, bonusLeisure: 0, usedLeisure: 0, carryDebt: 0 } }
+    days: {},
     lastUpdated: 0
   };
 
   let timerState = {
-    mode: 'pomodoro', // 'pomodoro' | 'stopwatch'
+    mode: 'pomodoro',
     category: 'IELTS 7.0',
-    energy: 'high', // 'high' | 'craft' | 'low' | 'leisure'
+    energy: 'high',
     presetMinutes: 45,
     remainingSec: 45 * 60,
     elapsedSec: 0,
     running: false,
-    intervalId: null,
-    startTimeStamp: null
+    intervalId: null
   };
 
-  // ====== BIOLOGICAL DAY HELPER (RESET AT 05:00 AM) ======
   function getBioDateKey(dateObj = new Date()) {
     const resetH = Number(appData.settings.resetHour) || 5;
     const shifted = new Date(dateObj.getTime() - resetH * 3600 * 1000);
-    const y = shifted.getFullYear();
-    const m = String(shifted.getMonth() + 1).padStart(2, '0');
-    const d = String(shifted.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+    return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, '0')}-${String(shifted.getDate()).padStart(2, '0')}`;
   }
 
   function getYesterdayBioKey(todayKey) {
@@ -487,7 +609,6 @@
 
   function ensureDayRecord(bioKey) {
     if (!appData.days[bioKey]) {
-      // Check yesterday debt carry-over
       const yKey = getYesterdayBioKey(bioKey);
       let carryDebt = 0;
       if (appData.days[yKey]) {
@@ -516,27 +637,25 @@
     return Math.round((base + bonus - used - debt) * 10) / 10;
   }
 
-  // ====== AUDIO BEEP (WEB AUDIO API - NO EXTERNAL FILE NEEDED) ======
   function playChime() {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
-      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.18); // A5
-      gain.gain.setValueAtTime(0.25, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start();
-      osc.stop(ctx.currentTime + 0.7);
+      osc.stop(ctx.currentTime + 0.65);
     } catch (e) {}
   }
 
-  // ====== TIMER CONTROLS ======
   function setTimerMode(mode) {
-    if (timerState.running) return alert('Hãy dừng hoặc lưu phiên hiện tại trước khi đổi chế độ!');
+    if (timerState.running) return alert('Dừng hoặc lưu phiên hiện tại trước khi đổi chế độ!');
     timerState.mode = mode;
     document.getElementById('modePomoBtn').classList.toggle('active', mode === 'pomodoro');
     document.getElementById('modeStopBtn').classList.toggle('active', mode === 'stopwatch');
@@ -552,13 +671,13 @@
     timerState.remainingSec = min * 60;
     timerState.elapsedSec = 0;
     document.querySelectorAll('.preset-chip').forEach(c => {
-      c.classList.toggle('active', c.textContent.startsWith(min + 'p'));
+      c.classList.toggle('active', c.textContent.startsWith(min + 'M'));
     });
     updateTimerDisplay();
   }
 
   function selectCategory(btn) {
-    if (timerState.running) return alert('Đang chạy giờ, hãy lưu phiên trước khi đổi đầu việc!');
+    if (timerState.running) return alert('Đang chạy giờ, hãy lưu phiên trước khi chuyển nhiệm vụ!');
     document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     timerState.category = btn.dataset.cat;
@@ -569,18 +688,19 @@
   }
 
   function toggleTimer() {
+    const btn = document.getElementById('startPauseBtn');
+    const disp = document.getElementById('timerDisplay');
     if (timerState.running) {
-      // Pause
       clearInterval(timerState.intervalId);
       timerState.running = false;
-      document.getElementById('startPauseBtn').textContent = '▶ TIẾP TỤC';
-      document.getElementById('startPauseBtn').className = 'btn btn-primary';
+      btn.textContent = '▶ TIẾP TỤC';
+      btn.className = 'btn btn-cyan';
+      disp.classList.remove('running');
     } else {
-      // Start
       timerState.running = true;
-      timerState.startTimeStamp = Date.now();
-      document.getElementById('startPauseBtn').textContent = '⏸ TẠM DỪNG';
-      document.getElementById('startPauseBtn').className = 'btn btn-warn';
+      btn.textContent = '❚❚ TẠM DỪNG';
+      btn.className = 'btn btn-orange';
+      disp.classList.add('running');
       timerState.intervalId = setInterval(() => {
         timerState.elapsedSec++;
         if (timerState.mode === 'pomodoro') {
@@ -602,14 +722,15 @@
     const s = sec % 60;
     const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     document.getElementById('timerDisplay').textContent = str;
-    document.title = timerState.running ? `(${str}) ${timerState.category}` : 'FocusOS - Kỷ Luật & Deep Work';
+    document.title = timerState.running ? `[${str}] ${timerState.category}` : 'FOCUS//OS';
   }
 
   function finishSession(autoCompleted = false) {
     clearInterval(timerState.intervalId);
     timerState.running = false;
-    document.getElementById('startPauseBtn').textContent = '▶ BẮT ĐẦU';
-    document.getElementById('startPauseBtn').className = 'btn btn-primary';
+    document.getElementById('startPauseBtn').textContent = '▶ KHỞI CHẠY';
+    document.getElementById('startPauseBtn').className = 'btn btn-cyan';
+    document.getElementById('timerDisplay').classList.remove('running');
 
     const workedMinutes = Math.round((timerState.elapsedSec / 60) * 10) / 10;
     if (workedMinutes >= 1) {
@@ -626,7 +747,6 @@
         timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
       });
 
-      // Tính thưởng phạt Quỹ giải trí
       if (timerState.energy === 'high') {
         const ratio = (Number(appData.settings.earnRewardMin) || 15) / (Number(appData.settings.earnWorkMin) || 45);
         const earned = Math.round(workedMinutes * ratio * 10) / 10;
@@ -638,7 +758,7 @@
       document.getElementById('sessionNote').value = '';
       saveAndSync();
       if (autoCompleted) {
-        alert(`🎉 Hoàn thành ${workedMinutes} phút [${timerState.category}]!`);
+        alert(`HOÀN THÀNH NHIỆM VỤ: ${workedMinutes} phút [${timerState.category}]!`);
       }
     }
 
@@ -648,14 +768,13 @@
     renderAll();
   }
 
-  // ====== TOP 3 GOALS ======
   function addGoal() {
     const input = document.getElementById('newGoalInput');
     const text = input.value.trim();
     if (!text) return;
     const day = ensureDayRecord(getBioDateKey());
     if (day.goals.length >= 3) {
-      return alert('Chỉ được đặt tối đa 3 mục tiêu cốt lõi mỗi ngày để tránh ôm đồm!');
+      return alert('Giới hạn tối đa 3 mục tiêu cốt lõi mỗi ngày!');
     }
     day.goals.push({ id: Date.now(), text, done: false });
     input.value = '';
@@ -678,7 +797,6 @@
     renderAll();
   }
 
-  // ====== SLEEP TRACKER ======
   function logSleep() {
     const sleepT = document.getElementById('sleepTimeInput').value;
     const wakeT = document.getElementById('wakeTimeInput').value;
@@ -695,21 +813,18 @@
     day.sleep = { sleepT, wakeT, hours };
     saveAndSync();
     renderAll();
-    alert(`Đã lưu giấc ngủ ngày ${bioKey}: ${hours} tiếng.`);
+    alert(`Đã ghi nhận chu kỳ ngủ ngày ${bioKey}: ${hours}h.`);
   }
 
-  // ====== STREAK CALCULATION ======
   function calculateStreak() {
     let streak = 0;
     let checkKey = getBioDateKey();
     const target = Number(appData.settings.streakTarget) || 90;
 
-    // Check today first
     const todayRec = appData.days[checkKey];
     const todayHigh = todayRec ? todayRec.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0) : 0;
     if (todayHigh >= target) streak++;
 
-    // Walk backwards from yesterday
     checkKey = getYesterdayBioKey(checkKey);
     while (appData.days[checkKey]) {
       const highMin = appData.days[checkKey].sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
@@ -723,7 +838,6 @@
     return streak;
   }
 
-  // ====== RENDER UI ======
   function formatMinToHr(min) {
     const h = Math.floor(min / 60);
     const m = Math.round(min % 60);
@@ -733,42 +847,39 @@
   function renderAll() {
     const bioKey = getBioDateKey();
     const day = ensureDayRecord(bioKey);
-    document.getElementById('bioDateBadge').textContent = `Ngày sinh học: ${bioKey.slice(5).replace('-', '/')}`;
+    document.getElementById('bioDateBadge').textContent = `DAY ${bioKey.slice(5).replace('-', '/')}`;
 
-    // Bank & Alert
     const avail = getAvailableLeisure(bioKey);
     const bankEl = document.getElementById('bankMinutes');
     const bankBox = document.getElementById('bankBox');
     const alertEl = document.getElementById('debtAlert');
-    bankEl.textContent = `${avail} phút`;
+    bankEl.textContent = `${avail}m`;
     if (avail < 0) {
       bankEl.className = 'bank-val neg';
-      bankBox.classList.add('debt');
+      bankBox.className = 'tac-box danger-border';
       alertEl.classList.add('show');
     } else {
       bankEl.className = 'bank-val pos';
-      bankBox.classList.remove('debt');
+      bankBox.className = 'tac-box';
       alertEl.classList.remove('show');
     }
-    document.getElementById('bankRuleText').textContent = `Làm ${appData.settings.earnWorkMin}p High Focus = +${appData.settings.earnRewardMin}p chơi`;
-    document.getElementById('streakText').textContent = `🔥 Chuỗi kỷ luật: ${calculateStreak()} ngày`;
+    document.getElementById('bankRuleText').textContent = `${appData.settings.earnWorkMin}p High Focus = +${appData.settings.earnRewardMin}p Giải trí`;
+    document.getElementById('streakText').textContent = `STREAK: ${calculateStreak()} NGÀY`;
 
-    // Goals
     const goalList = document.getElementById('goalList');
     document.getElementById('goalCount').textContent = `${day.goals.filter(g => g.done).length}/${day.goals.length}`;
     goalList.innerHTML = day.goals.length === 0
-      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center; padding:8px;">Chưa có mục tiêu nào cho ngày hôm nay.</div>`
+      ? `<div style="font-size:0.78rem; color:var(--muted); font-family:var(--font-mono); padding:6px 0;">&gt; CHƯA CÓ NHIỆM VỤ NÀO ĐƯỢC THIẾT LẬP.</div>`
       : day.goals.map(g => `
         <div class="goal-item ${g.done ? 'done' : ''}">
           <div class="goal-left" onclick="toggleGoal(${g.id})">
-            <input type="checkbox" ${g.done ? 'checked' : ''} style="pointer-events:none;"/>
+            <span class="goal-chk">${g.done ? '✓' : ''}</span>
             <span>${g.text}</span>
           </div>
-          <button class="btn btn-ghost btn-sm" onclick="deleteGoal(${g.id})">✕</button>
+          <button class="btn btn-dark btn-sm" onclick="deleteGoal(${g.id})">X</button>
         </div>
       `).join('');
 
-    // Stats Today
     const highMin = day.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
     const craftMin = day.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
     const leisureMin = day.sessions.filter(s => s.energy === 'leisure').reduce((a, b) => a + b.minutes, 0);
@@ -776,7 +887,6 @@
     document.getElementById('statCraft').textContent = formatMinToHr(craftMin);
     document.getElementById('statLeisure').textContent = `${Math.round(leisureMin)}p`;
 
-    // Category Breakdown Bars
     const catMap = {};
     day.sessions.forEach(s => { catMap[s.category] = (catMap[s.category] || 0) + s.minutes; });
     const totalDayMin = Object.values(catMap).reduce((a, b) => a + b, 0) || 1;
@@ -784,54 +894,50 @@
       const pct = Math.min(100, Math.round((m / totalDayMin) * 100));
       return `
         <div class="bar-row">
-          <div class="bar-lbl"><span>${cat}</span><span>${formatMinToHr(m)} (${pct}%)</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--accent);"></div></div>
+          <div class="bar-lbl"><span>${cat}</span><span>${formatMinToHr(m)} [${pct}%]</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
         </div>
       `;
     }).join('');
 
-    // 7-Day & Monthly Workshop Stats
     const allKeys = Object.keys(appData.days).sort().reverse();
     const last7 = allKeys.slice(0, 7);
     let weekHigh = 0;
     last7.forEach(k => {
       weekHigh += appData.days[k].sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
     });
-    document.getElementById('weekFocusTotal').textContent = `${(weekHigh / 60).toFixed(1)} giờ`;
+    document.getElementById('weekFocusTotal').textContent = `${(weekHigh / 60).toFixed(1)}h`;
 
-    const currentMonthPrefix = bioKey.slice(0, 7); // YYYY-MM
+    const currentMonthPrefix = bioKey.slice(0, 7);
     let monthCraft = 0;
     allKeys.filter(k => k.startsWith(currentMonthPrefix)).forEach(k => {
       monthCraft += appData.days[k].sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
     });
-    document.getElementById('monthWorkshopHours').textContent = `${(monthCraft / 60).toFixed(1)} giờ`;
+    document.getElementById('monthWorkshopHours').textContent = `${(monthCraft / 60).toFixed(1)}h`;
 
-    // Recent Logs
     document.getElementById('sessionLogs').innerHTML = day.sessions.length === 0
-      ? `<div style="font-size:0.8rem; color:var(--muted);">Chưa có phiên nào được ghi nhận hôm nay.</div>`
+      ? `<div style="font-size:0.78rem; color:var(--muted); font-family:var(--font-mono);">&gt; TRỐNG.</div>`
       : day.sessions.map(s => `
         <div class="log-item">
           <div>
-            <strong>${s.category}</strong> <span style="color:var(--muted); font-size:0.75rem;">(${s.timestamp})</span>
-            ${s.note ? `<div style="color:var(--muted); font-size:0.78rem;">📝 ${s.note}</div>` : ''}
+            <strong style="font-family:var(--font-mono);">${s.category}</strong> <span style="color:var(--muted); font-size:0.74rem;">[${s.timestamp}]</span>
+            ${s.note ? `<div style="color:var(--muted); font-size:0.78rem;">&gt; ${s.note}</div>` : ''}
           </div>
-          <div style="font-weight:700; color:var(--accent);">${s.minutes}p</div>
+          <div style="font-family:var(--font-mono); font-weight:800; color:var(--cyan);">+${s.minutes}m</div>
         </div>
       `).join('');
 
-    // Sleep Logs
     document.getElementById('sleepLogs').innerHTML = last7.map(k => {
       const sl = appData.days[k].sleep;
       return `
-        <div class="log-item">
-          <span>Ngày ${k}</span>
-          <span>${sl ? `Ngủ ${sl.sleepT} → Dậy ${sl.wakeT} (<strong>${sl.hours}h</strong>)` : '<span style="color:var(--muted);">Chưa ghi</span>'}</span>
+        <div class="log-item" style="font-family:var(--font-mono); font-size:0.78rem;">
+          <span>${k}</span>
+          <span>${sl ? `${sl.sleepT} -> ${sl.wakeT} (<strong style="color:var(--cyan);">${sl.hours}h</strong>)` : '<span style="color:var(--muted);">NO DATA</span>'}</span>
         </div>
       `;
     }).join('');
   }
 
-  // ====== SETTINGS, FIREBASE SYNC & EXPORT ======
   function loadSettingsUI() {
     const s = appData.settings;
     document.getElementById('cfgResetHour').value = s.resetHour;
@@ -851,7 +957,7 @@
     appData.settings.streakTarget = Number(document.getElementById('cfgStreakTarget').value);
     saveAndSync();
     renderAll();
-    alert('Đã lưu cấu hình kỷ luật!');
+    alert('ĐÃ LƯU CẤU HÌNH KỶ LUẬT!');
   }
 
   function saveFirebaseConfig() {
@@ -876,30 +982,30 @@
     const dot = document.getElementById('syncDot');
     const lbl = document.getElementById('syncLabel');
     try {
-      lbl.textContent = 'Đang đồng bộ...';
+      lbl.textContent = 'SYNCING...';
       const res = await fetch(`${url}/discipline_tracker/${key}.json`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(appData)
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      dot.className = 'sync-dot ok';
-      lbl.textContent = 'Cloud OK';
+      dot.className = 'sync-led ok';
+      lbl.textContent = 'CLOUD OK';
     } catch (e) {
-      dot.className = 'sync-dot err';
-      lbl.textContent = 'Lỗi Sync';
+      dot.className = 'sync-led err';
+      lbl.textContent = 'SYNC ERR';
     }
   }
 
   async function pullFromFirebase() {
     const url = appData.settings.firebaseUrl;
     const key = appData.settings.userKey || 'ngthien52';
-    if (!url) return alert('Bạn chưa nhập Firebase Database URL!');
+    if (!url) return alert('Chưa nhập Firebase Database URL!');
 
     const dot = document.getElementById('syncDot');
     const lbl = document.getElementById('syncLabel');
     try {
-      lbl.textContent = 'Đang tải...';
+      lbl.textContent = 'PULLING...';
       const res = await fetch(`${url}/discipline_tracker/${key}.json`);
       const remote = await res.json();
       if (remote && remote.days) {
@@ -907,17 +1013,14 @@
         saveLocal();
         loadSettingsUI();
         renderAll();
-        dot.className = 'sync-dot ok';
-        lbl.textContent = 'Đã tải Cloud';
-        alert('✅ Đã đồng bộ dữ liệu mới nhất từ đám mây!');
+        dot.className = 'sync-led ok';
+        lbl.textContent = 'CLOUD OK';
       } else {
-        alert('Chưa có dữ liệu trên Firebase, hệ thống sẽ đẩy bản hiện tại lên.');
         saveAndSync();
       }
     } catch (e) {
-      dot.className = 'sync-dot err';
-      lbl.textContent = 'Lỗi tải';
-      alert('Không kết nối được Firebase. Kiểm tra lại URL hoặc Rules!');
+      dot.className = 'sync-led err';
+      lbl.textContent = 'SYNC ERR';
     }
   }
 
@@ -955,7 +1058,7 @@
           saveAndSync();
           loadSettingsUI();
           renderAll();
-          alert('✅ Khôi phục dữ liệu thành công!');
+          alert('KHÔI PHỤC DỮ LIỆU THÀNH CÔNG!');
         }
       } catch (err) {
         alert('File backup không hợp lệ!');
@@ -972,7 +1075,6 @@
     renderAll();
   }
 
-  // ====== INIT ======
   (function init() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
