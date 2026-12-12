@@ -1,4 +1,4 @@
-const CACHE_NAME = 'focus-os-cache-v1';
+const CACHE_NAME = 'focus-os-cache-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', event => {
@@ -18,7 +18,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.url.includes('firebaseio.com')) return;
+  if (event.request.url.includes('firebaseio.com') || event.request.url.includes('firebasedatabase.app')) return;
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request))
   );
