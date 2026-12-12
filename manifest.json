@@ -1,17 +1,18 @@
 {
-  "name": "FocusOS - Kỷ Luật & Deep Work",
-  "short_name": "FocusOS",
-  "description": "Quản lý thời gian theo nhịp sinh học thức khuya, Deep Work và quỹ giải trí",
+  "name": "FOCUS//OS - Tactical Discipline",
+  "short_name": "FOCUS//OS",
+  "description": "Hệ thống kỷ luật & Deep Work góc cạnh theo nhịp sinh học",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#05070a",
+  "theme_color": "#05070a",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2972/2972531.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2305070a'/%3E%3Cpolygon points='256,36 456,146 456,366 256,476 56,366 56,146' fill='%230b101b' stroke='%2300f0ff' stroke-width='18'/%3E%3Cpolygon points='256,88 408,172 408,340 256,424 104,340 104,172' fill='none' stroke='%231e293b' stroke-width='8'/%3E%3Cpolygon points='274,125 170,275 248,275 232,388 344,232 264,232' fill='%2300f0ff'/%3E%3Cpolygon points='274,125 264,232 344,232' fill='%23ff5500'/%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
