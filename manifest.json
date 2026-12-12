@@ -1,15 +1,15 @@
 {
-  "name": "FOCUS//OS - Tactical Discipline",
-  "short_name": "FOCUS//OS",
-  "description": "Hệ thống kỷ luật & Deep Work góc cạnh theo nhịp sinh học",
+  "name": "DISCIPLINE FORGE",
+  "short_name": "FORGE",
+  "description": "Build Habits. Hold Focus. Prove It.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#05070a",
-  "theme_color": "#05070a",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2305070a'/%3E%3Cpolygon points='256,36 456,146 456,366 256,476 56,366 56,146' fill='%230b101b' stroke='%2300f0ff' stroke-width='18'/%3E%3Cpolygon points='256,88 408,172 408,340 256,424 104,340 104,172' fill='none' stroke='%231e293b' stroke-width='8'/%3E%3Cpolygon points='274,125 170,275 248,275 232,388 344,232 264,232' fill='%2300f0ff'/%3E%3Cpolygon points='274,125 264,232 344,232' fill='%23ff5500'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23ff6b00' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2308080a' stop-opacity='1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)' stroke='%23ff6b00' stroke-width='14'/%3E%3Cpath d='M256 76 L412 146 V266 C412 364 345 438 256 468 C167 438 100 364 100 266 V146 Z' fill='%23121215' stroke='%23ff6b00' stroke-width='16'/%3E%3Cpath d='M185 235 H327 L305 275 H207 Z' fill='%23ff6b00'/%3E%3Crect x='218' y='275' width='76' height='45' fill='%23ff8c38'/%3E%3Crect x='190' y='320' width='132' height='26' rx='6' fill='%23ffffff'/%3E%3Cpath d='M256 125 C282 162 292 186 274 212 C266 196 254 192 248 206 C234 184 240 154 256 125 Z' fill='%23ff6b00'/%3E%3C/svg%3E",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
