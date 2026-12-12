@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <title>FocusOS - Kỷ Luật & Deep Work</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-2: #1f2937;
+      --border: #2d3748;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --success: #10b981;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    
+    /* Header */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.3px; }
+    .bio-badge {
+      font-size: 0.72rem; background: rgba(56, 189, 248, 0.15); color: var(--accent);
+      padding: 3px 8px; border-radius: 99px; border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .sync-dot {
+      width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--muted);
+    }
+    .sync-dot.ok { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .sync-dot.err { background: var(--danger); }
+
+    /* Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--muted); font-weight: 700; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Entertainment Bank Banner */
+    .bank-box {
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(135deg, #111827 0%, #172033 100%);
+      border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    }
+    .bank-box.debt {
+      border-color: var(--danger);
+      background: linear-gradient(135deg, #220b0b 0%, #111827 100%);
+    }
+    .bank-val { font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .bank-val.pos { color: var(--success); }
+    .bank-val.neg { color: var(--danger); }
+
+    /* Timer Section */
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg); padding: 4px; border-radius: 10px; margin-bottom: 12px;
+    }
+    .mode-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--card-2); color: var(--text); }
+
+    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .cat-btn {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px; border-radius: 10px; text-align: left; cursor: pointer; transition: 0.15s;
+    }
+    .cat-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.1); }
+    .cat-btn[data-energy="high"].active { border-color: var(--danger); background: rgba(239, 68, 68, 0.12); }
+    .cat-btn[data-energy="craft"].active { border-color: var(--warn); background: rgba(245, 158, 11, 0.12); }
+    .cat-btn[data-energy="low"].active { border-color: var(--success); background: rgba(16, 185, 129, 0.12); }
+    .cat-btn[data-energy="leisure"].active { border-color: var(--purple); background: rgba(168, 85, 247, 0.12); }
+    .cat-name { font-weight: 700; font-size: 0.88rem; display: block; }
+    .cat-tag { font-size: 0.72rem; color: var(--muted); }
+
+    .preset-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .preset-chip {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 11px; border-radius: 99px; font-size: 0.78rem; cursor: pointer;
+    }
+    .preset-chip.active { background: var(--accent); color: #000; font-weight: 700; border-color: var(--accent); }
+
+    .timer-display {
+      text-align: center; font-size: 3.6rem; font-weight: 800;
+      font-variant-numeric: tabular-nums; letter-spacing: 2px;
+      margin: 10px 0; color: var(--text);
+    }
+    .timer-note {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 12px;
+    }
+    .ctrl-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 12px 14px; font-weight: 700;
+      font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--accent); color: #05101a; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warn { background: var(--warn); color: #000; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* Top 3 Goals */
+    .goal-input-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .goal-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 10px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; margin-bottom: 6px; gap: 8px;
+    }
+    .goal-item.done span { text-decoration: line-through; color: var(--muted); }
+    .goal-left { display: flex; align-items: center; gap: 8px; flex: 1; cursor: pointer; }
+
+    /* Stats Bars */
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); text-align: center; }
+    .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+
+    .bar-row { margin-bottom: 8px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px; }
+    .bar-track { height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s; }
+
+    /* Logs */
+    .log-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.84rem;
+    }
+    .log-item:last-child { border-bottom: none; }
+
+    /* Forms in Settings */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .form-control {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 9px 11px; border-radius: 9px; font-size: 0.9rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Bottom Nav */
+    .nav-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 0; z-index: 60;
+    }
+    .nav-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 0.72rem; font-weight: 600; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; padding: 4px; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-icon { font-size: 1.2rem; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Red Alert Overlay when Debt Exceeds */
+    .alert-banner {
+      background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger);
+      color: #fca5a5; padding: 10px 12px; border-radius: 10px;
+      font-size: 0.83rem; margin-bottom: 12px; display: none;
+    }
+    .alert-banner.show { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>⚡ FocusOS</span>
+    <span class="bio-badge" id="bioDateBadge">Ngày: --/--</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <span style="font-size:0.75rem; color:var(--muted);" id="syncLabel">Local</span>
+    <span class="sync-dot" id="syncDot" title="Trạng thái đồng bộ Firebase"></span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Cảnh báo âm quỹ giải trí -->
+  <div class="alert-banner" id="debtAlert">
+    ⚠️ <strong>CẢNH BÁO KỶ LUẬT:</strong> Bạn đang dùng lố quỹ giải trí! Hãy tắt mạng xã hội/game ngay và cày một phiên <strong>High Focus</strong> để gỡ nợ.
+  </div>
+
+  <!-- TAB 1: FOCUS TIMER -->
+  <div id="tab-timer" class="tab-pane active">
+    <!-- Quỹ giải trí -->
+    <div class="bank-box" id="bankBox">
+      <div>
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">🎮 QUỸ GIẢI TRÍ KHẢ DỤNG</div>
+        <div style="font-size:0.74rem; color:var(--muted);" id="bankRuleText">Làm 45p High Focus = +15p chơi</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="bank-val pos" id="bankMinutes">30 phút</div>
+        <div style="font-size:0.72rem; color:var(--muted);" id="streakText">🔥 Chuỗi kỷ luật: 0 ngày</div>
+      </div>
+    </div>
+
+    <!-- Bộ đếm chính -->
+    <div class="card">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modePomoBtn" onclick="setTimerMode('pomodoro')">⏳ Pomodoro (Đếm ngược)</button>
+        <button class="mode-btn" id="modeStopBtn" onclick="setTimerMode('stopwatch')">⏱️ Stopwatch (Đếm xuôi)</button>
+      </div>
+
+      <div class="cat-grid" id="categoryGrid">
+        <button class="cat-btn active" data-cat="IELTS 7.0" data-energy="high" onclick="selectCategory(this)">
+          <span class="cat-name">🔴 Học IELTS 7.0</span>
+          <span class="cat-tag">High Focus • Cộng quỹ thưởng</span>
+        </button>
+        <button class="cat-btn" data-cat="Đồ án & PLC/MOS" data-energy="high" onclick="selectCategory(this)">
+          <span class="cat-name">🔴 Đồ án / PLC / MOS</span>
+          <span class="cat-tag">High Focus • Cộng quỹ thưởng</span>
+        </button>
+        <button class="cat-btn" data-cat="Xưởng NTT Store" data-energy="craft" onclick="selectCategory(this)">
+          <span class="cat-name">🟡 Xưởng NTT Store</span>
+          <span class="cat-tag">Kỹ thuật • Tính giờ công xưởng</span>
+        </button>
+        <button class="cat-btn" data-cat="Việc vặt & Sổ sách" data-energy="low" onclick="selectCategory(this)">
+          <span class="cat-name">🟢 Việc vặt / Nhập liệu</span>
+          <span class="cat-tag">Low Energy • Duy trì nhịp độ</span>
+        </button>
+        <button class="cat-btn" style="grid-column: span 2;" data-cat="Giải trí / MXH / Game" data-energy="leisure" onclick="selectCategory(this)">
+          <span class="cat-name">🟣 Xả hơi (Lướt MXH / Chơi Game)</span>
+          <span class="cat-tag">Trừ trực tiếp vào Quỹ giải trí theo từng phút</span>
+        </button>
+      </div>
+
+      <div class="preset-row" id="presetRow">
+        <button class="preset-chip" onclick="setPreset(25)">25p</button>
+        <button class="preset-chip active" onclick="setPreset(45)">45p</button>
+        <button class="preset-chip" onclick="setPreset(60)">60p</button>
+        <button class="preset-chip" onclick="setPreset(90)">90p</button>
+        <button class="preset-chip" onclick="setPreset(15)">15p (Xả hơi)</button>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">45:00</div>
+
+      <input type="text" class="timer-note" id="sessionNote" placeholder="Ghi chú phiên làm việc (VD: Writing Task 2, Hàn pack 5S2P...)"/>
+
+      <div class="ctrl-row">
+        <button class="btn btn-primary" id="startPauseBtn" onclick="toggleTimer()">▶ BẮT ĐẦU</button>
+        <button class="btn btn-ghost" id="finishBtn" onclick="finishSession(false)">⏹ Lưu & Kết thúc</button>
+      </div>
+    </div>
+
+    <!-- Top 3 Mục tiêu trong ngày -->
+    <div class="card">
+      <div class="card-title">
+        <span>🎯 TOP 3 MỤC TIÊU SINH HỌC HÔM NAY</span>
+        <span id="goalCount">0/3</span>
+      </div>
+      <div class="goal-input-row">
+        <input type="text" class="form-control" id="newGoalInput" placeholder="Thêm việc quan trọng nhất (tối đa 3)..." onkeypress="if(event.key==='Enter') addGoal()"/>
+        <button class="btn btn-primary btn-sm" onclick="addGoal()">+ Thêm</button>
+      </div>
+      <div id="goalList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: THỐNG KÊ & GIỜ CÔNG XƯỞNG -->
+  <div id="tab-stats" class="tab-pane">
+    <div class="card">
+      <div class="card-title">
+        <span>📊 HIỆU SUẤT NGÀY SINH HỌC HÔM NAY</span>
+        <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 Xuất CSV</button>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statHighFocus">0h 00p</div>
+          <div class="stat-lbl">High Focus (Học)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--warn);" id="statCraft">0h 00p</div>
+          <div class="stat-lbl">Giờ công NTT Store</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--purple);" id="statLeisure">0p</div>
+          <div class="stat-lbl">Đã giải trí</div>
+        </div>
+      </div>
+
+      <div id="categoryBars"></div>
+    </div>
+
+    <!-- Thống kê 7 ngày & Giờ công tháng -->
+    <div class="card">
+      <div class="card-title"><span>🏭 TỔNG HỢP 7 NGÀY & NHÂN CÔNG XƯỞNG</span></div>
+      <div class="stat-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="stat-box">
+          <div class="stat-num" id="weekFocusTotal">0.0 giờ</div>
+          <div class="stat-lbl">Tổng học & đồ án (7 ngày)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--warn);" id="monthWorkshopHours">0.0 giờ</div>
+          <div class="stat-lbl">Giờ làm NTT Store (Tháng này)</div>
+        </div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted);">
+        * Mẹo: Dùng số giờ làm NTT Store tháng này chia cho lợi nhuận ròng để biết chính xác lương theo giờ của xưởng pin.
+      </div>
+    </div>
+
+    <!-- Lịch sử phiên làm việc -->
+    <div class="card">
+      <div class="card-title"><span>🕒 NHẬT KÝ PHIÊN GẦN ĐÂY</span></div>
+      <div id="sessionLogs"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: NHỊP SINH HỌC & GIẤC NGỦ -->
+  <div id="tab-sleep" class="tab-pane">
+    <div class="card">
+      <div class="card-title"><span>🌙 THEO DÕI GIẤC NGỦ & NHỊP THỨC KHUYA</span></div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+        Ghi nhận giờ đi ngủ thực tế (kể cả 1h–3h sáng) để kiểm soát sức khỏe và độ tỉnh táo khi học IELTS / làm PLC.
+      </p>
+      <div class="grid-2 form-group">
+        <div>
+          <label>Giờ đi ngủ (VD: 01:30)</label>
+          <input type="time" class="form-control" id="sleepTimeInput" value="01:30"/>
+        </div>
+        <div>
+          <label>Giờ thức dậy (VD: 08:00)</label>
+          <input type="time" class="form-control" id="wakeTimeInput" value="08:00"/>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="logSleep()">💾 Lưu Giấc Ngủ Ngày Sinh Học Này</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📅 LỊCH SỬ GIẤC NGỦ 7 NGÀY QUA</span></div>
+      <div id="sleepLogs"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: CÀI ĐẶT TÙY CHỈNH & FIREBASE -->
+  <div id="tab-settings" class="tab-pane">
+    <div class="card">
+      <div class="card-title"><span>⚙️ TÙY CHỈNH KỶ LUẬT & TỶ LỆ THƯỞNG PHẠT</span></div>
+      <div class="grid-2 form-group">
+        <div>
+          <label>Mốc Reset Ngày Mới (Giờ sáng)</label>
+          <input type="number" class="form-control" id="cfgResetHour" min="0" max="12" value="5"/>
+        </div>
+        <div>
+          <label>Quỹ giải trí cơ bản mỗi ngày (Phút)</label>
+          <input type="number" class="form-control" id="cfgBaseLeisure" min="0" max="300" value="30"/>
+        </div>
+      </div>
+      <div class="grid-2 form-group">
+        <div>
+          <label>Số phút High Focus để nhận thưởng</label>
+          <input type="number" class="form-control" id="cfgEarnWorkMin" min="5" max="180" value="45"/>
+        </div>
+        <div>
+          <label>Số phút giải trí được thưởng thêm</label>
+          <input type="number" class="form-control" id="cfgEarnRewardMin" min="1" max="120" value="15"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mục tiêu High Focus tối thiểu/ngày để giữ Streak (Phút)</label>
+        <input type="number" class="form-control" id="cfgStreakTarget" min="15" max="600" value="90"/>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveSettings()">💾 Lưu Cấu Hình Kỷ Luật</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>☁️ ĐỒNG BỘ FIREBASE REALTIME DATABASE</span></div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        Dán URL Firebase Realtime Database của bạn (có thể dùng chung URL của NTT Store, app tự lưu vào nhánh riêng <code>/discipline_tracker</code>).
+      </p>
+      <div class="form-group">
+        <label>Firebase Database URL</label>
+        <input type="url" class="form-control" id="cfgFirebaseUrl" placeholder="https://ten-project-default-rtdb.firebaseio.com"/>
+      </div>
+      <div class="form-group">
+        <label>Mã bảo mật cá nhân (User Key / Secret Path)</label>
+        <input type="text" class="form-control" id="cfgUserKey" placeholder="VD: ngthien52_private"/>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-primary" onclick="saveFirebaseConfig()">🔗 Kết Nối & Đồng Bộ</button>
+        <button class="btn btn-ghost" onclick="pullFromFirebase()">⬇️ Tải Dữ Liệu Về</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🛡️ SAO LƯU & KHÔI PHỤC JSON</span></div>
+      <div class="grid-2">
+        <button class="btn btn-ghost" onclick="backupJSON()">📤 Tải File Backup</button>
+        <label class="btn btn-ghost" style="cursor:pointer;">
+          📥 Nhập File Backup
+          <input type="file" accept=".json" style="display:none;" onchange="restoreJSON(event)"/>
+        </label>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="switchTab('timer', this)">
+    <span class="nav-icon">⏱️</span><span>Tập Trung</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('stats', this)">
+    <span class="nav-icon">📊</span><span>Thống Kê</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('sleep', this)">
+    <span class="nav-icon">🌙</span><span>Giấc Ngủ</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('settings', this)">
+    <span class="nav-icon">⚙️</span><span>Cài Đặt</span>
+  </button>
+</nav>
+
+<script>
+  // ====== STATE & DEFAULT CONFIG ======
+  const STORAGE_KEY = 'focus_os_v1_data';
+  let appData = {
+    settings: {
+      resetHour: 5,
+      baseLeisure: 30,
+      earnWorkMin: 45,
+      earnRewardMin: 15,
+      streakTarget: 90,
+      firebaseUrl: '',
+      userKey: 'ngthien52'
+    },
+    days: {}, // { '2026-12-12': { goals: [], sessions: [], sleep: null, bonusLeisure: 0, usedLeisure: 0, carryDebt: 0 } }
+    lastUpdated: 0
+  };
+
+  let timerState = {
+    mode: 'pomodoro', // 'pomodoro' | 'stopwatch'
+    category: 'IELTS 7.0',
+    energy: 'high', // 'high' | 'craft' | 'low' | 'leisure'
+    presetMinutes: 45,
+    remainingSec: 45 * 60,
+    elapsedSec: 0,
+    running: false,
+    intervalId: null,
+    startTimeStamp: null
+  };
+
+  // ====== BIOLOGICAL DAY HELPER (RESET AT 05:00 AM) ======
+  function getBioDateKey(dateObj = new Date()) {
+    const resetH = Number(appData.settings.resetHour) || 5;
+    const shifted = new Date(dateObj.getTime() - resetH * 3600 * 1000);
+    const y = shifted.getFullYear();
+    const m = String(shifted.getMonth() + 1).padStart(2, '0');
+    const d = String(shifted.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function getYesterdayBioKey(todayKey) {
+    const [y, m, d] = todayKey.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    dt.setDate(dt.getDate() - 1);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function ensureDayRecord(bioKey) {
+    if (!appData.days[bioKey]) {
+      // Check yesterday debt carry-over
+      const yKey = getYesterdayBioKey(bioKey);
+      let carryDebt = 0;
+      if (appData.days[yKey]) {
+        const yAvail = getAvailableLeisure(yKey);
+        if (yAvail < 0) carryDebt = Math.abs(yAvail);
+      }
+      appData.days[bioKey] = {
+        goals: [],
+        sessions: [],
+        sleep: null,
+        bonusLeisure: 0,
+        usedLeisure: 0,
+        carryDebt: carryDebt
+      };
+    }
+    return appData.days[bioKey];
+  }
+
+  function getAvailableLeisure(bioKey) {
+    const day = appData.days[bioKey];
+    if (!day) return appData.settings.baseLeisure;
+    const base = Number(appData.settings.baseLeisure) || 0;
+    const bonus = Number(day.bonusLeisure) || 0;
+    const used = Number(day.usedLeisure) || 0;
+    const debt = Number(day.carryDebt) || 0;
+    return Math.round((base + bonus - used - debt) * 10) / 10;
+  }
+
+  // ====== AUDIO BEEP (WEB AUDIO API - NO EXTERNAL FILE NEEDED) ======
+  function playChime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.18); // A5
+      gain.gain.setValueAtTime(0.25, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.7);
+    } catch (e) {}
+  }
+
+  // ====== TIMER CONTROLS ======
+  function setTimerMode(mode) {
+    if (timerState.running) return alert('Hãy dừng hoặc lưu phiên hiện tại trước khi đổi chế độ!');
+    timerState.mode = mode;
+    document.getElementById('modePomoBtn').classList.toggle('active', mode === 'pomodoro');
+    document.getElementById('modeStopBtn').classList.toggle('active', mode === 'stopwatch');
+    document.getElementById('presetRow').style.display = mode === 'pomodoro' ? 'flex' : 'none';
+    timerState.elapsedSec = 0;
+    timerState.remainingSec = timerState.presetMinutes * 60;
+    updateTimerDisplay();
+  }
+
+  function setPreset(min) {
+    if (timerState.running) return;
+    timerState.presetMinutes = min;
+    timerState.remainingSec = min * 60;
+    timerState.elapsedSec = 0;
+    document.querySelectorAll('.preset-chip').forEach(c => {
+      c.classList.toggle('active', c.textContent.startsWith(min + 'p'));
+    });
+    updateTimerDisplay();
+  }
+
+  function selectCategory(btn) {
+    if (timerState.running) return alert('Đang chạy giờ, hãy lưu phiên trước khi đổi đầu việc!');
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    timerState.category = btn.dataset.cat;
+    timerState.energy = btn.dataset.energy;
+    if (timerState.energy === 'leisure' && timerState.mode === 'pomodoro') {
+      setPreset(15);
+    }
+  }
+
+  function toggleTimer() {
+    if (timerState.running) {
+      // Pause
+      clearInterval(timerState.intervalId);
+      timerState.running = false;
+      document.getElementById('startPauseBtn').textContent = '▶ TIẾP TỤC';
+      document.getElementById('startPauseBtn').className = 'btn btn-primary';
+    } else {
+      // Start
+      timerState.running = true;
+      timerState.startTimeStamp = Date.now();
+      document.getElementById('startPauseBtn').textContent = '⏸ TẠM DỪNG';
+      document.getElementById('startPauseBtn').className = 'btn btn-warn';
+      timerState.intervalId = setInterval(() => {
+        timerState.elapsedSec++;
+        if (timerState.mode === 'pomodoro') {
+          timerState.remainingSec--;
+          if (timerState.remainingSec <= 0) {
+            playChime();
+            finishSession(true);
+            return;
+          }
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+  }
+
+  function updateTimerDisplay() {
+    const sec = timerState.mode === 'pomodoro' ? Math.max(0, timerState.remainingSec) : timerState.elapsedSec;
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    document.getElementById('timerDisplay').textContent = str;
+    document.title = timerState.running ? `(${str}) ${timerState.category}` : 'FocusOS - Kỷ Luật & Deep Work';
+  }
+
+  function finishSession(autoCompleted = false) {
+    clearInterval(timerState.intervalId);
+    timerState.running = false;
+    document.getElementById('startPauseBtn').textContent = '▶ BẮT ĐẦU';
+    document.getElementById('startPauseBtn').className = 'btn btn-primary';
+
+    const workedMinutes = Math.round((timerState.elapsedSec / 60) * 10) / 10;
+    if (workedMinutes >= 1) {
+      const bioKey = getBioDateKey();
+      const day = ensureDayRecord(bioKey);
+      const note = document.getElementById('sessionNote').value.trim();
+
+      day.sessions.unshift({
+        id: Date.now(),
+        category: timerState.category,
+        energy: timerState.energy,
+        minutes: workedMinutes,
+        note: note,
+        timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      // Tính thưởng phạt Quỹ giải trí
+      if (timerState.energy === 'high') {
+        const ratio = (Number(appData.settings.earnRewardMin) || 15) / (Number(appData.settings.earnWorkMin) || 45);
+        const earned = Math.round(workedMinutes * ratio * 10) / 10;
+        day.bonusLeisure = Math.round((day.bonusLeisure + earned) * 10) / 10;
+      } else if (timerState.energy === 'leisure') {
+        day.usedLeisure = Math.round((day.usedLeisure + workedMinutes) * 10) / 10;
+      }
+
+      document.getElementById('sessionNote').value = '';
+      saveAndSync();
+      if (autoCompleted) {
+        alert(`🎉 Hoàn thành ${workedMinutes} phút [${timerState.category}]!`);
+      }
+    }
+
+    timerState.elapsedSec = 0;
+    timerState.remainingSec = timerState.presetMinutes * 60;
+    updateTimerDisplay();
+    renderAll();
+  }
+
+  // ====== TOP 3 GOALS ======
+  function addGoal() {
+    const input = document.getElementById('newGoalInput');
+    const text = input.value.trim();
+    if (!text) return;
+    const day = ensureDayRecord(getBioDateKey());
+    if (day.goals.length >= 3) {
+      return alert('Chỉ được đặt tối đa 3 mục tiêu cốt lõi mỗi ngày để tránh ôm đồm!');
+    }
+    day.goals.push({ id: Date.now(), text, done: false });
+    input.value = '';
+    saveAndSync();
+    renderAll();
+  }
+
+  function toggleGoal(id) {
+    const day = ensureDayRecord(getBioDateKey());
+    const g = day.goals.find(x => x.id === id);
+    if (g) g.done = !g.done;
+    saveAndSync();
+    renderAll();
+  }
+
+  function deleteGoal(id) {
+    const day = ensureDayRecord(getBioDateKey());
+    day.goals = day.goals.filter(x => x.id !== id);
+    saveAndSync();
+    renderAll();
+  }
+
+  // ====== SLEEP TRACKER ======
+  function logSleep() {
+    const sleepT = document.getElementById('sleepTimeInput').value;
+    const wakeT = document.getElementById('wakeTimeInput').value;
+    if (!sleepT || !wakeT) return;
+
+    const [sh, sm] = sleepT.split(':').map(Number);
+    const [wh, wm] = wakeT.split(':').map(Number);
+    let diffMin = (wh * 60 + wm) - (sh * 60 + sm);
+    if (diffMin <= 0) diffMin += 24 * 60;
+    const hours = Math.round((diffMin / 60) * 10) / 10;
+
+    const bioKey = getBioDateKey();
+    const day = ensureDayRecord(bioKey);
+    day.sleep = { sleepT, wakeT, hours };
+    saveAndSync();
+    renderAll();
+    alert(`Đã lưu giấc ngủ ngày ${bioKey}: ${hours} tiếng.`);
+  }
+
+  // ====== STREAK CALCULATION ======
+  function calculateStreak() {
+    let streak = 0;
+    let checkKey = getBioDateKey();
+    const target = Number(appData.settings.streakTarget) || 90;
+
+    // Check today first
+    const todayRec = appData.days[checkKey];
+    const todayHigh = todayRec ? todayRec.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0) : 0;
+    if (todayHigh >= target) streak++;
+
+    // Walk backwards from yesterday
+    checkKey = getYesterdayBioKey(checkKey);
+    while (appData.days[checkKey]) {
+      const highMin = appData.days[checkKey].sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
+      if (highMin >= target) {
+        streak++;
+        checkKey = getYesterdayBioKey(checkKey);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  // ====== RENDER UI ======
+  function formatMinToHr(min) {
+    const h = Math.floor(min / 60);
+    const m = Math.round(min % 60);
+    return `${h}h ${String(m).padStart(2, '0')}p`;
+  }
+
+  function renderAll() {
+    const bioKey = getBioDateKey();
+    const day = ensureDayRecord(bioKey);
+    document.getElementById('bioDateBadge').textContent = `Ngày sinh học: ${bioKey.slice(5).replace('-', '/')}`;
+
+    // Bank & Alert
+    const avail = getAvailableLeisure(bioKey);
+    const bankEl = document.getElementById('bankMinutes');
+    const bankBox = document.getElementById('bankBox');
+    const alertEl = document.getElementById('debtAlert');
+    bankEl.textContent = `${avail} phút`;
+    if (avail < 0) {
+      bankEl.className = 'bank-val neg';
+      bankBox.classList.add('debt');
+      alertEl.classList.add('show');
+    } else {
+      bankEl.className = 'bank-val pos';
+      bankBox.classList.remove('debt');
+      alertEl.classList.remove('show');
+    }
+    document.getElementById('bankRuleText').textContent = `Làm ${appData.settings.earnWorkMin}p High Focus = +${appData.settings.earnRewardMin}p chơi`;
+    document.getElementById('streakText').textContent = `🔥 Chuỗi kỷ luật: ${calculateStreak()} ngày`;
+
+    // Goals
+    const goalList = document.getElementById('goalList');
+    document.getElementById('goalCount').textContent = `${day.goals.filter(g => g.done).length}/${day.goals.length}`;
+    goalList.innerHTML = day.goals.length === 0
+      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center; padding:8px;">Chưa có mục tiêu nào cho ngày hôm nay.</div>`
+      : day.goals.map(g => `
+        <div class="goal-item ${g.done ? 'done' : ''}">
+          <div class="goal-left" onclick="toggleGoal(${g.id})">
+            <input type="checkbox" ${g.done ? 'checked' : ''} style="pointer-events:none;"/>
+            <span>${g.text}</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="deleteGoal(${g.id})">✕</button>
+        </div>
+      `).join('');
+
+    // Stats Today
+    const highMin = day.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
+    const craftMin = day.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
+    const leisureMin = day.sessions.filter(s => s.energy === 'leisure').reduce((a, b) => a + b.minutes, 0);
+    document.getElementById('statHighFocus').textContent = formatMinToHr(highMin);
+    document.getElementById('statCraft').textContent = formatMinToHr(craftMin);
+    document.getElementById('statLeisure').textContent = `${Math.round(leisureMin)}p`;
+
+    // Category Breakdown Bars
+    const catMap = {};
+    day.sessions.forEach(s => { catMap[s.category] = (catMap[s.category] || 0) + s.minutes; });
+    const totalDayMin = Object.values(catMap).reduce((a, b) => a + b, 0) || 1;
+    document.getElementById('categoryBars').innerHTML = Object.entries(catMap).map(([cat, m]) => {
+      const pct = Math.min(100, Math.round((m / totalDayMin) * 100));
+      return `
+        <div class="bar-row">
+          <div class="bar-lbl"><span>${cat}</span><span>${formatMinToHr(m)} (${pct}%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--accent);"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    // 7-Day & Monthly Workshop Stats
+    const allKeys = Object.keys(appData.days).sort().reverse();
+    const last7 = allKeys.slice(0, 7);
+    let weekHigh = 0;
+    last7.forEach(k => {
+      weekHigh += appData.days[k].sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
+    });
+    document.getElementById('weekFocusTotal').textContent = `${(weekHigh / 60).toFixed(1)} giờ`;
+
+    const currentMonthPrefix = bioKey.slice(0, 7); // YYYY-MM
+    let monthCraft = 0;
+    allKeys.filter(k => k.startsWith(currentMonthPrefix)).forEach(k => {
+      monthCraft += appData.days[k].sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
+    });
+    document.getElementById('monthWorkshopHours').textContent = `${(monthCraft / 60).toFixed(1)} giờ`;
+
+    // Recent Logs
+    document.getElementById('sessionLogs').innerHTML = day.sessions.length === 0
+      ? `<div style="font-size:0.8rem; color:var(--muted);">Chưa có phiên nào được ghi nhận hôm nay.</div>`
+      : day.sessions.map(s => `
+        <div class="log-item">
+          <div>
+            <strong>${s.category}</strong> <span style="color:var(--muted); font-size:0.75rem;">(${s.timestamp})</span>
+            ${s.note ? `<div style="color:var(--muted); font-size:0.78rem;">📝 ${s.note}</div>` : ''}
+          </div>
+          <div style="font-weight:700; color:var(--accent);">${s.minutes}p</div>
+        </div>
+      `).join('');
+
+    // Sleep Logs
+    document.getElementById('sleepLogs').innerHTML = last7.map(k => {
+      const sl = appData.days[k].sleep;
+      return `
+        <div class="log-item">
+          <span>Ngày ${k}</span>
+          <span>${sl ? `Ngủ ${sl.sleepT} → Dậy ${sl.wakeT} (<strong>${sl.hours}h</strong>)` : '<span style="color:var(--muted);">Chưa ghi</span>'}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ====== SETTINGS, FIREBASE SYNC & EXPORT ======
+  function loadSettingsUI() {
+    const s = appData.settings;
+    document.getElementById('cfgResetHour').value = s.resetHour;
+    document.getElementById('cfgBaseLeisure').value = s.baseLeisure;
+    document.getElementById('cfgEarnWorkMin').value = s.earnWorkMin;
+    document.getElementById('cfgEarnRewardMin').value = s.earnRewardMin;
+    document.getElementById('cfgStreakTarget').value = s.streakTarget;
+    document.getElementById('cfgFirebaseUrl').value = s.firebaseUrl || '';
+    document.getElementById('cfgUserKey').value = s.userKey || 'ngthien52';
+  }
+
+  function saveSettings() {
+    appData.settings.resetHour = Number(document.getElementById('cfgResetHour').value);
+    appData.settings.baseLeisure = Number(document.getElementById('cfgBaseLeisure').value);
+    appData.settings.earnWorkMin = Number(document.getElementById('cfgEarnWorkMin').value);
+    appData.settings.earnRewardMin = Number(document.getElementById('cfgEarnRewardMin').value);
+    appData.settings.streakTarget = Number(document.getElementById('cfgStreakTarget').value);
+    saveAndSync();
+    renderAll();
+    alert('Đã lưu cấu hình kỷ luật!');
+  }
+
+  function saveFirebaseConfig() {
+    let url = document.getElementById('cfgFirebaseUrl').value.trim();
+    if (url.endsWith('/')) url = url.slice(0, -1);
+    appData.settings.firebaseUrl = url;
+    appData.settings.userKey = document.getElementById('cfgUserKey').value.trim() || 'ngthien52';
+    saveAndSync();
+  }
+
+  function saveLocal() {
+    appData.lastUpdated = Date.now();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }
+
+  async function saveAndSync() {
+    saveLocal();
+    const url = appData.settings.firebaseUrl;
+    const key = appData.settings.userKey || 'ngthien52';
+    if (!url) return;
+
+    const dot = document.getElementById('syncDot');
+    const lbl = document.getElementById('syncLabel');
+    try {
+      lbl.textContent = 'Đang đồng bộ...';
+      const res = await fetch(`${url}/discipline_tracker/${key}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(appData)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      dot.className = 'sync-dot ok';
+      lbl.textContent = 'Cloud OK';
+    } catch (e) {
+      dot.className = 'sync-dot err';
+      lbl.textContent = 'Lỗi Sync';
+    }
+  }
+
+  async function pullFromFirebase() {
+    const url = appData.settings.firebaseUrl;
+    const key = appData.settings.userKey || 'ngthien52';
+    if (!url) return alert('Bạn chưa nhập Firebase Database URL!');
+
+    const dot = document.getElementById('syncDot');
+    const lbl = document.getElementById('syncLabel');
+    try {
+      lbl.textContent = 'Đang tải...';
+      const res = await fetch(`${url}/discipline_tracker/${key}.json`);
+      const remote = await res.json();
+      if (remote && remote.days) {
+        appData = remote;
+        saveLocal();
+        loadSettingsUI();
+        renderAll();
+        dot.className = 'sync-dot ok';
+        lbl.textContent = 'Đã tải Cloud';
+        alert('✅ Đã đồng bộ dữ liệu mới nhất từ đám mây!');
+      } else {
+        alert('Chưa có dữ liệu trên Firebase, hệ thống sẽ đẩy bản hiện tại lên.');
+        saveAndSync();
+      }
+    } catch (e) {
+      dot.className = 'sync-dot err';
+      lbl.textContent = 'Lỗi tải';
+      alert('Không kết nối được Firebase. Kiểm tra lại URL hoặc Rules!');
+    }
+  }
+
+  function exportCSV() {
+    let csv = '\uFEFFNgay_Sinh_Hoc,Danh_Muc,Nhom_Nang_Luong,So_Phut,Gio_Ghi_Nhan,Ghi_Chu\n';
+    Object.entries(appData.days).sort().reverse().forEach(([dayKey, d]) => {
+      (d.sessions || []).forEach(s => {
+        csv += `${dayKey},"${s.category}",${s.energy},${s.minutes},${s.timestamp},"${(s.note || '').replace(/"/g, '""')}"\n`;
+      });
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `FocusOS_Report_${getBioDateKey()}.csv`;
+    a.click();
+  }
+
+  function backupJSON() {
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `FocusOS_Backup_${getBioDateKey()}.json`;
+    a.click();
+  }
+
+  function restoreJSON(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed.days && parsed.settings) {
+          appData = parsed;
+          saveAndSync();
+          loadSettingsUI();
+          renderAll();
+          alert('✅ Khôi phục dữ liệu thành công!');
+        }
+      } catch (err) {
+        alert('File backup không hợp lệ!');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function switchTab(tabName, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    btn.classList.add('active');
+    renderAll();
+  }
+
+  // ====== INIT ======
+  (function init() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        appData = { ...appData, ...parsed, settings: { ...appData.settings, ...(parsed.settings || {}) } };
+      } catch (e) {}
+    }
+    loadSettingsUI();
+    renderAll();
+    if (appData.settings.firebaseUrl) {
+      pullFromFirebase();
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  })();
+</script>
+</body>
+</html>
