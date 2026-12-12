@@ -1,4 +1,4 @@
-const CACHE_NAME = 'discipline-forge-v4';
+const CACHE_NAME = 'focus-os-cache-v5';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', event => {
