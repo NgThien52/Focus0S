@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080a" />
-  <title>DISCIPLINE FORGE</title>
+  <title>FocusOS - Kỷ Luật & Hiệu Suất</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23ff6b00' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2308080a' stop-opacity='1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)' stroke='%23ff6b00' stroke-width='14'/%3E%3Cpath d='M256 76 L412 146 V266 C412 364 345 438 256 468 C167 438 100 364 100 266 V146 Z' fill='%23121215' stroke='%23ff6b00' stroke-width='16'/%3E%3Cpath d='M185 235 H327 L305 275 H207 Z' fill='%23ff6b00'/%3E%3Crect x='218' y='275' width='76' height='45' fill='%23ff8c38'/%3E%3Crect x='190' y='320' width='132' height='26' rx='6' fill='%23ffffff'/%3E%3Cpath d='M256 125 C282 162 292 186 274 212 C266 196 254 192 248 206 C234 184 240 154 256 125 Z' fill='%23ff6b00'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23ff6b00' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2308080a' stop-opacity='1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)' stroke='%23ff6b00' stroke-width='14'/%3E%3Cpath d='M256 76 L412 146 V266 C412 364 345 438 256 468 C167 438 100 364 100 266 V146 Z' fill='%23121215' stroke='%23ff6b00' stroke-width='16'/%3E%3Cpolygon points='274,135 174,272 248,272 232,378 338,236 264,236' fill='%23ff6b00'/%3E%3Cpolygon points='274,135 264,236 338,236' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #08080a;
@@ -25,7 +25,6 @@
       --red: #ef4444;
       --radius-lg: 20px;
       --radius-md: 14px;
-      --radius-sm: 10px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -42,25 +41,24 @@
 
     .container { max-width: 540px; margin: 0 auto; padding: 14px; }
 
-    /* Top Brand Bar */
+    /* Top Header */
     header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 16px;
       background: rgba(8, 8, 10, 0.88);
       backdrop-filter: blur(12px);
       position: sticky; top: 0; z-index: 50;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 900; font-size: 0.95rem; letter-spacing: 1.5px;
-      font-style: italic; text-transform: uppercase;
+      font-weight: 900; font-size: 1rem; letter-spacing: 0.8px;
     }
     .brand svg { width: 28px; height: 28px; filter: drop-shadow(0 0 8px rgba(255, 107, 0, 0.5)); }
     .header-right { display: flex; align-items: center; gap: 10px; }
     .bank-pill {
       background: var(--surface-2); border: 1px solid var(--border);
-      padding: 5px 11px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
+      padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
       display: flex; align-items: center; gap: 5px;
     }
     .bank-pill.debt { border-color: var(--red); background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
@@ -68,7 +66,7 @@
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-    /* Horizontal Date Strip (Like Reference Image) */
+    /* Horizontal Date Strip */
     .date-strip {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
       margin-bottom: 14px;
@@ -78,7 +76,7 @@
       border-radius: 14px; padding: 8px 4px; text-align: center;
       transition: 0.2s;
     }
-    .day-pill .dow { font-size: 0.65rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .day-pill .dow { font-size: 0.65rem; color: var(--muted); font-weight: 700; }
     .day-pill .dom { font-size: 0.92rem; font-weight: 800; margin-top: 2px; }
     .day-pill.has-work { border-color: rgba(255, 107, 0, 0.45); }
     .day-pill.today {
@@ -97,7 +95,7 @@
     .chip-strip::-webkit-scrollbar { display: none; }
     .filter-chip {
       background: var(--surface); border: 1px solid var(--border); color: var(--text-dim);
-      padding: 7px 14px; border-radius: 99px; font-size: 0.76rem; font-weight: 700;
+      padding: 7px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
       white-space: nowrap; cursor: pointer; transition: 0.15s;
     }
     .filter-chip.active {
@@ -107,13 +105,13 @@
 
     /* Section Headers */
     .sec-title {
-      font-size: 0.82rem; font-weight: 900; letter-spacing: 1.2px;
+      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.5px;
       text-transform: uppercase; color: var(--text);
       margin: 16px 0 10px; display: flex; justify-content: space-between; align-items: center;
     }
-    .sec-title span.sub { font-size: 0.72rem; color: var(--fire); font-weight: 700; }
+    .sec-title span.sub { font-size: 0.74rem; color: var(--fire); font-weight: 700; }
 
-    /* Forge Cards */
+    /* Cards */
     .forge-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -123,40 +121,33 @@
       position: relative;
       overflow: hidden;
     }
-    .forge-card.accent-left::before {
-      content: ""; position: absolute; left: 0; top: 14px; bottom: 14px;
-      width: 4px; border-radius: 0 4px 4px 0; background: var(--fire);
-    }
 
-    /* Anvil Goal Item */
-    .anvil-item {
+    /* Goal Item */
+    .goal-item {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 14px 14px 14px 18px;
       margin-bottom: 10px; position: relative;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .anvil-item::before {
+    .goal-item::before {
       content: ""; position: absolute; left: 0; top: 12px; bottom: 12px;
       width: 4px; border-radius: 0 4px 4px 0; background: var(--fire);
     }
-    .anvil-item.done { opacity: 0.5; }
-    .anvil-item.done::before { background: var(--green); }
-    .anvil-item.done .anvil-text { text-decoration: line-through; }
-    .anvil-left { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
-    .anvil-ring {
+    .goal-item.done { opacity: 0.5; }
+    .goal-item.done::before { background: var(--green); }
+    .goal-item.done .goal-text { text-decoration: line-through; }
+    .goal-left { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
+    .goal-ring {
       width: 24px; height: 24px; border-radius: 50%;
       border: 2px solid var(--fire); display: flex; align-items: center; justify-content: center;
       font-size: 0.75rem; font-weight: 900; color: #000; flex-shrink: 0;
     }
-    .anvil-item.done .anvil-ring { background: var(--green); border-color: var(--green); color: #000; }
+    .goal-item.done .goal-ring { background: var(--green); border-color: var(--green); color: #000; }
 
-    /* BATTLE FOCUS RING (Screen 4 in Reference) */
-    .battle-header { text-align: center; margin-bottom: 12px; }
-    .battle-header h2 {
-      font-size: 1.15rem; font-weight: 900; letter-spacing: 2px;
-      font-style: italic; text-transform: uppercase;
-    }
-    .battle-header p { font-size: 0.7rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+    /* Timer Section */
+    .timer-header { text-align: center; margin-bottom: 12px; }
+    .timer-header h2 { font-size: 1.1rem; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase; }
+    .timer-header p { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
     .cat-pills {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
@@ -167,7 +158,7 @@
       color: var(--text-dim); cursor: pointer; transition: 0.15s;
     }
     .cat-pill strong { display: block; font-size: 0.82rem; color: var(--text); }
-    .cat-pill span { font-size: 0.68rem; color: var(--muted); }
+    .cat-pill span { font-size: 0.7rem; color: var(--muted); }
     .cat-pill.active {
       border-color: var(--fire);
       background: linear-gradient(135deg, rgba(255, 107, 0, 0.2), var(--surface-2));
@@ -180,8 +171,8 @@
     }
     .mode-toggle button {
       border: none; background: transparent; color: var(--text-dim);
-      padding: 6px 16px; border-radius: 99px; font-size: 0.72rem; font-weight: 800;
-      text-transform: uppercase; cursor: pointer;
+      padding: 6px 16px; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer;
     }
     .mode-toggle button.active { background: #fff; color: #000; }
 
@@ -199,45 +190,45 @@
       transition: stroke-dashoffset 0.5s linear;
     }
     .ring-center { text-align: center; z-index: 2; }
-    .ring-sub { font-size: 0.65rem; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .ring-sub { font-size: 0.68rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
     .ring-time {
       font-size: 2.55rem; font-weight: 900; font-variant-numeric: tabular-nums;
       letter-spacing: 1px; margin: 2px 0;
     }
     .ring-tag {
-      display: inline-block; font-size: 0.68rem; font-weight: 800;
+      display: inline-block; font-size: 0.7rem; font-weight: 800;
       color: var(--fire); background: var(--fire-dim);
-      padding: 2px 10px; border-radius: 99px;
+      padding: 3px 10px; border-radius: 99px;
     }
 
     .preset-pills { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
     .p-chip {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
-      padding: 5px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      padding: 5px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
     }
     .p-chip.active { border-color: var(--fire); color: var(--fire); background: var(--fire-dim); }
 
-    /* High-Contrast White CTA Button (IGNITE BATTLE) */
-    .btn-ignite {
+    /* Primary White CTA Button */
+    .btn-primary-cta {
       width: 100%; background: #ffffff; color: #08080a; border: none;
       border-radius: var(--radius-md); padding: 15px;
-      font-size: 0.92rem; font-weight: 900; letter-spacing: 1.2px;
+      font-size: 0.92rem; font-weight: 900; letter-spacing: 0.8px;
       text-transform: uppercase; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 8px;
       box-shadow: 0 6px 24px rgba(255, 255, 255, 0.14);
       transition: transform 0.12s;
     }
-    .btn-ignite:active { transform: scale(0.98); }
-    .btn-ignite.running { background: var(--fire); color: #000; box-shadow: 0 6px 24px var(--fire-glow); }
+    .btn-primary-cta:active { transform: scale(0.98); }
+    .btn-primary-cta.running { background: var(--fire); color: #000; box-shadow: 0 6px 24px var(--fire-glow); }
 
     .btn-secondary {
       width: 100%; background: var(--surface-2); color: var(--text);
       border: 1px solid var(--border); border-radius: var(--radius-md);
       padding: 12px; font-size: 0.82rem; font-weight: 800;
-      text-transform: uppercase; cursor: pointer; margin-top: 8px;
+      cursor: pointer; margin-top: 8px;
     }
 
-    /* 21-Day Habit Dots Grid (Screen 1 in Reference) */
+    /* 21-Day Consistency Dots Grid */
     .dots-grid {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 10px;
     }
@@ -255,21 +246,21 @@
       border-color: var(--fire); color: var(--fire);
     }
 
-    /* Legacy Shield Rank Card (Screen 5 in Reference) */
+    /* Rank Card */
     .rank-showcase {
       text-align: center; padding: 22px 16px;
       background: radial-gradient(circle at 50% 35%, rgba(255, 107, 0, 0.18), var(--surface) 70%);
     }
     .shield-emblem {
-      width: 96px; height: 110px; margin: 0 auto 12px;
+      width: 92px; height: 106px; margin: 0 auto 10px;
       filter: drop-shadow(0 0 18px rgba(255, 107, 0, 0.45));
     }
     .rank-title {
-      font-size: 1.5rem; font-weight: 900; letter-spacing: 3px;
-      text-transform: uppercase; font-style: italic;
+      font-size: 1.35rem; font-weight: 900; letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
-    /* Inputs & Generic Controls */
+    /* Inputs & Controls */
     .forge-input {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
       color: var(--text); padding: 11px 14px; border-radius: var(--radius-md);
@@ -278,8 +269,8 @@
     .forge-input:focus { border-color: var(--fire); }
     .form-group { margin-bottom: 12px; }
     .form-group label {
-      display: block; font-size: 0.74rem; color: var(--text-dim);
-      font-weight: 700; margin-bottom: 5px; text-transform: uppercase;
+      display: block; font-size: 0.75rem; color: var(--text-dim);
+      font-weight: 700; margin-bottom: 5px;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .stat-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -288,7 +279,7 @@
       border-radius: var(--radius-md); padding: 12px 8px; text-align: center;
     }
     .stat-tile .val { font-size: 1.12rem; font-weight: 900; color: var(--fire); }
-    .stat-tile .lbl { font-size: 0.68rem; color: var(--text-dim); margin-top: 2px; }
+    .stat-tile .lbl { font-size: 0.7rem; color: var(--text-dim); margin-top: 2px; }
 
     /* Bottom Nav */
     .nav-bar {
@@ -301,7 +292,7 @@
     }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
-      font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+      font-size: 0.7rem; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       padding: 4px; cursor: pointer;
     }
@@ -331,54 +322,52 @@
   <div class="brand">
     <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
       <path d="M256 46 L422 122 V262 C422 368 352 446 256 478 C160 446 90 368 90 262 V122 Z" fill="#16161b" stroke="#ff6b00" stroke-width="24"/>
-      <path d="M180 232 H332 L308 274 H204 Z" fill="#ff6b00"/>
-      <rect x="218" y="274" width="76" height="48" fill="#ff8c38"/>
-      <rect x="188" y="322" width="136" height="28" rx="6" fill="#ffffff"/>
-      <path d="M256 105 C286 146 298 174 276 204 C266 186 252 182 246 198 C230 174 238 140 256 105 Z" fill="#ff6b00"/>
+      <polygon points="274,135 174,272 248,272 232,378 338,236 264,236" fill="#ff6b00"/>
+      <polygon points="274,135 264,236 338,236" fill="#ffffff"/>
     </svg>
-    <span>DISCIPLINE <span style="color:var(--fire);">FORGE</span></span>
+    <span>Focus<span style="color:var(--fire);">OS</span></span>
   </div>
   <div class="header-right">
     <div class="bank-pill" id="bankPill" title="Quỹ giải trí khả dụng">
-      <span>🔥</span>
-      <span id="bankMinutes">30m</span>
+      <span>🔥 Quỹ chơi:</span>
+      <span id="bankMinutes">30p</span>
     </div>
-    <span class="sync-dot" id="syncDot" title="Firebase Cloud"></span>
+    <span class="sync-dot" id="syncDot" title="Trạng thái đồng bộ Firebase"></span>
   </div>
 </header>
 
 <div class="container">
 
   <div class="alert-debt" id="debtAlert">
-    ⚠️ <strong>QUỸ GIẢI TRÍ ĐANG ÂM:</strong> Ngắt MXH/Game ngay và hoàn thành một phiên rèn luyện để gỡ nợ!
+    ⚠️ <strong>Quỹ giải trí đang âm:</strong> Hãy tắt mạng xã hội/game ngay và hoàn thành một phiên học tập trung để gỡ nợ!
   </div>
 
-  <!-- TAB 1: TODAY'S ANVIL (TRANG CHỦ) -->
-  <div id="tab-anvil" class="tab-pane active">
-    <!-- 7-Day Horizontal Strip -->
+  <!-- TAB 1: TỔNG QUAN & MỤC TIÊU HÔM NAY -->
+  <div id="tab-home" class="tab-pane active">
+    <!-- Thanh lịch 7 ngày nằm ngang -->
     <div class="date-strip" id="dateStrip"></div>
 
-    <!-- Quick Filter / Jump Chips -->
+    <!-- Thanh chuyển nhanh -->
     <div class="chip-strip">
-      <button class="filter-chip active" onclick="switchTab('anvil', document.querySelectorAll('.nav-btn')[0])">🔥 Today's Anvil</button>
-      <button class="filter-chip" onclick="switchTab('battle', document.querySelectorAll('.nav-btn')[1])">⚔️ Battle Focus</button>
-      <button class="filter-chip" onclick="switchTab('stats', document.querySelectorAll('.nav-btn')[2])">🏆 Legacy & 21-Day</button>
-      <button class="filter-chip" onclick="switchTab('settings', document.querySelectorAll('.nav-btn')[3])">⚙️ Hệ Thống</button>
+      <button class="filter-chip active" onclick="switchTab('home', document.querySelectorAll('.nav-btn')[0])">🔥 Hôm nay</button>
+      <button class="filter-chip" onclick="switchTab('timer', document.querySelectorAll('.nav-btn')[1])">⏱️ Bấm giờ</button>
+      <button class="filter-chip" onclick="switchTab('stats', document.querySelectorAll('.nav-btn')[2])">📊 Thống kê & Chuỗi</button>
+      <button class="filter-chip" onclick="switchTab('settings', document.querySelectorAll('.nav-btn')[3])">⚙️ Cài đặt</button>
     </div>
 
-    <!-- Summary Progress Card -->
+    <!-- Thẻ tiến độ trong ngày -->
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <div style="font-size:0.7rem; color:var(--muted); font-weight:800; letter-spacing:1px; text-transform:uppercase;" id="bioDateLabel">
-            NGÀY SINH HỌC: --/--
+          <div style="font-size:0.72rem; color:var(--muted); font-weight:700; text-transform:uppercase;" id="bioDateLabel">
+            Ngày sinh học: --/--
           </div>
           <div style="font-size:1.35rem; font-weight:900; margin-top:2px;">
-            <span style="color:var(--fire);" id="todayHighLabel">0p</span> <span style="font-size:0.85rem; color:var(--text-dim); font-weight:600;">/ <span id="targetGoalLabel">90p</span> mục tiêu</span>
+            <span style="color:var(--fire);" id="todayHighLabel">0p</span> <span style="font-size:0.85rem; color:var(--text-dim); font-weight:600;">/ <span id="targetGoalLabel">90p</span> chỉ tiêu học</span>
           </div>
         </div>
-        <button class="filter-chip active" style="padding:10px 16px; font-size:0.8rem;" onclick="switchTab('battle', document.querySelectorAll('.nav-btn')[1])">
-          ▶ VÀO TRẬN
+        <button class="filter-chip active" style="padding:10px 16px; font-size:0.82rem;" onclick="switchTab('timer', document.querySelectorAll('.nav-btn')[1])">
+          ▶ Vào phiên
         </button>
       </div>
       <div style="height:6px; background:var(--surface-3); border-radius:99px; margin-top:12px; overflow:hidden;">
@@ -386,45 +375,45 @@
       </div>
     </div>
 
-    <!-- TODAY'S ANVIL (TOP 3 OBJECTIVES) -->
+    <!-- Top 3 Mục tiêu trong ngày -->
     <div class="sec-title">
-      <span>TODAY'S ANVIL // MỤC TIÊU</span>
-      <span class="sub" id="goalCount">0 / 3 DONE</span>
+      <span>Mục tiêu trọng tâm hôm nay</span>
+      <span class="sub" id="goalCount">0 / 3 Xong</span>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:12px;">
       <input type="text" class="forge-input" style="margin-bottom:0;" id="newGoalInput" placeholder="Thêm việc quan trọng nhất hôm nay (tối đa 3)..." onkeypress="if(event.key==='Enter') addGoal()"/>
-      <button class="filter-chip active" style="border-radius:14px; padding:0 18px; font-size:0.9rem;" onclick="addGoal()">+</button>
+      <button class="filter-chip active" style="border-radius:14px; padding:0 18px; font-size:1rem;" onclick="addGoal()">+</button>
     </div>
 
     <div id="goalList"></div>
 
-    <!-- Today's Logged Sessions -->
+    <!-- Lịch sử phiên hôm nay -->
     <div class="sec-title" style="margin-top:20px;">
-      <span>NHẬT KÝ RÈN LUYỆN HÔM NAY</span>
+      <span>Nhật ký phiên làm việc hôm nay</span>
       <span class="sub" id="todayCraftBadge">Xưởng: 0p</span>
     </div>
-    <div class="forge-card" id="todaySessionsCard">
+    <div class="forge-card">
       <div id="sessionLogs"></div>
     </div>
   </div>
 
-  <!-- TAB 2: BATTLE FOCUS (VÒNG TRÒN ĐẾM GIỜ) -->
-  <div id="tab-battle" class="tab-pane">
-    <div class="battle-header">
-      <h2>BATTLE FOCUS</h2>
-      <p id="battleSubLabel">LOCK IN // NO EXCUSES</p>
+  <!-- TAB 2: BẤM GIỜ TẬP TRUNG -->
+  <div id="tab-timer" class="tab-pane">
+    <div class="timer-header">
+      <h2>Đồng hồ tập trung</h2>
+      <p id="timerRuleHint">Học 45p High Focus = Thưởng +15p giải trí</p>
     </div>
 
-    <!-- Category Selector -->
+    <!-- Chọn đầu việc -->
     <div class="cat-pills">
       <button class="cat-pill active" data-cat="IELTS 7.0" data-energy="high" onclick="selectCategory(this)">
-        <strong>🔥 IELTS 7.0</strong>
-        <span>High Focus • +Quỹ thưởng</span>
+        <strong>🔥 Học IELTS 7.0</strong>
+        <span>Tập trung cao • +Quỹ thưởng</span>
       </button>
       <button class="cat-pill" data-cat="Đồ án & PLC/MOS" data-energy="high" onclick="selectCategory(this)">
         <strong>⚡ Đồ án / PLC / MOS</strong>
-        <span>High Focus • +Quỹ thưởng</span>
+        <span>Tập trung cao • +Quỹ thưởng</span>
       </button>
       <button class="cat-pill" data-cat="Xưởng NTT Store" data-energy="craft" onclick="selectCategory(this)">
         <strong>🛠️ Xưởng NTT Store</strong>
@@ -432,54 +421,54 @@
       </button>
       <button class="cat-pill" data-cat="Việc vặt & Sổ sách" data-energy="low" onclick="selectCategory(this)">
         <strong>📦 Việc vặt / Sổ sách</strong>
-        <span>Low Energy • Vận hành</span>
+        <span>Nhẹ nhàng • Vận hành</span>
       </button>
       <button class="cat-pill" style="grid-column: span 2;" data-cat="Giải trí / MXH / Game" data-energy="leisure" onclick="selectCategory(this)">
-        <strong>🎮 Xả hơi (MXH / Game)</strong>
+        <strong>🎮 Xả hơi (Lướt MXH / Chơi Game)</strong>
         <span>Trừ trực tiếp vào quỹ giải trí theo từng phút</span>
       </button>
     </div>
 
     <div class="forge-card" style="text-align:center;">
       <div class="mode-toggle">
-        <button class="active" id="modePomoBtn" onclick="setTimerMode('pomodoro')">Timer</button>
-        <button id="modeStopBtn" onclick="setTimerMode('stopwatch')">Stopwatch</button>
+        <button class="active" id="modePomoBtn" onclick="setTimerMode('pomodoro')">Đếm ngược</button>
+        <button id="modeStopBtn" onclick="setTimerMode('stopwatch')">Đếm xuôi</button>
       </div>
 
-      <!-- Circular SVG Gauge -->
+      <!-- Vòng tròn đếm giờ SVG -->
       <div class="ring-wrap">
         <svg viewBox="0 0 220 220">
           <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
           <circle class="ring-prog" id="ringProgress" cx="110" cy="110" r="100"></circle>
         </svg>
         <div class="ring-center">
-          <div class="ring-sub" id="ringModeText">REMAINING</div>
+          <div class="ring-sub" id="ringModeText">CÒN LẠI</div>
           <div class="ring-time" id="timerDisplay">45:00</div>
           <div class="ring-tag" id="ringCatBadge">IELTS 7.0</div>
         </div>
       </div>
 
       <div class="preset-pills" id="presetRow">
-        <button class="p-chip" onclick="setPreset(25)">25m</button>
-        <button class="p-chip active" onclick="setPreset(45)">45m</button>
-        <button class="p-chip" onclick="setPreset(60)">60m</button>
-        <button class="p-chip" onclick="setPreset(90)">90m</button>
-        <button class="p-chip" onclick="setPreset(15)">15m (Xả hơi)</button>
+        <button class="p-chip" onclick="setPreset(25)">25 phút</button>
+        <button class="p-chip active" onclick="setPreset(45)">45 phút</button>
+        <button class="p-chip" onclick="setPreset(60)">60 phút</button>
+        <button class="p-chip" onclick="setPreset(90)">90 phút</button>
+        <button class="p-chip" onclick="setPreset(15)">15p (Xả hơi)</button>
       </div>
 
-      <input type="text" class="forge-input" id="sessionNote" placeholder="Ghi chú mục tiêu phiên (VD: Writing Task 2, Hàn pack 5S2P)..."/>
+      <input type="text" class="forge-input" id="sessionNote" placeholder="Ghi chú nội dung phiên (VD: Writing Task 2, Hàn pack 5S2P)..."/>
 
-      <button class="btn-ignite" id="startPauseBtn" onclick="toggleTimer()">▶ IGNITE BATTLE</button>
-      <button class="btn-secondary" id="finishBtn" onclick="finishSession(false)">⏹ KẾT THÚC & LƯU PHIÊN</button>
+      <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">▶ BẮT ĐẦU PHIÊN</button>
+      <button class="btn-secondary" id="finishBtn" onclick="finishSession(false)">⏹ LƯU & KẾT THÚC</button>
     </div>
   </div>
 
-  <!-- TAB 3: LEGACY RANK, 21-DAY DOTS & STATS -->
+  <!-- TAB 3: THỐNG KÊ, CHUỖI 21 NGÀY & GIẤC NGỦ -->
   <div id="tab-stats" class="tab-pane">
-    <!-- Legacy Shield Card (Screen 5 in Reference) -->
+    <!-- Huy hiệu cấp bậc -->
     <div class="forge-card rank-showcase">
-      <div style="font-size:0.7rem; color:var(--muted); letter-spacing:2px; text-transform:uppercase; font-weight:800; margin-bottom:8px;">
-        LEGACY // CẤP BẬC KỶ LUẬT
+      <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:8px;">
+        Cấp độ kỷ luật hiện tại
       </div>
       <svg class="shield-emblem" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -491,50 +480,49 @@
         </defs>
         <path d="M100 12 L182 48 V115 C182 168 147 205 100 220 C53 205 18 168 18 115 V48 Z" fill="url(#shieldGrad)" stroke="#ff6b00" stroke-width="5"/>
         <path d="M100 30 L165 60 V114 C165 156 137 187 100 200 C63 187 35 156 35 114 V60 Z" fill="#0f0f13" stroke="#52525b" stroke-width="2"/>
-        <path d="M100 62 C118 86 124 102 112 118 C106 108 98 106 94 115 C84 101 89 82 100 62 Z" fill="#ff6b00"/>
-        <rect x="74" y="130" width="52" height="10" rx="3" fill="#ffffff"/>
+        <polygon points="108,58 66,118 98,118 90,166 136,104 102,104" fill="#ff6b00"/>
       </svg>
-      <div class="rank-title" id="rankName">IRON</div>
-      <div style="font-size:0.78rem; color:var(--fire); font-weight:800; margin-top:4px;" id="streakText">
-        🔥 STREAK: 0 NGÀY LIÊN TIẾP
+      <div class="rank-title" id="rankName">TẬP SỰ</div>
+      <div style="font-size:0.8rem; color:var(--fire); font-weight:800; margin-top:4px;" id="streakText">
+        🔥 Chuỗi kỷ luật: 0 ngày liên tiếp
       </div>
     </div>
 
-    <!-- 21-Day Discipline Dots (Screen 1 in Reference) -->
+    <!-- Lưới theo dõi 21 ngày -->
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:0.8rem; font-weight:900; letter-spacing:1px; text-transform:uppercase;">21-DAY FORGE MATRIX</span>
-        <span style="font-size:0.72rem; color:var(--fire); font-weight:700;" id="matrixHitCount">0 / 21 NGÀY ĐẠT</span>
+        <span style="font-size:0.8rem; font-weight:800; text-transform:uppercase;">Chuỗi kỷ luật 21 ngày</span>
+        <span style="font-size:0.74rem; color:var(--fire); font-weight:700;" id="matrixHitCount">0 / 21 ngày đạt</span>
       </div>
       <div class="dots-grid" id="dots21Grid"></div>
     </div>
 
-    <!-- Workshop & Study Metrics -->
+    <!-- Chỉ số học tập & Xưởng pin -->
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span style="font-size:0.8rem; font-weight:900; letter-spacing:1px; text-transform:uppercase;">THỐNG KÊ HIỆU SUẤT</span>
-        <button class="filter-chip" style="padding:4px 10px; font-size:0.7rem;" onclick="exportCSV()">📥 Xuất CSV</button>
+        <span style="font-size:0.8rem; font-weight:800; text-transform:uppercase;">Thống kê thời gian</span>
+        <button class="filter-chip" style="padding:4px 10px; font-size:0.72rem;" onclick="exportCSV()">📥 Xuất CSV</button>
       </div>
       <div class="stat-3">
         <div class="stat-tile">
           <div class="val" id="statHighFocus">0h 00p</div>
-          <div class="lbl">High Focus</div>
+          <div class="lbl">Học tập hôm nay</div>
         </div>
         <div class="stat-tile">
           <div class="val" id="statCraft">0h 00p</div>
-          <div class="lbl">NTT Store</div>
+          <div class="lbl">Xưởng hôm nay</div>
         </div>
         <div class="stat-tile">
           <div class="val" id="monthWorkshopHours">0.0h</div>
-          <div class="lbl">Xưởng (Tháng)</div>
+          <div class="lbl">Xưởng (Tháng này)</div>
         </div>
       </div>
     </div>
 
-    <!-- Sleep Tracker -->
+    <!-- Theo dõi giấc ngủ -->
     <div class="forge-card">
-      <div style="font-size:0.8rem; font-weight:900; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px;">
-        🌙 NHỊP SINH HỌC & GIẤC NGỦ
+      <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">
+        🌙 Nhịp sinh học & Giấc ngủ
       </div>
       <div class="grid-2 form-group">
         <div>
@@ -546,70 +534,70 @@
           <input type="time" class="forge-input" style="margin-bottom:0;" id="wakeTimeInput" value="08:00"/>
         </div>
       </div>
-      <button class="btn-secondary" style="border-color:var(--fire); color:var(--fire);" onclick="logSleep()">💾 LƯU GIẤC NGỦ HÔM NAY</button>
+      <button class="btn-secondary" style="border-color:var(--fire); color:var(--fire);" onclick="logSleep()">💾 Lưu giấc ngủ hôm nay</button>
       <div id="sleepLogs" style="margin-top:10px;"></div>
     </div>
   </div>
 
-  <!-- TAB 4: SETTINGS & FIREBASE -->
+  <!-- TAB 4: CÀI ĐẶT & ĐỒNG BỘ -->
   <div id="tab-settings" class="tab-pane">
     <div class="forge-card">
-      <div style="font-size:0.82rem; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:var(--fire); margin-bottom:12px;">
-        ⚙️ LUẬT KỶ LUẬT & TỶ LỆ THƯỞNG PHẠT
+      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--fire); margin-bottom:12px;">
+        ⚙️ Tùy chỉnh quy tắc & Thưởng phạt
       </div>
       <div class="grid-2 form-group">
         <div>
-          <label>Mốc Reset Ngày (Giờ sáng)</label>
+          <label>Mốc sang ngày mới (Giờ sáng)</label>
           <input type="number" class="forge-input" id="cfgResetHour" min="0" max="12" value="5"/>
         </div>
         <div>
-          <label>Quỹ giải trí mặc định/ngày (Phút)</label>
+          <label>Quỹ giải trí cơ bản/ngày (Phút)</label>
           <input type="number" class="forge-input" id="cfgBaseLeisure" min="0" max="300" value="30"/>
         </div>
       </div>
       <div class="grid-2 form-group">
         <div>
-          <label>Phút High Focus nhận thưởng</label>
+          <label>Phút tập trung cao để nhận thưởng</label>
           <input type="number" class="forge-input" id="cfgEarnWorkMin" min="5" max="180" value="45"/>
         </div>
         <div>
-          <label>Phút giải trí thưởng thêm</label>
+          <label>Phút giải trí được cộng thêm</label>
           <input type="number" class="forge-input" id="cfgEarnRewardMin" min="1" max="120" value="15"/>
         </div>
       </div>
       <div class="form-group">
-        <label>Mục tiêu High Focus tối thiểu/ngày để giữ Streak (Phút)</label>
+        <label>Chỉ tiêu học tối thiểu/ngày để giữ chuỗi (Phút)</label>
         <input type="number" class="forge-input" id="cfgStreakTarget" min="15" max="600" value="90"/>
       </div>
-      <button class="btn-ignite" onclick="saveSettings()">LƯU CẤU HÌNH</button>
+      <button class="btn-primary-cta" onclick="saveSettings()">💾 LƯU CÀI ĐẶT</button>
     </div>
 
     <div class="forge-card">
-      <div style="font-size:0.82rem; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:var(--fire); margin-bottom:10px;">
-        ☁️ ĐỒNG BỘ FIREBASE REALTIME DATABASE
+      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--fire); margin-bottom:10px;">
+        ☁️ Đồng bộ Firebase Realtime Database
       </div>
       <div class="form-group">
         <label>Firebase Database URL</label>
         <input type="url" class="forge-input" id="cfgFirebaseUrl" placeholder="https://ntt-store-44e54-default-rtdb.asia-southeast1.firebasedatabase.app"/>
       </div>
       <div class="form-group">
-        <label>Mã bảo mật cá nhân (User Key)</label>
+        <label>Mã bảo mật cá nhân</label>
         <input type="text" class="forge-input" id="cfgUserKey" placeholder="ngthien52"/>
       </div>
       <div class="grid-2">
-        <button class="filter-chip active" style="padding:12px; border-radius:14px;" onclick="saveFirebaseConfig()">🔗 ĐỒNG BỘ LÊN</button>
-        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="pullFromFirebase()">⬇️ TẢI DỮ LIỆU VỀ</button>
+        <button class="filter-chip active" style="padding:12px; border-radius:14px;" onclick="saveFirebaseConfig()">🔗 Đồng bộ lên</button>
+        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="pullFromFirebase()">⬇️ Tải dữ liệu về</button>
       </div>
     </div>
 
     <div class="forge-card">
-      <div style="font-size:0.82rem; font-weight:900; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px;">
-        🛡️ SAO LƯU & KHÔI PHỤC JSON
+      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">
+        🛡️ Sao lưu & Khôi phục dữ liệu
       </div>
       <div class="grid-2">
-        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="backupJSON()">📤 Xuất File Backup</button>
+        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="backupJSON()">📤 Xuất file Backup</button>
         <label class="filter-chip" style="padding:12px; border-radius:14px; text-align:center; cursor:pointer;">
-          📥 Nhập File Backup
+          📥 Nhập file Backup
           <input type="file" accept=".json" style="display:none;" onchange="restoreJSON(event)"/>
         </label>
       </div>
@@ -618,25 +606,25 @@
 
 </div>
 
-<!-- Bottom Nav -->
+<!-- Thanh điều hướng dưới cùng -->
 <nav class="nav-bar">
-  <button class="nav-btn active" onclick="switchTab('anvil', this)">
-    <span class="nav-icon">🔨</span><span>Anvil</span>
+  <button class="nav-btn active" onclick="switchTab('home', this)">
+    <span class="nav-icon">🔥</span><span>Hôm nay</span>
   </button>
-  <button class="nav-btn" onclick="switchTab('battle', this)">
-    <span class="nav-icon">⏱️</span><span>Battle</span>
+  <button class="nav-btn" onclick="switchTab('timer', this)">
+    <span class="nav-icon">⏱️</span><span>Bấm giờ</span>
   </button>
   <button class="nav-btn" onclick="switchTab('stats', this)">
-    <span class="nav-icon">🛡️</span><span>Legacy</span>
+    <span class="nav-icon">📊</span><span>Thống kê</span>
   </button>
   <button class="nav-btn" onclick="switchTab('settings', this)">
-    <span class="nav-icon">⚙️</span><span>System</span>
+    <span class="nav-icon">⚙️</span><span>Cài đặt</span>
   </button>
 </nav>
 
 <script>
   const STORAGE_KEY = 'focus_os_v1_data';
-  const RING_CIRCUMFERENCE = 2 * Math.PI * 100; // 628.3
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 100;
 
   let appData = {
     settings: {
@@ -725,12 +713,12 @@
   }
 
   function setTimerMode(mode) {
-    if (timerState.running) return alert('Dừng hoặc lưu phiên hiện tại trước khi đổi chế độ!');
+    if (timerState.running) return alert('Hãy dừng hoặc lưu phiên hiện tại trước khi đổi chế độ!');
     timerState.mode = mode;
     document.getElementById('modePomoBtn').classList.toggle('active', mode === 'pomodoro');
     document.getElementById('modeStopBtn').classList.toggle('active', mode === 'stopwatch');
     document.getElementById('presetRow').style.display = mode === 'pomodoro' ? 'flex' : 'none';
-    document.getElementById('ringModeText').textContent = mode === 'pomodoro' ? 'REMAINING' : 'ELAPSED';
+    document.getElementById('ringModeText').textContent = mode === 'pomodoro' ? 'CÒN LẠI' : 'ĐÃ TRÔI QUA';
     timerState.elapsedSec = 0;
     timerState.remainingSec = timerState.presetMinutes * 60;
     updateTimerDisplay();
@@ -742,13 +730,13 @@
     timerState.remainingSec = min * 60;
     timerState.elapsedSec = 0;
     document.querySelectorAll('.p-chip').forEach(c => {
-      c.classList.toggle('active', c.textContent.startsWith(min + 'm'));
+      c.classList.toggle('active', c.textContent.startsWith(min + ' '));
     });
     updateTimerDisplay();
   }
 
   function selectCategory(btn) {
-    if (timerState.running) return alert('Đang chạy giờ, hãy kết thúc phiên trước khi đổi nhiệm vụ!');
+    if (timerState.running) return alert('Đang chạy giờ, hãy lưu phiên trước khi đổi đầu việc!');
     document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     timerState.category = btn.dataset.cat;
@@ -764,11 +752,11 @@
     if (timerState.running) {
       clearInterval(timerState.intervalId);
       timerState.running = false;
-      btn.textContent = '▶ RESUME BATTLE';
+      btn.textContent = '▶ TIẾP TỤC PHIÊN';
       btn.classList.remove('running');
     } else {
       timerState.running = true;
-      btn.textContent = '❚❚ PAUSE BATTLE';
+      btn.textContent = '❚❚ TẠM DỪNG';
       btn.classList.add('running');
       timerState.intervalId = setInterval(() => {
         timerState.elapsedSec++;
@@ -794,9 +782,8 @@
       ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
       : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     document.getElementById('timerDisplay').textContent = str;
-    document.title = timerState.running ? `(${str}) DISCIPLINE FORGE` : 'DISCIPLINE FORGE';
+    document.title = timerState.running ? `(${str}) ${timerState.category}` : 'FocusOS';
 
-    // Update SVG Circle Progress
     const ring = document.getElementById('ringProgress');
     if (timerState.mode === 'pomodoro') {
       const total = timerState.presetMinutes * 60 || 1;
@@ -812,7 +799,7 @@
     clearInterval(timerState.intervalId);
     timerState.running = false;
     const btn = document.getElementById('startPauseBtn');
-    btn.textContent = '▶ IGNITE BATTLE';
+    btn.textContent = '▶ BẮT ĐẦU PHIÊN';
     btn.classList.remove('running');
 
     const workedMinutes = Math.round((timerState.elapsedSec / 60) * 10) / 10;
@@ -841,7 +828,7 @@
       document.getElementById('sessionNote').value = '';
       saveAndSync();
       if (autoCompleted) {
-        alert(`🔥 CHIẾN THẮNG! Hoàn thành ${workedMinutes} phút [${timerState.category}]!`);
+        alert(`🎉 Hoàn thành ${workedMinutes} phút [${timerState.category}]!`);
       }
     }
 
@@ -857,7 +844,7 @@
     if (!text) return;
     const day = ensureDayRecord(getBioDateKey());
     if (day.goals.length >= 3) {
-      return alert('Today\'s Anvil chỉ chứa tối đa 3 mục tiêu cốt lõi để tập trung tuyệt đối!');
+      return alert('Chỉ đặt tối đa 3 mục tiêu trọng tâm mỗi ngày để tránh ôm đồm!');
     }
     day.goals.push({ id: Date.now(), text, done: false });
     input.value = '';
@@ -896,7 +883,7 @@
     day.sleep = { sleepT, wakeT, hours };
     saveAndSync();
     renderAll();
-    alert(`Đã lưu giấc ngủ ngày ${bioKey}: ${hours}h.`);
+    alert(`Đã lưu giấc ngủ ngày ${bioKey}: ${hours} tiếng.`);
   }
 
   function calculateStreak() {
@@ -922,10 +909,10 @@
   }
 
   function getRankTitle(streak, totalHighHours) {
-    if (streak >= 30 || totalHighHours >= 100) return 'FORGE MASTER';
-    if (streak >= 14 || totalHighHours >= 40) return 'TITANIUM';
-    if (streak >= 7 || totalHighHours >= 15) return 'STEEL';
-    return 'IRON';
+    if (streak >= 30 || totalHighHours >= 100) return 'BẬC THẦY KỶ LUẬT';
+    if (streak >= 14 || totalHighHours >= 40) return 'THÉP TÔI';
+    if (streak >= 7 || totalHighHours >= 15) return 'CHIẾN BINH';
+    return 'TẬP SỰ';
   }
 
   function formatMinToHr(min) {
@@ -939,13 +926,14 @@
     const day = ensureDayRecord(bioKey);
     const target = Number(appData.settings.streakTarget) || 90;
 
-    document.getElementById('bioDateLabel').textContent = `NGÀY SINH HỌC: ${bioKey.split('-').reverse().join('/')}`;
+    document.getElementById('bioDateLabel').textContent = `Ngày sinh học: ${bioKey.split('-').reverse().join('/')}`;
+    document.getElementById('timerRuleHint').textContent = `Học ${appData.settings.earnWorkMin}p tập trung cao = Thưởng +${appData.settings.earnRewardMin}p giải trí`;
 
     // Bank pill
     const avail = getAvailableLeisure(bioKey);
     const bankPill = document.getElementById('bankPill');
     const alertEl = document.getElementById('debtAlert');
-    document.getElementById('bankMinutes').textContent = `${avail}m`;
+    document.getElementById('bankMinutes').textContent = `${avail}p`;
     if (avail < 0) {
       bankPill.classList.add('debt');
       alertEl.classList.add('show');
@@ -954,7 +942,7 @@
       alertEl.classList.remove('show');
     }
 
-    // 7-Day Horizontal Date Strip (-3 to +3 days around bioKey)
+    // 7-Day Horizontal Date Strip
     const dowNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
     let stripHTML = '';
     for (let offset = -3; offset <= 3; offset++) {
@@ -980,21 +968,21 @@
     document.getElementById('todayProgressBar').style.width = `${Math.min(100, Math.round((highMin / target) * 100))}%`;
     document.getElementById('todayCraftBadge').textContent = `Xưởng: ${Math.round(craftMin)}p`;
 
-    // Anvil Goals
-    document.getElementById('goalCount').textContent = `${day.goals.filter(g => g.done).length} / ${day.goals.length} DONE`;
+    // Goals
+    document.getElementById('goalCount').textContent = `${day.goals.filter(g => g.done).length} / ${day.goals.length} Xong`;
     document.getElementById('goalList').innerHTML = day.goals.length === 0
-      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có mục tiêu trên đe rèn hôm nay.</div>`
+      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có mục tiêu nào cho ngày hôm nay.</div>`
       : day.goals.map(g => `
-        <div class="anvil-item ${g.done ? 'done' : ''}">
-          <div class="anvil-left" onclick="toggleGoal(${g.id})">
-            <div class="anvil-ring">${g.done ? '✓' : ''}</div>
-            <span class="anvil-text" style="font-weight:700; font-size:0.9rem;">${g.text}</span>
+        <div class="goal-item ${g.done ? 'done' : ''}">
+          <div class="goal-left" onclick="toggleGoal(${g.id})">
+            <div class="goal-ring">${g.done ? '✓' : ''}</div>
+            <span class="goal-text" style="font-weight:700; font-size:0.9rem;">${g.text}</span>
           </div>
           <button class="filter-chip" style="padding:4px 10px;" onclick="deleteGoal(${g.id})">✕</button>
         </div>
       `).join('');
 
-    // Today's Session Logs
+    // Session Logs
     document.getElementById('sessionLogs').innerHTML = day.sessions.length === 0
       ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Chưa có phiên nào được ghi nhận hôm nay.</div>`
       : day.sessions.map(s => `
@@ -1003,7 +991,7 @@
             <strong>${s.category}</strong> <span style="color:var(--muted); font-size:0.74rem;">• ${s.timestamp}</span>
             ${s.note ? `<div style="color:var(--text-dim); font-size:0.78rem;">${s.note}</div>` : ''}
           </div>
-          <div style="font-weight:900; color:var(--fire);">+${s.minutes}m</div>
+          <div style="font-weight:900; color:var(--fire);">+${s.minutes}p</div>
         </div>
       `).join('');
 
@@ -1014,7 +1002,7 @@
       totalAllHighMin += (d.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
     });
     document.getElementById('rankName').textContent = getRankTitle(streak, totalAllHighMin / 60);
-    document.getElementById('streakText').textContent = `🔥 STREAK: ${streak} NGÀY LIÊN TIẾP`;
+    document.getElementById('streakText').textContent = `🔥 Chuỗi kỷ luật: ${streak} ngày liên tiếp`;
 
     let dotsHTML = '';
     let hitDays = 0;
@@ -1029,7 +1017,7 @@
       dotsHTML += `<div class="dot-cell ${cls}" title="${k}: ${Math.round(hMin)}p">${dNum}</div>`;
     }
     document.getElementById('dots21Grid').innerHTML = dotsHTML;
-    document.getElementById('matrixHitCount').textContent = `${hitDays} / 21 NGÀY ĐẠT`;
+    document.getElementById('matrixHitCount').textContent = `${hitDays} / 21 ngày đạt`;
 
     // Stats Tab Numbers
     document.getElementById('statHighFocus').textContent = formatMinToHr(highMin);
@@ -1074,7 +1062,7 @@
     appData.settings.streakTarget = Number(document.getElementById('cfgStreakTarget').value);
     saveAndSync();
     renderAll();
-    alert('Đã lưu cấu hình Discipline Forge!');
+    alert('Đã lưu cài đặt thành công!');
   }
 
   function saveFirebaseConfig() {
@@ -1143,7 +1131,7 @@
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `DisciplineForge_${getBioDateKey()}.csv`;
+    a.download = `FocusOS_BaoCao_${getBioDateKey()}.csv`;
     a.click();
   }
 
@@ -1151,7 +1139,7 @@
     const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `DisciplineForge_Backup_${getBioDateKey()}.json`;
+    a.download = `FocusOS_Backup_${getBioDateKey()}.json`;
     a.click();
   }
 
