@@ -1,5 +1,6 @@
-const CACHE_NAME = 'focus-os-cache-v7';
+const CACHE_NAME = 'focus-os-auto-update';
 const ASSETS = ['./', './index.html', './manifest.json'];
+
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
@@ -16,9 +17,18 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
+// Chiến lược Network-First: Luôn ưu tiên tải bản mới nhất khi có mạng, mất mạng mới dùng cache
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
   if (event.request.url.includes('firebaseio.com') || event.request.url.includes('firebasedatabase.app')) return;
+
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request))
+    fetch(event.request)
+      .then(networkRes => {
+        const resClone = networkRes.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
+        return networkRes;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
