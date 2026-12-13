@@ -616,16 +616,14 @@
       <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:4px;">
         Cấp độ kỷ luật mùa giải <span id="rankSeasonYear">2026</span>
       </div>
-  <div id="rankEmblemBox" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:132px; height:144px; margin:6px auto 10px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
-        <svg id="heroShieldSvg" viewBox="-8 -4 216 228" width="132" height="144" style="display:block; overflow:visible;">
-          <g id="heroWings"></g>
-          <polygon id="heroOuter" points="100,10 176,42 168,136 100,212 32,136 24,42" fill="#2e3846" stroke="#64748b" stroke-width="6" stroke-linejoin="round"/>
-          <polygon id="heroInner" points="100,24 162,50 155,130 100,196 45,130 38,50" fill="#171a21" stroke="#94a3b8" stroke-width="2.5"/>
-          <polygon id="heroCrown" points="84,14 100,2 116,14 100,22" fill="#94a3b8"/>
-          <g id="heroCore">
-            <polygon points="100,72 132,90 132,126 100,144 68,126 68,90" fill="none" stroke="#64748b" stroke-width="4"/>
-            <text x="100" y="124" text-anchor="middle" font-size="48" font-weight="900" fill="#94a3b8" font-family="sans-serif">β</text>
-          </g>
+ <div id="rankEmblemBox" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:156px; height:156px; margin:6px auto 10px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+        <svg id="heroShieldSvg" viewBox="0 0 200 200" width="156" height="156" style="width:156px; height:156px; display:block; overflow:visible;">
+          <polyline points="42,72 42,42 72,42" fill="none" stroke="#cbd5e1" stroke-width="10"/>
+          <polyline points="128,42 158,42 158,72" fill="none" stroke="#cbd5e1" stroke-width="10"/>
+          <polyline points="158,128 158,158 128,158" fill="none" stroke="#cbd5e1" stroke-width="10"/>
+          <polyline points="72,158 42,158 42,128" fill="none" stroke="#cbd5e1" stroke-width="10"/>
+          <rect x="64" y="64" width="72" height="72" fill="none" stroke="#64748b" stroke-width="4"/>
+          <text x="100" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#cbd5e1" font-family="sans-serif">β</text>
         </svg>
       </div>
       <div class="rank-badge-pill" id="rankTierPill">BẬC 1 / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH</div>
@@ -1102,21 +1100,21 @@
   }
 
  const RANK_TIERS = [
-    { tier: 1,  name: 'BETA',        days: 0,   hours: 0,    cLight: '#cbd5e1', cMain: '#64748b' },
-    { tier: 2,  name: 'NEWBIE',      days: 3,   hours: 10,   cLight: '#e2e8f0', cMain: '#788496' },
-    { tier: 3,  name: 'BRONZE',      days: 7,   hours: 25,   cLight: '#e2e8f0', cMain: '#9c8259' },
-    { tier: 4,  name: 'SILVER',      days: 14,  hours: 50,   cLight: '#f8fafc', cMain: '#94a3b8' },
-    { tier: 5,  name: 'GOLD',        days: 21,  hours: 85,   cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 6,  name: 'DIAMOND',     days: 30,  hours: 130,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 7,  name: 'WARRIOR',     days: 45,  hours: 190,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 8,  name: 'ELITE',       days: 65,  hours: 260,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 9,  name: 'MASTER',      days: 90,  hours: 340,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 10, name: 'CONQUEROR',   days: 120, hours: 430,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 11, name: 'SOVEREIGN',   days: 150, hours: 530,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 12, name: 'LEGEND',      days: 185, hours: 650,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 13, name: 'SUPREME',     days: 235, hours: 800,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 14, name: 'OBSESSED',    days: 300, hours: 980,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 15, name: 'WAR GOD',     days: 365, hours: 1200, cLight: '#f8fafc', cMain: '#c8a96e' }
+    { tier: 1,  name: 'BETA',        hours: 0,    cLight: '#cbd5e1', cMain: '#64748b' },
+    { tier: 2,  name: 'NEWBIE',      hours: 15,   cLight: '#e2e8f0', cMain: '#788496' },
+    { tier: 3,  name: 'BRONZE',      hours: 40,   cLight: '#e2e8f0', cMain: '#9c8259' },
+    { tier: 4,  name: 'SILVER',      hours: 85,   cLight: '#f8fafc', cMain: '#94a3b8' },
+    { tier: 5,  name: 'GOLD',        hours: 150,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 6,  name: 'DIAMOND',     hours: 240,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 7,  name: 'WARRIOR',     hours: 350,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 8,  name: 'ELITE',       hours: 480,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 9,  name: 'MASTER',      hours: 650,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 10, name: 'CONQUEROR',   hours: 850,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 11, name: 'SOVEREIGN',   hours: 1100, cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 12, name: 'LEGEND',      hours: 1400, cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 13, name: 'SUPREME',     hours: 1750, cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 14, name: 'OBSESSED',    hours: 2100, cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 15, name: 'WAR GOD',     hours: 2500, cLight: '#f8fafc', cMain: '#c8a96e' }
   ];
 
   function buildRankSVGString(t, isModal = false) {
@@ -1323,7 +1321,7 @@
       .reduce((sum, s) => sum + s.minutes, 0);
   }
 
-  function evaluateSeasonalRank(todayKey) {
+function evaluateSeasonalRank(todayKey) {
     const currentYear = todayKey.slice(0, 4);
     const currentMonth = todayKey.slice(0, 7);
     const targetMin = Number(appData.settings.streakTarget) || 90;
@@ -1333,12 +1331,15 @@
         year: currentYear,
         tier: 1,
         peakTier: 1,
+        penaltyTiers: 0,
         lastCheckedMonth: currentMonth
       };
     }
 
     const meta = appData.rankMeta;
+    if (typeof meta.penaltyTiers !== 'number') meta.penaltyTiers = 0;
 
+    // Qua tháng mới: kiểm tra tháng trước nếu < 21 ngày đạt thì cộng dồn 1 bậc phạt (tuột 1 bậc)
     if (meta.lastCheckedMonth && meta.lastCheckedMonth !== currentMonth && meta.lastCheckedMonth.startsWith(currentYear)) {
       const prevMonthPrefix = meta.lastCheckedMonth;
       let hitDaysInPrevMonth = 0;
@@ -1348,28 +1349,33 @@
       });
 
       if (hitDaysInPrevMonth < 21 && meta.tier > 1) {
-        meta.tier = Math.max(1, meta.tier - 1);
+        meta.penaltyTiers++;
       }
       meta.lastCheckedMonth = currentMonth;
     }
 
-    while (meta.tier < RANK_TIERS.length) {
-      const nextTierObj = RANK_TIERS[meta.tier];
-      let seasonWindowMin = 0;
-      for (let i = 0; i < nextTierObj.days; i++) {
-        const k = shiftBioKey(todayKey, -i);
-        if (k.startsWith(currentYear)) {
-          seasonWindowMin += getProductiveMinutesOnDay(k);
-        }
-      }
-      if ((seasonWindowMin / 60) >= nextTierObj.hours) {
-        meta.tier++;
-        if (meta.tier > (meta.peakTier || 1)) meta.peakTier = meta.tier;
+    // Tính tổng giờ tích lũy trong năm hiện tại (chỉ dựa vào giờ, không phụ thuộc chuỗi)
+    let seasonTotalMin = 0;
+    Object.keys(appData.days).filter(k => k.startsWith(currentYear)).forEach(k => {
+      seasonTotalMin += getProductiveMinutesOnDay(k);
+    });
+    const seasonTotalHours = seasonTotalMin / 60;
+
+    // Xác định bậc đạt được theo tổng giờ tích lũy
+    let earnedTier = 1;
+    for (let i = 0; i < RANK_TIERS.length; i++) {
+      if (seasonTotalHours >= RANK_TIERS[i].hours) {
+        earnedTier = RANK_TIERS[i].tier;
       } else {
         break;
       }
     }
 
+    // Hạng thực tế sau khi trừ số bậc bị phạt do tháng không đủ 21 ngày (tối thiểu là 1)
+    meta.tier = Math.max(1, earnedTier - meta.penaltyTiers);
+    if (meta.tier > (meta.peakTier || 1)) meta.peakTier = meta.tier;
+
+    // Đếm số ngày đạt chỉ tiêu trong tháng hiện tại (tự động về 0 khi sang tháng mới)
     let currentMonthHitDays = 0;
     Object.keys(appData.days).filter(k => k.startsWith(currentMonth)).forEach(k => {
       const hMin = (appData.days[k].sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
@@ -1378,21 +1384,12 @@
 
     const curObj = RANK_TIERS[meta.tier - 1];
     const nextObj = meta.tier < RANK_TIERS.length ? RANK_TIERS[meta.tier] : null;
-    let nextWindowHours = 0;
-    if (nextObj) {
-      let minSum = 0;
-      for (let i = 0; i < nextObj.days; i++) {
-        const k = shiftBioKey(todayKey, -i);
-        if (k.startsWith(currentYear)) minSum += getProductiveMinutesOnDay(k);
-      }
-      nextWindowHours = minSum / 60;
-    }
 
     return {
       currentYear,
       curObj,
       nextObj,
-      nextWindowHours,
+      seasonTotalHours,
       currentMonthHitDays,
       peakObj: RANK_TIERS[(meta.peakTier || meta.tier) - 1]
     };
@@ -1409,7 +1406,7 @@
       const isLocked = t.tier > curTier;
       const condText = t.tier === 1
         ? 'Bậc khởi đầu mặc định'
-        : `Đạt ${t.hours} giờ trong vòng ${t.days} ngày`;
+        : `Tích lũy đủ ${t.hours.toLocaleString('vi-VN')} giờ`;
       return `
         <div class="rank-row ${isCur ? 'current' : ''} ${isLocked ? 'locked' : ''}">
           <div class="rank-row-svg" data-tier="${t.tier}"></div>
@@ -1434,7 +1431,6 @@
 
     document.getElementById('rankModalBackdrop').classList.add('open');
   }
-
   function closeRankModal() {
     document.getElementById('rankModalBackdrop').classList.remove('open');
   }
@@ -1735,16 +1731,13 @@
 
     // Vẽ huy hiệu SVG bằng DOMParser trực tiếp để hiển thị sắc nét 100%
 const t = rankInfo.curObj;
-    const heroSvg = document.getElementById('heroShieldSvg');
-    if (heroSvg) {
-      const fullSvg = buildRankSVGString(t, false);
-      const tmp = document.createElement('div');
-      tmp.innerHTML = fullSvg;
-      const svgEl = tmp.querySelector('svg');
-      if (svgEl) {
-        heroSvg.setAttribute('viewBox', '-12 -6 224 220');
-        heroSvg.innerHTML = svgEl.innerHTML;
-      }
+    const emblemBox = document.getElementById('rankEmblemBox');
+    if (emblemBox) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(buildRankSVGString(t, false), 'image/svg+xml');
+      emblemBox.innerHTML = '';
+      emblemBox.appendChild(document.importNode(doc.documentElement, true));
+    }
     }
     document.getElementById('rankTierPill').textContent = `BẬC ${rankInfo.curObj.tier} / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH`;
     const rankNameEl = document.getElementById('rankName');
@@ -1752,14 +1745,17 @@ const t = rankInfo.curObj;
     rankNameEl.style.color = rankInfo.curObj.cLight;
     document.getElementById('streakText').textContent = `Chuỗi hiện tại: ${streak} ngày • Tháng này: ${rankInfo.currentMonthHitDays}/21 ngày đạt`;
 
-    if (rankInfo.nextObj) {
-      const pct = Math.min(100, Math.round((rankInfo.nextWindowHours / rankInfo.nextObj.hours) * 100));
-      document.getElementById('nextRankLabel').textContent = `Mục tiêu lên ${rankInfo.nextObj.name} (${rankInfo.nextObj.days} ngày)`;
-      document.getElementById('nextRankNumbers').textContent = `${rankInfo.nextWindowHours.toFixed(1)}h / ${rankInfo.nextObj.hours}h`;
+  if (rankInfo.nextObj) {
+      const prevHours = rankInfo.curObj.hours;
+      const targetHours = rankInfo.nextObj.hours;
+      const span = Math.max(1, targetHours - prevHours);
+      const pct = Math.min(100, Math.max(0, Math.round(((rankInfo.seasonTotalHours - prevHours) / span) * 100)));
+      document.getElementById('nextRankLabel').textContent = `Mục tiêu lên ${rankInfo.nextObj.name}`;
+      document.getElementById('nextRankNumbers').textContent = `${rankInfo.seasonTotalHours.toFixed(1)}h / ${targetHours}h`;
       document.getElementById('nextRankBar').style.width = `${pct}%`;
     } else {
       document.getElementById('nextRankLabel').textContent = 'ĐÃ CHẠM ĐỈNH CHIẾN THẦN MÙA GIẢI';
-      document.getElementById('nextRankNumbers').textContent = 'MAX 15/15';
+      document.getElementById('nextRankNumbers').textContent = `${rankInfo.seasonTotalHours.toFixed(1)}h • MAX`;
       document.getElementById('nextRankBar').style.width = '100%';
     }
 
