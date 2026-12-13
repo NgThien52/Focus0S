@@ -78,46 +78,92 @@
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-    /* Calendar Bar & Date Strip */
-    .cal-toolbar {
+    /* Full Monthly Calendar Card */
+    .month-cal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+    .cal-header {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 8px; gap: 8px;
+      margin-bottom: 10px; gap: 8px;
     }
+    .cal-nav-group {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cal-arrow-btn {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.15s;
+    }
+    .cal-arrow-btn:active { transform: scale(0.92); background: var(--surface-3); }
     .cal-month-title {
-      font-size: 0.78rem; font-weight: 800; color: var(--text-dim);
+      font-size: 0.9rem; font-weight: 900; color: var(--text);
       text-transform: uppercase; letter-spacing: 0.4px;
-      display: flex; align-items: center; gap: 6px;
+      min-width: 126px; text-align: center;
     }
-    .cal-month-title .ico { color: var(--fire-bright); }
-    .cal-actions { display: flex; align-items: center; gap: 6px; }
-
-    .date-strip {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
-      margin-bottom: 14px;
+    .cal-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+      margin-bottom: 6px; text-align: center;
     }
-    .day-pill {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 7px 4px 6px; text-align: center;
-      cursor: pointer; transition: 0.15s; position: relative;
-      display: flex; flex-direction: column; align-items: center;
+    .cal-weekdays span {
+      font-size: 0.68rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; padding: 2px 0;
     }
-    .day-pill:active { transform: scale(0.95); }
-    .day-pill .dow { font-size: 0.64rem; color: var(--muted); font-weight: 700; }
-    .day-pill .dom { font-size: 0.92rem; font-weight: 800; margin-top: 2px; }
-    .day-dot {
+    .cal-weekdays span.sun { color: #f87171; }
+    .month-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+    }
+    .m-cell {
+      aspect-ratio: 1 / 0.94;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      border-radius: 11px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.12s;
+      position: relative;
+    }
+    .m-cell:active { transform: scale(0.93); }
+    .m-cell.other-month {
+      background: rgba(59, 65, 80, 0.35);
+      opacity: 0.42;
+    }
+    .m-cell .m-num {
+      font-size: 0.84rem; font-weight: 800; line-height: 1.1;
+    }
+    .m-cell .m-dot {
       width: 5px; height: 5px; border-radius: 50%;
       background: transparent; margin-top: 3px;
     }
-    .day-pill.has-item .day-dot { background: var(--fire-bright); }
-    .day-pill.is-today { border-color: var(--fire); }
-    .day-pill.selected {
+    .m-cell.has-item .m-dot {
+      background: var(--red);
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
+    }
+    .m-cell.is-today {
+      border-color: var(--fire-bright);
+    }
+    .m-cell.is-today .m-num {
+      color: var(--fire-bright);
+    }
+    .m-cell.selected {
       background: linear-gradient(180deg, var(--fire-bright) 0%, var(--fire) 100%);
       border-color: var(--fire-bright);
-      color: #000;
-      box-shadow: 0 4px 14px var(--fire-glow);
+      color: #000000;
+      box-shadow: 0 3px 12px var(--fire-glow);
+      opacity: 1;
     }
-    .day-pill.selected .dow { color: rgba(0, 0, 0, 0.78); }
-    .day-pill.selected.has-item .day-dot { background: #000000; }
+    .m-cell.selected .m-num {
+      color: #000000; font-weight: 900;
+    }
+    .m-cell.selected.has-item .m-dot {
+      background: #dc2626;
+      box-shadow: 0 0 0 1.5px #ffffff;
+    }
 
     .filter-chip {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
@@ -378,26 +424,36 @@
 
 <div class="container">
 
-  <!-- TAB 1: TỔNG QUAN & LỊCH VIỆC CẦN LÀM -->
+  <!-- TAB 1: TỔNG QUAN & LỊCH THÁNG VIỆC CẦN LÀM -->
   <div id="tab-home" class="tab-pane active">
-    <div class="cal-toolbar">
-      <div class="cal-month-title">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span id="calMonthLabel">Tháng 12 / 2026</span>
-      </div>
-      <div class="cal-actions">
-        <button class="filter-chip" id="backTodayBtn" style="display:none; border-color:var(--fire); color:var(--fire-bright);" onclick="jumpToToday()">
+    <div class="month-cal-card">
+      <div class="cal-header">
+        <div class="cal-nav-group">
+          <button class="cal-arrow-btn" onclick="changeMonth(-1)" aria-label="Tháng trước">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="cal-month-title" id="calMonthLabel">Tháng 12 / 2026</div>
+          <button class="cal-arrow-btn" onclick="changeMonth(1)" aria-label="Tháng sau">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <button class="filter-chip" id="backTodayBtn" style="border-color:var(--fire); color:var(--fire-bright);" onclick="jumpToToday()">
           <span>Hôm nay</span>
         </button>
-        <label class="filter-chip" style="cursor:pointer; position:relative;">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span>Chọn ngày</span>
-          <input type="date" id="jumpDatePicker" onchange="onPickDate(this.value)" style="position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer;" />
-        </label>
       </div>
-    </div>
 
-    <div class="date-strip" id="dateStrip"></div>
+      <div class="cal-weekdays">
+        <span>T2</span>
+        <span>T3</span>
+        <span>T4</span>
+        <span>T5</span>
+        <span>T6</span>
+        <span>T7</span>
+        <span class="sun">CN</span>
+      </div>
+
+      <div class="month-grid" id="monthGrid"></div>
+    </div>
 
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -721,6 +777,8 @@
   };
 
   let selectedBioKey = null;
+  let viewYear = null;
+  let viewMonth = null; // 0-indexed (0 = Jan, 11 = Dec)
 
   let timerState = {
     mode: 'pomodoro',
@@ -739,11 +797,15 @@
     return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, '0')}-${String(shifted.getDate()).padStart(2, '0')}`;
   }
 
+  function formatKey(y, mZeroIndexed, d) {
+    return `${y}-${String(mZeroIndexed + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  }
+
   function shiftBioKey(bioKey, deltaDays) {
     const [y, m, d] = bioKey.split('-').map(Number);
     const dt = new Date(y, m - 1, d);
     dt.setDate(dt.getDate() + deltaDays);
-    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    return formatKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
   }
 
   function ensureDayRecord(bioKey) {
@@ -759,18 +821,27 @@
 
   function selectDate(bioKey) {
     selectedBioKey = bioKey;
+    const [y, m] = bioKey.split('-').map(Number);
+    viewYear = y;
+    viewMonth = m - 1;
     renderAll();
   }
 
-  function onPickDate(val) {
-    if (!val) return;
-    selectedBioKey = val;
+  function changeMonth(delta) {
+    viewMonth += delta;
+    if (viewMonth > 11) {
+      viewMonth = 0;
+      viewYear++;
+    } else if (viewMonth < 0) {
+      viewMonth = 11;
+      viewYear--;
+    }
     renderAll();
   }
 
   function jumpToToday() {
-    selectedBioKey = getBioDateKey();
-    renderAll();
+    const todayKey = getBioDateKey();
+    selectDate(todayKey);
   }
 
   function playChime() {
@@ -893,7 +964,7 @@
         timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
       });
 
-      selectedBioKey = bioKey;
+      selectDate(bioKey);
       document.getElementById('sessionNote').value = '';
       saveAndSync();
       if (autoCompleted) {
@@ -993,10 +1064,69 @@
     return `${h}h ${String(m).padStart(2, '0')}p`;
   }
 
+  function renderMonthCalendar(todayKey) {
+    const [tY, tM] = todayKey.split('-').map(Number);
+    if (viewYear === null || viewMonth === null) {
+      viewYear = tY;
+      viewMonth = tM - 1;
+    }
+
+    document.getElementById('calMonthLabel').textContent = `Tháng ${viewMonth + 1} / ${viewYear}`;
+    const isViewingTodayMonthAndDay = (selectedBioKey === todayKey && viewYear === tY && viewMonth === tM - 1);
+    document.getElementById('backTodayBtn').style.display = isViewingTodayMonthAndDay ? 'none' : 'inline-flex';
+
+    // Monday-first calculation (0 = Mon, 6 = Sun)
+    const firstDayJS = new Date(viewYear, viewMonth, 1).getDay();
+    const startOffset = (firstDayJS + 6) % 7;
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const prevMonthLastDay = new Date(viewYear, viewMonth, 0).getDate();
+
+    const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+    let html = '';
+
+    for (let i = 0; i < totalCells; i++) {
+      let cellYear = viewYear;
+      let cellMonth = viewMonth;
+      let cellDay = 1;
+      let isOtherMonth = false;
+
+      if (i < startOffset) {
+        isOtherMonth = true;
+        cellDay = prevMonthLastDay - startOffset + i + 1;
+        cellMonth = viewMonth - 1;
+        if (cellMonth < 0) { cellMonth = 11; cellYear--; }
+      } else if (i >= startOffset + daysInMonth) {
+        isOtherMonth = true;
+        cellDay = i - (startOffset + daysInMonth) + 1;
+        cellMonth = viewMonth + 1;
+        if (cellMonth > 11) { cellMonth = 0; cellYear++; }
+      } else {
+        cellDay = i - startOffset + 1;
+      }
+
+      const key = formatKey(cellYear, cellMonth, cellDay);
+      const rec = appData.days[key];
+      const hasItem = rec && ((rec.goals && rec.goals.length > 0) || (rec.sessions && rec.sessions.filter(s => s.energy !== 'leisure').length > 0));
+      const isSelected = key === selectedBioKey;
+      const isRealToday = key === todayKey;
+
+      html += `
+        <div class="m-cell ${isOtherMonth ? 'other-month' : ''} ${isSelected ? 'selected' : ''} ${isRealToday ? 'is-today' : ''} ${hasItem ? 'has-item' : ''}" onclick="selectDate('${key}')">
+          <span class="m-num">${cellDay}</span>
+          <span class="m-dot"></span>
+        </div>
+      `;
+    }
+
+    document.getElementById('monthGrid').innerHTML = html;
+  }
+
   function renderAll() {
     const todayKey = getBioDateKey();
     if (!selectedBioKey) selectedBioKey = todayKey;
     const isToday = selectedBioKey === todayKey;
+
+    renderMonthCalendar(todayKey);
 
     const viewDay = ensureDayRecord(selectedBioKey);
     const todayRec = ensureDayRecord(todayKey);
@@ -1005,9 +1135,6 @@
     const [selY, selM, selD] = selectedBioKey.split('-');
     const formattedViewDate = `${selD}/${selM}/${selY}`;
 
-    document.getElementById('calMonthLabel').textContent = `Tháng ${Number(selM)} / ${selY}`;
-    document.getElementById('jumpDatePicker').value = selectedBioKey;
-    document.getElementById('backTodayBtn').style.display = isToday ? 'none' : 'inline-flex';
     document.getElementById('bioDateLabel').textContent = isToday
       ? `Hôm nay (${formattedViewDate})`
       : `Ngày đang xem: ${formattedViewDate}`;
@@ -1022,27 +1149,6 @@
     // Header total always reflects real today's work
     const realTodayTotalMin = todayRec.sessions.filter(s => s.energy !== 'leisure').reduce((a, b) => a + b.minutes, 0);
     document.getElementById('headerTotalTime').textContent = formatMinToHr(realTodayTotalMin);
-
-    // 7-Day Horizontal Strip centered around selectedBioKey
-    const dowNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-    let stripHTML = '';
-    for (let offset = -3; offset <= 3; offset++) {
-      const k = shiftBioKey(selectedBioKey, offset);
-      const [yy, mm, dd] = k.split('-').map(Number);
-      const dt = new Date(yy, mm - 1, dd);
-      const rec = appData.days[k];
-      const hasItem = rec && ((rec.goals && rec.goals.length > 0) || (rec.sessions && rec.sessions.length > 0));
-      const isSelected = k === selectedBioKey;
-      const isRealToday = k === todayKey;
-      stripHTML += `
-        <div class="day-pill ${isSelected ? 'selected' : ''} ${isRealToday ? 'is-today' : ''} ${hasItem ? 'has-item' : ''}" onclick="selectDate('${k}')">
-          <div class="dow">${dowNames[dt.getDay()]}</div>
-          <div class="dom">${dd}</div>
-          <div class="day-dot"></div>
-        </div>
-      `;
-    }
-    document.getElementById('dateStrip').innerHTML = stripHTML;
 
     // Progress Card for selected date
     const highMin = viewDay.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
@@ -1262,7 +1368,12 @@
         appData = { ...appData, ...parsed, settings: { ...appData.settings, ...(parsed.settings || {}) } };
       } catch (e) {}
     }
-    selectedBioKey = getBioDateKey();
+    const todayKey = getBioDateKey();
+    selectedBioKey = todayKey;
+    const [tY, tM] = todayKey.split('-').map(Number);
+    viewYear = tY;
+    viewMonth = tM - 1;
+
     loadSettingsUI();
     updateTimerDisplay();
     renderAll();
