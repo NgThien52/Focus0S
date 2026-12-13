@@ -1,28 +1,23 @@
 {
-  "name": "Lock In - Kỷ Luật & Hiệu Suất",
+  "name": "Lock In",
   "short_name": "Lock In",
   "description": "Quản lý thời gian, kỷ luật cá nhân và giờ công xưởng",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#08080a",
+  "background_color": "#ffffff",
   "theme_color": "#08080a",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/26a1.png",
-      "sizes": "72x72",
-      "type": "image/png"
-    },
-    {
-      "src": "https://em-content.zobj.net/source/microsoft-teams/363/high-voltage_26a1.png",
+      "src": "./logo.webp",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://em-content.zobj.net/source/microsoft-teams/363/high-voltage_26a1.png",
+      "src": "./logo.webp",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/",
       "purpose": "maskable"
     }
   ]
