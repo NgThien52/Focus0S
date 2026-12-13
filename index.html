@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#08080a" />
+  <meta name="theme-color" content="#16181d" />
   <title>Lock In - Kỷ Luật & Hiệu Suất</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <style>
     :root {
-      --bg: #08080a;
-      --surface: #121215;
-      --surface-2: #1a1a1f;
-      --surface-3: #24242b;
-      --border: #26262e;
-      --text: #ffffff;
-      --text-dim: #9ca3af;
-      --muted: #6b7280;
+      --bg: #16181d;
+      --surface: #20232b;
+      --surface-2: #292d38;
+      --surface-3: #333846;
+      --border: #383e4d;
+      --text: #f8fafc;
+      --text-dim: #cbd5e1;
+      --muted: #94a3b8;
       --fire: #ff6b00;
       --fire-bright: #ff8c38;
-      --fire-glow: rgba(255, 107, 0, 0.25);
-      --fire-dim: rgba(255, 107, 0, 0.14);
+      --fire-glow: rgba(255, 107, 0, 0.28);
+      --fire-dim: rgba(255, 107, 0, 0.16);
       --green: #10b981;
       --red: #ef4444;
       --radius-lg: 20px;
@@ -33,7 +33,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(circle at 50% -10%, rgba(255, 107, 0, 0.16), transparent 55%);
+      background-image: radial-gradient(circle at 50% -10%, rgba(255, 107, 0, 0.14), transparent 60%);
       color: var(--text);
       line-height: 1.45;
       padding-bottom: 88px;
@@ -45,23 +45,27 @@
     header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 16px;
-      background: rgba(8, 8, 10, 0.88);
+      background: rgba(22, 24, 29, 0.92);
       backdrop-filter: blur(12px);
       position: sticky; top: 0; z-index: 50;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--border);
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 900; font-size: 1rem; letter-spacing: 0.8px;
+      font-weight: 900; font-size: 1.05rem; letter-spacing: 0.8px;
     }
-    .brand svg { width: 28px; height: 28px; filter: drop-shadow(0 0 8px rgba(255, 107, 0, 0.5)); }
+    .brand img {
+      width: 30px; height: 30px; border-radius: 8px;
+      object-fit: cover; background: #ffffff;
+      border: 1px solid var(--border);
+    }
     .header-right { display: flex; align-items: center; gap: 10px; }
     .bank-pill {
       background: var(--surface-2); border: 1px solid var(--border);
       padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
       display: flex; align-items: center; gap: 5px;
     }
-    .bank-pill.debt { border-color: var(--red); background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .bank-pill.debt { border-color: var(--red); background: rgba(239, 68, 68, 0.18); color: #fecaca; }
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
@@ -77,14 +81,14 @@
     }
     .day-pill .dow { font-size: 0.65rem; color: var(--muted); font-weight: 700; }
     .day-pill .dom { font-size: 0.92rem; font-weight: 800; margin-top: 2px; }
-    .day-pill.has-work { border-color: rgba(255, 107, 0, 0.45); }
+    .day-pill.has-work { border-color: rgba(255, 107, 0, 0.55); }
     .day-pill.today {
       background: linear-gradient(180deg, var(--fire-bright) 0%, var(--fire) 100%);
       border-color: var(--fire-bright);
       color: #000;
       box-shadow: 0 4px 16px var(--fire-glow);
     }
-    .day-pill.today .dow { color: rgba(0, 0, 0, 0.75); }
+    .day-pill.today .dow { color: rgba(0, 0, 0, 0.78); }
 
     .chip-strip {
       display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px;
@@ -106,7 +110,7 @@
       text-transform: uppercase; color: var(--text);
       margin: 16px 0 10px; display: flex; justify-content: space-between; align-items: center;
     }
-    .sec-title span.sub { font-size: 0.74rem; color: var(--fire); font-weight: 700; }
+    .sec-title span.sub { font-size: 0.74rem; color: var(--fire-bright); font-weight: 700; }
 
     .forge-card {
       background: var(--surface);
@@ -116,6 +120,7 @@
       margin-bottom: 12px;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
     }
 
     .goal-item {
@@ -128,7 +133,7 @@
       content: ""; position: absolute; left: 0; top: 12px; bottom: 12px;
       width: 4px; border-radius: 0 4px 4px 0; background: var(--fire);
     }
-    .goal-item.done { opacity: 0.5; }
+    .goal-item.done { opacity: 0.55; }
     .goal-item.done::before { background: var(--green); }
     .goal-item.done .goal-text { text-decoration: line-through; }
     .goal-left { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
@@ -155,7 +160,7 @@
     .cat-pill span { font-size: 0.7rem; color: var(--muted); }
     .cat-pill.active {
       border-color: var(--fire);
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.2), var(--surface-2));
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.22), var(--surface-2));
     }
     .cat-pill.active strong { color: var(--fire-bright); }
 
@@ -168,7 +173,7 @@
       padding: 6px 16px; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
       cursor: pointer;
     }
-    .mode-toggle button.active { background: #fff; color: #000; }
+    .mode-toggle button.active { background: #ffffff; color: #000; }
 
     .ring-wrap {
       position: relative; width: 230px; height: 230px; margin: 4px auto 16px;
@@ -190,7 +195,7 @@
     }
     .ring-tag {
       display: inline-block; font-size: 0.7rem; font-weight: 800;
-      color: var(--fire); background: var(--fire-dim);
+      color: var(--fire-bright); background: var(--fire-dim);
       padding: 3px 10px; border-radius: 99px;
     }
 
@@ -199,15 +204,15 @@
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
       padding: 5px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
     }
-    .p-chip.active { border-color: var(--fire); color: var(--fire); background: var(--fire-dim); }
+    .p-chip.active { border-color: var(--fire); color: var(--fire-bright); background: var(--fire-dim); }
 
     .btn-primary-cta {
-      width: 100%; background: #ffffff; color: #08080a; border: none;
+      width: 100%; background: #ffffff; color: #16181d; border: none;
       border-radius: var(--radius-md); padding: 15px;
       font-size: 0.92rem; font-weight: 900; letter-spacing: 0.8px;
       text-transform: uppercase; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 6px 24px rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
       transition: transform 0.12s;
     }
     .btn-primary-cta:active { transform: scale(0.98); }
@@ -234,7 +239,7 @@
       box-shadow: 0 0 10px var(--fire-glow);
     }
     .dot-cell.partial {
-      border-color: var(--fire); color: var(--fire);
+      border-color: var(--fire); color: var(--fire-bright);
     }
 
     .rank-showcase {
@@ -267,12 +272,12 @@
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 12px 8px; text-align: center;
     }
-    .stat-tile .val { font-size: 1.12rem; font-weight: 900; color: var(--fire); }
+    .stat-tile .val { font-size: 1.12rem; font-weight: 900; color: var(--fire-bright); }
     .stat-tile .lbl { font-size: 0.7rem; color: var(--text-dim); margin-top: 2px; }
 
     .nav-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(12, 12, 15, 0.95);
+      background: rgba(26, 29, 36, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -284,15 +289,15 @@
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       padding: 4px; cursor: pointer;
     }
-    .nav-btn.active { color: var(--fire); }
+    .nav-btn.active { color: var(--fire-bright); }
     .nav-icon { font-size: 1.2rem; }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
     .alert-debt {
-      background: rgba(239, 68, 68, 0.16); border: 1px solid var(--red);
-      color: #fca5a5; padding: 10px 14px; border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.18); border: 1px solid var(--red);
+      color: #fecaca; padding: 10px 14px; border-radius: var(--radius-md);
       font-size: 0.8rem; margin-bottom: 12px; display: none;
     }
     .alert-debt.show { display: block; }
@@ -308,12 +313,8 @@
 
 <header>
   <div class="brand">
-    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <path d="M256 46 L422 122 V262 C422 368 352 446 256 478 C160 446 90 368 90 262 V122 Z" fill="#16161b" stroke="#ff6b00" stroke-width="24"/>
-      <polygon points="274,135 174,272 248,272 232,378 338,236 264,236" fill="#ff6b00"/>
-      <polygon points="274,135 264,236 338,236" fill="#ffffff"/>
-    </svg>
-    <span>Focus<span style="color:var(--fire);">OS</span></span>
+    <img src="./logo.png" alt="Lock In" />
+    <span>Lock <span style="color:var(--fire);">In</span></span>
   </div>
   <div class="header-right">
     <div class="bank-pill" id="bankPill" title="Quỹ giải trí khả dụng">
@@ -332,10 +333,8 @@
 
   <!-- TAB 1: TỔNG QUAN & MỤC TIÊU HÔM NAY -->
   <div id="tab-home" class="tab-pane active">
-    <!-- Thanh lịch 7 ngày nằm ngang -->
     <div class="date-strip" id="dateStrip"></div>
 
-    <!-- Thanh chuyển nhanh -->
     <div class="chip-strip">
       <button class="filter-chip active" onclick="switchTab('home', document.querySelectorAll('.nav-btn')[0])">🔥 Hôm nay</button>
       <button class="filter-chip" onclick="switchTab('timer', document.querySelectorAll('.nav-btn')[1])">⏱️ Bấm giờ</button>
@@ -343,7 +342,6 @@
       <button class="filter-chip" onclick="switchTab('settings', document.querySelectorAll('.nav-btn')[3])">⚙️ Cài đặt</button>
     </div>
 
-    <!-- Thẻ tiến độ trong ngày -->
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
@@ -351,7 +349,7 @@
             Ngày sinh học: --/--
           </div>
           <div style="font-size:1.35rem; font-weight:900; margin-top:2px;">
-            <span style="color:var(--fire);" id="todayHighLabel">0p</span> <span style="font-size:0.85rem; color:var(--text-dim); font-weight:600;">/ <span id="targetGoalLabel">90p</span> chỉ tiêu học</span>
+            <span style="color:var(--fire-bright);" id="todayHighLabel">0p</span> <span style="font-size:0.85rem; color:var(--text-dim); font-weight:600;">/ <span id="targetGoalLabel">90p</span> chỉ tiêu học</span>
           </div>
         </div>
         <button class="filter-chip active" style="padding:10px 16px; font-size:0.82rem;" onclick="switchTab('timer', document.querySelectorAll('.nav-btn')[1])">
@@ -363,7 +361,6 @@
       </div>
     </div>
 
-    <!-- Top 3 Mục tiêu trong ngày -->
     <div class="sec-title">
       <span>Mục tiêu trọng tâm hôm nay</span>
       <span class="sub" id="goalCount">0 / 3 Xong</span>
@@ -376,7 +373,6 @@
 
     <div id="goalList"></div>
 
-    <!-- Lịch sử phiên hôm nay -->
     <div class="sec-title" style="margin-top:20px;">
       <span>Nhật ký phiên làm việc hôm nay</span>
       <span class="sub" id="todayCraftBadge">Xưởng: 0p</span>
@@ -393,7 +389,6 @@
       <p id="timerRuleHint">Học 45p High Focus = Thưởng +15p giải trí</p>
     </div>
 
-    <!-- Chọn đầu việc -->
     <div class="cat-pills">
       <button class="cat-pill active" data-cat="IELTS 7.0" data-energy="high" onclick="selectCategory(this)">
         <strong>🔥 Học IELTS 7.0</strong>
@@ -423,7 +418,6 @@
         <button id="modeStopBtn" onclick="setTimerMode('stopwatch')">Đếm xuôi</button>
       </div>
 
-      <!-- Vòng tròn đếm giờ SVG -->
       <div class="ring-wrap">
         <svg viewBox="0 0 220 220">
           <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
@@ -453,7 +447,6 @@
 
   <!-- TAB 3: THỐNG KÊ, CHUỖI 21 NGÀY & GIẤC NGỦ -->
   <div id="tab-stats" class="tab-pane">
-    <!-- Huy hiệu cấp bậc -->
     <div class="forge-card rank-showcase">
       <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:8px;">
         Cấp độ kỷ luật hiện tại
@@ -461,31 +454,29 @@
       <svg class="shield-emblem" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#3f3f46"/>
-            <stop offset="50%" stop-color="#18181b"/>
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="50%" stop-color="#1e293b"/>
             <stop offset="100%" stop-color="#ff6b00"/>
           </linearGradient>
         </defs>
         <path d="M100 12 L182 48 V115 C182 168 147 205 100 220 C53 205 18 168 18 115 V48 Z" fill="url(#shieldGrad)" stroke="#ff6b00" stroke-width="5"/>
-        <path d="M100 30 L165 60 V114 C165 156 137 187 100 200 C63 187 35 156 35 114 V60 Z" fill="#0f0f13" stroke="#52525b" stroke-width="2"/>
+        <path d="M100 30 L165 60 V114 C165 156 137 187 100 200 C63 187 35 156 35 114 V60 Z" fill="#16181d" stroke="#64748b" stroke-width="2"/>
         <polygon points="108,58 66,118 98,118 90,166 136,104 102,104" fill="#ff6b00"/>
       </svg>
       <div class="rank-title" id="rankName">TẬP SỰ</div>
-      <div style="font-size:0.8rem; color:var(--fire); font-weight:800; margin-top:4px;" id="streakText">
+      <div style="font-size:0.8rem; color:var(--fire-bright); font-weight:800; margin-top:4px;" id="streakText">
         🔥 Chuỗi kỷ luật: 0 ngày liên tiếp
       </div>
     </div>
 
-    <!-- Lưới theo dõi 21 ngày -->
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <span style="font-size:0.8rem; font-weight:800; text-transform:uppercase;">Chuỗi kỷ luật 21 ngày</span>
-        <span style="font-size:0.74rem; color:var(--fire); font-weight:700;" id="matrixHitCount">0 / 21 ngày đạt</span>
+        <span style="font-size:0.74rem; color:var(--fire-bright); font-weight:700;" id="matrixHitCount">0 / 21 ngày đạt</span>
       </div>
       <div class="dots-grid" id="dots21Grid"></div>
     </div>
 
-    <!-- Chỉ số học tập & Xưởng pin -->
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <span style="font-size:0.8rem; font-weight:800; text-transform:uppercase;">Thống kê thời gian</span>
@@ -507,7 +498,6 @@
       </div>
     </div>
 
-    <!-- Theo dõi giấc ngủ -->
     <div class="forge-card">
       <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">
         🌙 Nhịp sinh học & Giấc ngủ
@@ -522,7 +512,7 @@
           <input type="time" class="forge-input" style="margin-bottom:0;" id="wakeTimeInput" value="08:00"/>
         </div>
       </div>
-      <button class="btn-secondary" style="border-color:var(--fire); color:var(--fire);" onclick="logSleep()">💾 Lưu giấc ngủ hôm nay</button>
+      <button class="btn-secondary" style="border-color:var(--fire); color:var(--fire-bright);" onclick="logSleep()">💾 Lưu giấc ngủ hôm nay</button>
       <div id="sleepLogs" style="margin-top:10px;"></div>
     </div>
   </div>
@@ -530,7 +520,7 @@
   <!-- TAB 4: CÀI ĐẶT & ĐỒNG BỘ -->
   <div id="tab-settings" class="tab-pane">
     <div class="forge-card">
-      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--fire); margin-bottom:12px;">
+      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--fire-bright); margin-bottom:12px;">
         ⚙️ Tùy chỉnh quy tắc & Thưởng phạt
       </div>
       <div class="grid-2 form-group">
@@ -561,7 +551,7 @@
     </div>
 
     <div class="forge-card">
-      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--fire); margin-bottom:10px;">
+      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--fire-bright); margin-bottom:10px;">
         ☁️ Đồng bộ Firebase Realtime Database
       </div>
       <div class="form-group">
@@ -594,7 +584,6 @@
 
 </div>
 
-<!-- Thanh điều hướng dưới cùng -->
 <nav class="nav-bar">
   <button class="nav-btn active" onclick="switchTab('home', this)">
     <span class="nav-icon">🔥</span><span>Hôm nay</span>
@@ -770,7 +759,7 @@
       ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
       : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     document.getElementById('timerDisplay').textContent = str;
-    document.title = timerState.running ? `(${str}) ${timerState.category}` : 'FocusOS';
+    document.title = timerState.running ? `(${str}) ${timerState.category}` : 'Lock In - Kỷ Luật & Hiệu Suất';
 
     const ring = document.getElementById('ringProgress');
     if (timerState.mode === 'pomodoro') {
@@ -917,7 +906,6 @@
     document.getElementById('bioDateLabel').textContent = `Ngày sinh học: ${bioKey.split('-').reverse().join('/')}`;
     document.getElementById('timerRuleHint').textContent = `Học ${appData.settings.earnWorkMin}p tập trung cao = Thưởng +${appData.settings.earnRewardMin}p giải trí`;
 
-    // Bank pill
     const avail = getAvailableLeisure(bioKey);
     const bankPill = document.getElementById('bankPill');
     const alertEl = document.getElementById('debtAlert');
@@ -930,7 +918,6 @@
       alertEl.classList.remove('show');
     }
 
-    // 7-Day Horizontal Date Strip
     const dowNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
     let stripHTML = '';
     for (let offset = -3; offset <= 3; offset++) {
@@ -948,7 +935,6 @@
     }
     document.getElementById('dateStrip').innerHTML = stripHTML;
 
-    // Today's Progress
     const highMin = day.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
     const craftMin = day.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
     document.getElementById('todayHighLabel').textContent = `${Math.round(highMin)}p`;
@@ -956,7 +942,6 @@
     document.getElementById('todayProgressBar').style.width = `${Math.min(100, Math.round((highMin / target) * 100))}%`;
     document.getElementById('todayCraftBadge').textContent = `Xưởng: ${Math.round(craftMin)}p`;
 
-    // Goals
     document.getElementById('goalCount').textContent = `${day.goals.filter(g => g.done).length} / ${day.goals.length} Xong`;
     document.getElementById('goalList').innerHTML = day.goals.length === 0
       ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có mục tiêu nào cho ngày hôm nay.</div>`
@@ -970,7 +955,6 @@
         </div>
       `).join('');
 
-    // Session Logs
     document.getElementById('sessionLogs').innerHTML = day.sessions.length === 0
       ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Chưa có phiên nào được ghi nhận hôm nay.</div>`
       : day.sessions.map(s => `
@@ -979,11 +963,10 @@
             <strong>${s.category}</strong> <span style="color:var(--muted); font-size:0.74rem;">• ${s.timestamp}</span>
             ${s.note ? `<div style="color:var(--text-dim); font-size:0.78rem;">${s.note}</div>` : ''}
           </div>
-          <div style="font-weight:900; color:var(--fire);">+${s.minutes}p</div>
+          <div style="font-weight:900; color:var(--fire-bright);">+${s.minutes}p</div>
         </div>
       `).join('');
 
-    // Streak, Rank & 21-Day Matrix
     const streak = calculateStreak();
     let totalAllHighMin = 0;
     Object.values(appData.days).forEach(d => {
@@ -1007,7 +990,6 @@
     document.getElementById('dots21Grid').innerHTML = dotsHTML;
     document.getElementById('matrixHitCount').textContent = `${hitDays} / 21 ngày đạt`;
 
-    // Stats Tab Numbers
     document.getElementById('statHighFocus').textContent = formatMinToHr(highMin);
     document.getElementById('statCraft').textContent = formatMinToHr(craftMin);
 
@@ -1018,14 +1000,13 @@
     });
     document.getElementById('monthWorkshopHours').textContent = `${(monthCraft / 60).toFixed(1)}h`;
 
-    // Sleep Logs
     const last7Keys = Object.keys(appData.days).sort().reverse().slice(0, 7);
     document.getElementById('sleepLogs').innerHTML = last7Keys.map(k => {
       const sl = appData.days[k].sleep;
       return `
         <div class="log-row" style="font-size:0.8rem;">
           <span style="color:var(--text-dim);">${k}</span>
-          <span>${sl ? `Ngủ ${sl.sleepT} → Dậy ${sl.wakeT} (<strong style="color:var(--fire);">${sl.hours}h</strong>)` : '<span style="color:var(--muted);">Chưa ghi</span>'}</span>
+          <span>${sl ? `Ngủ ${sl.sleepT} → Dậy ${sl.wakeT} (<strong style="color:var(--fire-bright);">${sl.hours}h</strong>)` : '<span style="color:var(--muted);">Chưa ghi</span>'}</span>
         </div>
       `;
     }).join('');
@@ -1119,7 +1100,7 @@
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `FocusOS_BaoCao_${getBioDateKey()}.csv`;
+    a.download = `LockIn_BaoCao_${getBioDateKey()}.csv`;
     a.click();
   }
 
@@ -1127,7 +1108,7 @@
     const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `FocusOS_Backup_${getBioDateKey()}.json`;
+    a.download = `LockIn_Backup_${getBioDateKey()}.json`;
     a.click();
   }
 
