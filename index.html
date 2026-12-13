@@ -1248,8 +1248,8 @@
       starsSVG += `<circle cx="${cx}" cy="182" r="4" fill="${t.color}"/>`;
     }
 
-  return `
-      <svg viewBox="0 0 200 225" width="132" height="144" style="display:block; margin:0 auto; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg">
+ return `
+      <svg viewBox="0 0 200 225" style="width:132px; height:144px; min-width:132px; min-height:144px; display:block; margin:0 auto; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${t.bg1}"/>
@@ -1724,8 +1724,10 @@
     if (appData.settings.firebaseUrl) {
       pullFromFirebase();
     }
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+   if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister());
+      });
     }
   })();
 </script>
