@@ -646,7 +646,7 @@
       <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:6px;">
         Cấp độ kỷ luật mùa giải <span id="rankSeasonYear">2026</span>
       </div>
-      <div id="rankEmblemBox" class="shield-emblem" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật"></div>
+     <div id="rankEmblemBox" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:132px; height:144px; margin:8px auto 12px; cursor:pointer; display:flex; align-items:center; justify-content:center; position:relative; z-index:5;"></div>
       <div class="rank-badge-pill" id="rankTierPill">BẬC 1 / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH</div>
       <div class="rank-title" id="rankName">BETA</div>
       <div class="streak-line">
@@ -1248,8 +1248,12 @@
       starsSVG += `<circle cx="${cx}" cy="182" r="4" fill="${t.color}"/>`;
     }
 
- return `
-      <svg viewBox="0 0 200 225" style="width:132px; height:144px; min-width:132px; min-height:144px; display:block; margin:0 auto; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg">
+const isModal = uid === 'modal';
+    const w = isModal ? '44px' : '132px';
+    const h = isModal ? '50px' : '144px';
+
+    return `
+      <svg viewBox="0 0 200 225" width="${isModal ? 44 : 132}" height="${isModal ? 50 : 144}" style="width:${w}; height:${h}; display:block; margin:0 auto; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${t.bg1}"/>
