@@ -39,6 +39,15 @@
       overflow-x: hidden;
     }
 
+    .ico {
+      width: 16px; height: 16px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0; vertical-align: middle;
+    }
+    .ico-sm { width: 14px; height: 14px; }
+    .ico-lg { width: 20px; height: 20px; }
+
     .container { max-width: 540px; margin: 0 auto; padding: 14px; }
 
     header {
@@ -62,9 +71,11 @@
     .bank-pill {
       background: var(--surface-2); border: 1px solid var(--border);
       padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
-      display: flex; align-items: center; gap: 5px;
+      display: flex; align-items: center; gap: 6px;
     }
+    .bank-pill .ico { color: var(--fire-bright); }
     .bank-pill.debt { border-color: var(--red); background: rgba(239, 68, 68, 0.22); color: #fecaca; }
+    .bank-pill.debt .ico { color: #fecaca; }
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
@@ -93,6 +104,7 @@
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
       padding: 7px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
       white-space: nowrap; cursor: pointer; transition: 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .filter-chip.active {
       background: var(--fire); color: #000; border-color: var(--fire);
@@ -104,6 +116,8 @@
       text-transform: uppercase; color: var(--text);
       margin: 16px 0 10px; display: flex; justify-content: space-between; align-items: center;
     }
+    .sec-title-left { display: flex; align-items: center; gap: 7px; }
+    .sec-title-left .ico { color: var(--fire-bright); }
     .sec-title span.sub { font-size: 0.74rem; color: var(--fire-bright); font-weight: 700; }
 
     .forge-card {
@@ -134,7 +148,7 @@
     .goal-ring {
       width: 24px; height: 24px; border-radius: 50%;
       border: 2px solid var(--fire); display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 900; color: #000; flex-shrink: 0;
+      color: #000; flex-shrink: 0;
     }
     .goal-item.done .goal-ring { background: var(--green); border-color: var(--green); color: #000; }
 
@@ -150,13 +164,18 @@
       border-radius: var(--radius-md); padding: 10px 12px; text-align: left;
       color: var(--text-dim); cursor: pointer; transition: 0.15s;
     }
-    .cat-pill strong { display: block; font-size: 0.82rem; color: var(--text); }
-    .cat-pill span { font-size: 0.7rem; color: var(--muted); }
+    .cat-pill-head {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 800; color: var(--text); margin-bottom: 2px;
+    }
+    .cat-pill-head .ico { color: var(--muted); }
+    .cat-pill span { font-size: 0.7rem; color: var(--muted); display: block; }
     .cat-pill.active {
       border-color: var(--fire);
       background: var(--surface-2);
     }
-    .cat-pill.active strong { color: var(--fire-bright); }
+    .cat-pill.active .cat-pill-head,
+    .cat-pill.active .cat-pill-head .ico { color: var(--fire-bright); }
 
     .mode-toggle {
       display: inline-flex; background: var(--surface-2); padding: 4px;
@@ -217,6 +236,7 @@
       border: 1px solid var(--border); border-radius: var(--radius-md);
       padding: 12px; font-size: 0.82rem; font-weight: 800;
       cursor: pointer; margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
 
     .dots-grid {
@@ -247,6 +267,10 @@
       font-size: 1.35rem; font-weight: 900; letter-spacing: 1.5px;
       text-transform: uppercase;
     }
+    .streak-line {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 0.82rem; color: var(--fire-bright); font-weight: 800; margin-top: 6px;
+    }
 
     .forge-input {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
@@ -269,6 +293,13 @@
     .stat-tile .val { font-size: 1.12rem; font-weight: 900; color: var(--fire-bright); }
     .stat-tile .lbl { font-size: 0.7rem; color: var(--text-dim); margin-top: 2px; }
 
+    .card-heading {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 0.82rem; font-weight: 800; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .card-heading .ico { color: var(--fire-bright); }
+
     .nav-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(41, 45, 56, 0.97);
@@ -284,7 +315,7 @@
       padding: 4px; cursor: pointer;
     }
     .nav-btn.active { color: var(--fire-bright); }
-   .nav-icon {
+    .nav-icon {
       width: 22px; height: 22px;
       display: flex; align-items: center; justify-content: center;
       transition: transform 0.15s ease;
@@ -298,6 +329,7 @@
       transform: translateY(-2px);
       filter: drop-shadow(0 0 6px var(--fire-glow));
     }
+
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
@@ -305,8 +337,9 @@
       background: rgba(239, 68, 68, 0.2); border: 1px solid var(--red);
       color: #fecaca; padding: 10px 14px; border-radius: var(--radius-md);
       font-size: 0.8rem; margin-bottom: 12px; display: none;
+      align-items: center; gap: 8px;
     }
-    .alert-debt.show { display: block; }
+    .alert-debt.show { display: flex; }
 
     .log-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -324,7 +357,8 @@
   </div>
   <div class="header-right">
     <div class="bank-pill" id="bankPill" title="Quỹ giải trí khả dụng">
-      <span>🔥 Quỹ chơi:</span>
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      <span>Quỹ chơi:</span>
       <span id="bankMinutes">30p</span>
     </div>
     <span class="sync-dot" id="syncDot" title="Trạng thái đồng bộ Firebase"></span>
@@ -334,7 +368,8 @@
 <div class="container">
 
   <div class="alert-debt" id="debtAlert">
-    ⚠️ <strong>Quỹ giải trí đang âm:</strong> Hãy tắt mạng xã hội/game ngay và hoàn thành một phiên học tập trung để gỡ nợ!
+    <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div><strong>Quỹ giải trí đang âm:</strong> Hãy tắt mạng xã hội/game ngay và hoàn thành một phiên học tập trung để gỡ nợ!</div>
   </div>
 
   <!-- TAB 1: TỔNG QUAN & MỤC TIÊU HÔM NAY -->
@@ -352,7 +387,8 @@
           </div>
         </div>
         <button class="filter-chip active" style="padding:10px 16px; font-size:0.82rem;" onclick="switchTab('timer', document.querySelectorAll('.nav-btn')[1])">
-          ▶ Vào phiên
+          <svg class="ico ico-sm" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Vào phiên</span>
         </button>
       </div>
       <div style="height:6px; background:var(--surface-3); border-radius:99px; margin-top:12px; overflow:hidden;">
@@ -361,19 +397,27 @@
     </div>
 
     <div class="sec-title">
-      <span>Mục tiêu trọng tâm hôm nay</span>
+      <span class="sec-title-left">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Mục tiêu trọng tâm hôm nay</span>
+      </span>
       <span class="sub" id="goalCount">0 / 3 Xong</span>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:12px;">
       <input type="text" class="forge-input" style="margin-bottom:0;" id="newGoalInput" placeholder="Thêm việc quan trọng nhất hôm nay (tối đa 3)..." onkeypress="if(event.key==='Enter') addGoal()"/>
-      <button class="filter-chip active" style="border-radius:14px; padding:0 18px; font-size:1rem;" onclick="addGoal()">+</button>
+      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addGoal()" aria-label="Thêm mục tiêu">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
     </div>
 
     <div id="goalList"></div>
 
     <div class="sec-title" style="margin-top:20px;">
-      <span>Nhật ký phiên làm việc hôm nay</span>
+      <span class="sec-title-left">
+        <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Nhật ký phiên làm việc hôm nay</span>
+      </span>
       <span class="sub" id="todayCraftBadge">Xưởng: 0p</span>
     </div>
     <div class="forge-card">
@@ -385,28 +429,43 @@
   <div id="tab-timer" class="tab-pane">
     <div class="timer-header">
       <h2>Đồng hồ tập trung</h2>
-      <p id="timerRuleHint">Học 45p High Focus = Thưởng +15p giải trí</p>
+      <p id="timerRuleHint">Học 45p tập trung cao = Thưởng +15p giải trí</p>
     </div>
 
     <div class="cat-pills">
       <button class="cat-pill active" data-cat="IELTS 7.0" data-energy="high" onclick="selectCategory(this)">
-        <strong>🔥 Học IELTS 7.0</strong>
+        <div class="cat-pill-head">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <strong>Học IELTS 7.0</strong>
+        </div>
         <span>Tập trung cao • +Quỹ thưởng</span>
       </button>
       <button class="cat-pill" data-cat="Đồ án & PLC/MOS" data-energy="high" onclick="selectCategory(this)">
-        <strong>⚡ Đồ án / PLC / MOS</strong>
+        <div class="cat-pill-head">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <strong>Đồ án / PLC / MOS</strong>
+        </div>
         <span>Tập trung cao • +Quỹ thưởng</span>
       </button>
       <button class="cat-pill" data-cat="Xưởng NTT Store" data-energy="craft" onclick="selectCategory(this)">
-        <strong>🛠️ Xưởng NTT Store</strong>
+        <div class="cat-pill-head">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <strong>Xưởng NTT Store</strong>
+        </div>
         <span>Kỹ thuật • Tính giờ công</span>
       </button>
       <button class="cat-pill" data-cat="Việc vặt & Sổ sách" data-energy="low" onclick="selectCategory(this)">
-        <strong>📦 Việc vặt / Sổ sách</strong>
+        <div class="cat-pill-head">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <strong>Việc vặt / Sổ sách</strong>
+        </div>
         <span>Nhẹ nhàng • Vận hành</span>
       </button>
       <button class="cat-pill" style="grid-column: span 2;" data-cat="Giải trí / MXH / Game" data-energy="leisure" onclick="selectCategory(this)">
-        <strong>🎮 Xả hơi (Lướt MXH / Chơi Game)</strong>
+        <div class="cat-pill-head">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
+          <strong>Xả hơi (Lướt MXH / Chơi Game)</strong>
+        </div>
         <span>Trừ trực tiếp vào quỹ giải trí theo từng phút</span>
       </button>
     </div>
@@ -439,8 +498,14 @@
 
       <input type="text" class="forge-input" id="sessionNote" placeholder="Ghi chú nội dung phiên (VD: Writing Task 2, Hàn pack 5S2P)..."/>
 
-      <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">▶ BẮT ĐẦU PHIÊN</button>
-      <button class="btn-secondary" id="finishBtn" onclick="finishSession(false)">⏹ LƯU & KẾT THÚC</button>
+      <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">
+        <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>BẮT ĐẦU PHIÊN</span>
+      </button>
+      <button class="btn-secondary" id="finishBtn" onclick="finishSession(false)">
+        <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        <span>LƯU & KẾT THÚC</span>
+      </button>
     </div>
   </div>
 
@@ -463,8 +528,9 @@
         <polygon points="108,58 66,118 98,118 90,166 136,104 102,104" fill="#ff6b00"/>
       </svg>
       <div class="rank-title" id="rankName">TẬP SỰ</div>
-      <div style="font-size:0.8rem; color:var(--fire-bright); font-weight:800; margin-top:4px;" id="streakText">
-        🔥 Chuỗi kỷ luật: 0 ngày liên tiếp
+      <div class="streak-line">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span id="streakText">Chuỗi kỷ luật: 0 ngày liên tiếp</span>
       </div>
     </div>
 
@@ -479,7 +545,10 @@
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <span style="font-size:0.8rem; font-weight:800; text-transform:uppercase;">Thống kê thời gian</span>
-        <button class="filter-chip" style="padding:4px 10px; font-size:0.72rem;" onclick="exportCSV()">📥 Xuất CSV</button>
+        <button class="filter-chip" style="padding:5px 12px; font-size:0.72rem;" onclick="exportCSV()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Xuất CSV</span>
+        </button>
       </div>
       <div class="stat-3">
         <div class="stat-tile">
@@ -498,8 +567,9 @@
     </div>
 
     <div class="forge-card">
-      <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">
-        🌙 Nhịp sinh học & Giấc ngủ
+      <div class="card-heading">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span>Nhịp sinh học & Giấc ngủ</span>
       </div>
       <div class="grid-2 form-group">
         <div>
@@ -511,7 +581,10 @@
           <input type="time" class="forge-input" style="margin-bottom:0;" id="wakeTimeInput" value="08:00"/>
         </div>
       </div>
-      <button class="btn-secondary" style="border-color:var(--fire); color:var(--fire-bright);" onclick="logSleep()">💾 Lưu giấc ngủ hôm nay</button>
+      <button class="btn-secondary" style="border-color:var(--fire); color:var(--fire-bright);" onclick="logSleep()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span>Lưu giấc ngủ hôm nay</span>
+      </button>
       <div id="sleepLogs" style="margin-top:10px;"></div>
     </div>
   </div>
@@ -519,8 +592,9 @@
   <!-- TAB 4: CÀI ĐẶT & ĐỒNG BỘ -->
   <div id="tab-settings" class="tab-pane">
     <div class="forge-card">
-      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--fire-bright); margin-bottom:12px;">
-        ⚙️ Tùy chỉnh quy tắc & Thưởng phạt
+      <div class="card-heading" style="color:var(--fire-bright);">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Tùy chỉnh quy tắc & Thưởng phạt</span>
       </div>
       <div class="grid-2 form-group">
         <div>
@@ -546,12 +620,16 @@
         <label>Chỉ tiêu học tối thiểu/ngày để giữ chuỗi (Phút)</label>
         <input type="number" class="forge-input" id="cfgStreakTarget" min="15" max="600" value="90"/>
       </div>
-      <button class="btn-primary-cta" onclick="saveSettings()">💾 LƯU CÀI ĐẶT</button>
+      <button class="btn-primary-cta" onclick="saveSettings()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span>LƯU CÀI ĐẶT</span>
+      </button>
     </div>
 
     <div class="forge-card">
-      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--fire-bright); margin-bottom:10px;">
-        ☁️ Đồng bộ Firebase Realtime Database
+      <div class="card-heading" style="color:var(--fire-bright);">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        <span>Đồng bộ Firebase Realtime Database</span>
       </div>
       <div class="form-group">
         <label>Firebase Database URL</label>
@@ -562,19 +640,30 @@
         <input type="text" class="forge-input" id="cfgUserKey" placeholder="ngthien52"/>
       </div>
       <div class="grid-2">
-        <button class="filter-chip active" style="padding:12px; border-radius:14px;" onclick="saveFirebaseConfig()">🔗 Đồng bộ lên</button>
-        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="pullFromFirebase()">⬇️ Tải dữ liệu về</button>
+        <button class="filter-chip active" style="padding:12px; border-radius:14px;" onclick="saveFirebaseConfig()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Đồng bộ lên</span>
+        </button>
+        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="pullFromFirebase()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Tải dữ liệu về</span>
+        </button>
       </div>
     </div>
 
     <div class="forge-card">
-      <div style="font-size:0.82rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">
-        🛡️ Sao lưu & Khôi phục dữ liệu
+      <div class="card-heading">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Sao lưu & Khôi phục dữ liệu</span>
       </div>
       <div class="grid-2">
-        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="backupJSON()">📤 Xuất file Backup</button>
-        <label class="filter-chip" style="padding:12px; border-radius:14px; text-align:center; cursor:pointer;">
-          📥 Nhập file Backup
+        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="backupJSON()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Xuất file Backup</span>
+        </button>
+        <label class="filter-chip" style="padding:12px; border-radius:14px; cursor:pointer;">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Nhập file Backup</span>
           <input type="file" accept=".json" style="display:none;" onchange="restoreJSON(event)"/>
         </label>
       </div>
@@ -613,6 +702,11 @@
 <script>
   const STORAGE_KEY = 'focus_os_v1_data';
   const RING_CIRCUMFERENCE = 2 * Math.PI * 100;
+
+  const ICON_PLAY = '<svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+  const ICON_PAUSE = '<svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+  const ICON_CHECK = '<svg class="ico ico-sm" viewBox="0 0 24 24" style="stroke-width:3;"><polyline points="20 6 9 17 4 12"/></svg>';
+  const ICON_X = '<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
   let appData = {
     settings: {
@@ -740,11 +834,11 @@
     if (timerState.running) {
       clearInterval(timerState.intervalId);
       timerState.running = false;
-      btn.textContent = '▶ TIẾP TỤC PHIÊN';
+      btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC PHIÊN</span>`;
       btn.classList.remove('running');
     } else {
       timerState.running = true;
-      btn.textContent = '❚❚ TẠM DỪNG';
+      btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
       btn.classList.add('running');
       timerState.intervalId = setInterval(() => {
         timerState.elapsedSec++;
@@ -787,7 +881,7 @@
     clearInterval(timerState.intervalId);
     timerState.running = false;
     const btn = document.getElementById('startPauseBtn');
-    btn.textContent = '▶ BẮT ĐẦU PHIÊN';
+    btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU PHIÊN</span>`;
     btn.classList.remove('running');
 
     const workedMinutes = Math.round((timerState.elapsedSec / 60) * 10) / 10;
@@ -816,7 +910,7 @@
       document.getElementById('sessionNote').value = '';
       saveAndSync();
       if (autoCompleted) {
-        alert(`🎉 Hoàn thành ${workedMinutes} phút [${timerState.category}]!`);
+        alert(`Hoàn thành ${workedMinutes} phút [${timerState.category}]!`);
       }
     }
 
@@ -959,10 +1053,10 @@
       : day.goals.map(g => `
         <div class="goal-item ${g.done ? 'done' : ''}">
           <div class="goal-left" onclick="toggleGoal(${g.id})">
-            <div class="goal-ring">${g.done ? '✓' : ''}</div>
+            <div class="goal-ring">${g.done ? ICON_CHECK : ''}</div>
             <span class="goal-text" style="font-weight:700; font-size:0.9rem;">${g.text}</span>
           </div>
-          <button class="filter-chip" style="padding:4px 10px;" onclick="deleteGoal(${g.id})">✕</button>
+          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteGoal(${g.id})" aria-label="Xóa mục tiêu">${ICON_X}</button>
         </div>
       `).join('');
 
@@ -984,7 +1078,7 @@
       totalAllHighMin += (d.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
     });
     document.getElementById('rankName').textContent = getRankTitle(streak, totalAllHighMin / 60);
-    document.getElementById('streakText').textContent = `🔥 Chuỗi kỷ luật: ${streak} ngày liên tiếp`;
+    document.getElementById('streakText').textContent = `Chuỗi kỷ luật: ${streak} ngày liên tiếp`;
 
     let dotsHTML = '';
     let hitDays = 0;
