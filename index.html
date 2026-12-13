@@ -1101,236 +1101,203 @@
     return streak;
   }
 
-  const RANK_TIERS = [
-    { tier: 1,  name: 'BETA',        days: 0,   hours: 0,    cLight: '#cbd5e1', cMain: '#64748b', cDark: '#1e293b', glow: 'rgba(148,163,184,0.25)', stage: 1 },
-    { tier: 2,  name: 'NEWBIE',      days: 3,   hours: 10,   cLight: '#e2e8f0', cMain: '#94a3b8', cDark: '#27303f', glow: 'rgba(203,213,225,0.35)', stage: 1 },
-    { tier: 3,  name: 'BRONZE',      days: 7,   hours: 25,   cLight: '#f3b787', cMain: '#b86b35', cDark: '#381e0e', glow: 'rgba(205,127,50,0.45)',  stage: 1 },
-    { tier: 4,  name: 'SILVER',      days: 14,  hours: 50,   cLight: '#ffffff', cMain: '#94a3b8', cDark: '#2a3342', glow: 'rgba(226,232,240,0.5)',  stage: 2 },
-    { tier: 5,  name: 'GOLD',        days: 21,  hours: 85,   cLight: '#fef08a', cMain: '#eab308', cDark: '#422c06', glow: 'rgba(234,179,8,0.55)',   stage: 2 },
-    { tier: 6,  name: 'DIAMOND',     days: 30,  hours: 130,  cLight: '#a5f3fc', cMain: '#06b6d4', cDark: '#0b3442', glow: 'rgba(34,211,238,0.6)',   stage: 2 },
-    { tier: 7,  name: 'WARRIOR',     days: 45,  hours: 190,  cLight: '#fdba74', cMain: '#f97316', cDark: '#431907', glow: 'rgba(249,115,22,0.65)',  stage: 3 },
-    { tier: 8,  name: 'ELITE',       days: 65,  hours: 260,  cLight: '#e9d5ff', cMain: '#a855f7', cDark: '#2e1052', glow: 'rgba(168,85,247,0.65)',  stage: 3 },
-    { tier: 9,  name: 'MASTER',      days: 90,  hours: 340,  cLight: '#fecaca', cMain: '#ef4444', cDark: '#450a0a', glow: 'rgba(239,68,68,0.7)',    stage: 3 },
-    { tier: 10, name: 'CONQUEROR',   days: 120, hours: 430,  cLight: '#fed7aa', cMain: '#ea580c', cDark: '#3b1106', glow: 'rgba(234,88,12,0.75)',   stage: 4 },
-    { tier: 11, name: 'SOVEREIGN',   days: 150, hours: 530,  cLight: '#fef9c3', cMain: '#facc15', cDark: '#3d2807', glow: 'rgba(250,204,21,0.75)',  stage: 4 },
-    { tier: 12, name: 'LEGEND',      days: 185, hours: 650,  cLight: '#ffedd5', cMain: '#fb7185', cDark: '#4c0519', glow: 'rgba(251,113,133,0.8)',  stage: 4 },
-    { tier: 13, name: 'SUPREME',     days: 235, hours: 800,  cLight: '#a7f3d0', cMain: '#10b981', cDark: '#042f24', glow: 'rgba(16,185,129,0.8)',   stage: 5 },
-    { tier: 14, name: 'OBSESSED',    days: 300, hours: 980,  cLight: '#fca5a5', cMain: '#dc2626', cDark: '#260404', glow: 'rgba(220,38,38,0.85)',   stage: 5 },
-    { tier: 15, name: 'WAR GOD',     days: 365, hours: 1200, cLight: '#fef08a', cMain: '#ff6b00', cDark: '#1c0a00', glow: 'rgba(255,107,0,0.95)',   stage: 5 }
+ const RANK_TIERS = [
+    { tier: 1,  name: 'BETA',        days: 0,   hours: 0,    cLight: '#cbd5e1', cMain: '#64748b' },
+    { tier: 2,  name: 'NEWBIE',      days: 3,   hours: 10,   cLight: '#e2e8f0', cMain: '#788496' },
+    { tier: 3,  name: 'BRONZE',      days: 7,   hours: 25,   cLight: '#e2e8f0', cMain: '#9c8259' },
+    { tier: 4,  name: 'SILVER',      days: 14,  hours: 50,   cLight: '#f8fafc', cMain: '#94a3b8' },
+    { tier: 5,  name: 'GOLD',        days: 21,  hours: 85,   cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 6,  name: 'DIAMOND',     days: 30,  hours: 130,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 7,  name: 'WARRIOR',     days: 45,  hours: 190,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 8,  name: 'ELITE',       days: 65,  hours: 260,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 9,  name: 'MASTER',      days: 90,  hours: 340,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 10, name: 'CONQUEROR',   days: 120, hours: 430,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 11, name: 'SOVEREIGN',   days: 150, hours: 530,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 12, name: 'LEGEND',      days: 185, hours: 650,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 13, name: 'SUPREME',     days: 235, hours: 800,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 14, name: 'OBSESSED',    days: 300, hours: 980,  cLight: '#f8fafc', cMain: '#c8a96e' },
+    { tier: 15, name: 'WAR GOD',     days: 365, hours: 1200, cLight: '#f8fafc', cMain: '#c8a96e' }
   ];
 
- function buildRankSVGString(t, isModal = false) {
+  function buildRankSVGString(t, isModal = false) {
     const w = isModal ? 52 : 156;
     const h = isModal ? 52 : 156;
-    const c1 = t.cLight; // Tông sáng kim loại (Trắng thép / Vàng cát)
-    const c2 = t.cMain;  // Tông nhấn chiến thuật
-    const bg = '#222630'; // Nền cắt âm bản sắc nét
+    // Bảng màu Tactical Stencil thống nhất (Trắng thép + Vàng cát quân sự)
+    const wht = t.tier <= 2 ? '#cbd5e1' : '#f1f5f9';
+    const tan = t.tier <= 2 ? '#64748b' : '#c8a96e';
+    const bg  = '#252932';
     let icon = '';
 
     switch (t.tier) {
-      case 1: // BETA: Khối Lục Giác Hở Mạch (Bản thử nghiệm đang lắp ráp)
+      case 1: // BETA: Khung nhắm thử nghiệm cắt 4 góc + Chữ Beta Stencil
         icon = `
-          <polyline points="68,36 100,18 132,36" fill="none" stroke="${c1}" stroke-width="8" stroke-linecap="square"/>
-          <polyline points="154,68 172,100 154,132" fill="none" stroke="${c2}" stroke-width="8" stroke-linecap="square"/>
-          <polyline points="132,164 100,182 68,164" fill="none" stroke="${c1}" stroke-width="8" stroke-linecap="square"/>
-          <polyline points="46,132 28,100 46,68" fill="none" stroke="${c2}" stroke-width="8" stroke-linecap="square"/>
-          <polygon points="100,44 148,72 148,128 100,156 52,128 52,72" fill="none" stroke="${c2}" stroke-width="3" stroke-dasharray="28 12"/>
-          <text x="100" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="${c1}" font-family="sans-serif">β</text>
+          <polyline points="42,72 42,42 72,42" fill="none" stroke="${wht}" stroke-width="10"/>
+          <polyline points="128,42 158,42 158,72" fill="none" stroke="${wht}" stroke-width="10"/>
+          <polyline points="158,128 158,158 128,158" fill="none" stroke="${wht}" stroke-width="10"/>
+          <polyline points="72,158 42,158 42,128" fill="none" stroke="${wht}" stroke-width="10"/>
+          <rect x="64" y="64" width="72" height="72" fill="none" stroke="${tan}" stroke-width="4"/>
+          <text x="100" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="${wht}" font-family="sans-serif">β</text>
         `;
         break;
 
-      case 2: // NEWBIE: Mũi Giáo Khai Phá (Tân binh tiến bước)
+      case 2: // NEWBIE: Mũi tên tiên phong xuyên khung khiên đơn
         icon = `
-          <rect x="44" y="64" width="10" height="72" fill="${c2}"/>
-          <rect x="146" y="64" width="10" height="72" fill="${c2}"/>
-          <polygon points="100,22 138,76 120,76 100,48 80,76 62,76" fill="${c1}"/>
-          <polygon points="100,62 134,112 116,112 100,88 84,112 66,112" fill="${c2}"/>
-          <polygon points="92,104 108,104 108,166 100,180 92,166" fill="${c1}"/>
+          <path d="M48,34 H152 V112 C152,146 100,174 100,174 C100,174 48,146 48,112 Z" fill="none" stroke="${tan}" stroke-width="9"/>
+          <polygon points="100,52 132,90 116,90 116,136 84,136 84,90 68,90" fill="${wht}"/>
         `;
         break;
 
-      case 3: // BRONZE: Đe Rèn & Búa Thép (Tôi luyện kỷ luật thô sơ)
+      case 3: // BRONZE: Đe rèn kỷ luật & Búa thép Stencil
         icon = `
-          <path d="M44,30 H156 V112 C156,148 100,178 100,178 C100,178 44,148 44,112 Z" fill="none" stroke="${c2}" stroke-width="8"/>
-          <!-- Búa rèn giáng xuống -->
-          <rect x="74" y="52" width="52" height="22" rx="3" fill="${c1}"/>
-          <rect x="94" y="74" width="12" height="24" fill="${c2}"/>
-          <!-- Đe thép bên dưới -->
-          <polygon points="62,102 144,102 128,120 74,120" fill="${c1}"/>
-          <polygon points="82,120 118,120 126,144 74,144" fill="${c2}"/>
+          <path d="M44,30 H156 V112 C156,148 100,178 100,178 C100,178 44,148 44,112 Z" fill="none" stroke="${wht}" stroke-width="9"/>
+          <rect x="74" y="52" width="52" height="22" fill="${tan}"/>
+          <rect x="94" y="74" width="12" height="22" fill="${wht}"/>
+          <polygon points="60,100 144,100 128,118 72,118" fill="${wht}"/>
+          <polygon points="82,118 118,118 126,144 74,144" fill="${tan}"/>
         `;
         break;
 
-      case 4: // SILVER: Song Kiếm Chém Chéo (Lưỡi gươm đã mài bén)
+      case 4: // SILVER: Song đoản đao quân sự chém chéo
         icon = `
-          <polygon points="100,24 162,60 150,138 100,178 50,138 38,60" fill="none" stroke="${c2}" stroke-width="7"/>
-          <g transform="rotate(40 100 100)">
-            <polygon points="100,16 109,40 107,122 93,122 91,40" fill="${c1}"/>
-            <rect x="78" y="122" width="44" height="7" fill="${c2}"/>
-            <rect x="94" y="129" width="12" height="34" fill="${c1}"/>
+          <polygon points="100,24 162,60 150,138 100,178 50,138 38,60" fill="none" stroke="${tan}" stroke-width="8"/>
+          <g transform="rotate(42 100 100)">
+            <polygon points="100,16 110,42 108,120 92,120 90,42" fill="${wht}"/>
+            <rect x="76" y="120" width="48" height="8" fill="${tan}"/>
+            <rect x="93" y="128" width="14" height="36" fill="${wht}"/>
           </g>
-          <g transform="rotate(-40 100 100)">
-            <polygon points="100,16 109,40 107,122 93,122 91,40" fill="${c1}" stroke="${bg}" stroke-width="3"/>
-            <rect x="78" y="122" width="44" height="7" fill="${c2}"/>
-            <rect x="94" y="129" width="12" height="34" fill="${c1}"/>
+          <g transform="rotate(-42 100 100)">
+            <polygon points="100,16 110,42 108,120 92,120 90,42" fill="${wht}" stroke="${bg}" stroke-width="4"/>
+            <rect x="76" y="120" width="48" height="8" fill="${tan}"/>
+            <rect x="93" y="128" width="14" height="36" fill="${wht}"/>
           </g>
         `;
         break;
 
-      case 5: // GOLD: Ngôi Sao Bắc Đẩu & Cánh Nguyệt Quế (Chuẩn mực vàng)
+      case 5: // GOLD: Ngôi sao Không Quân & Cánh gạt chiến thuật
         icon = `
-          <!-- Nhánh nguyệt quế hình học trái -->
-          <polygon points="56,144 32,124 44,116 64,134" fill="${c2}"/>
-          <polygon points="44,116 26,90 40,86 54,108" fill="${c1}"/>
-          <polygon points="42,84 36,56 50,58 54,82" fill="${c2}"/>
-          <!-- Nhánh nguyệt quế hình học phải -->
-          <polygon points="144,144 168,124 156,116 136,134" fill="${c2}"/>
-          <polygon points="156,116 174,90 160,86 146,108" fill="${c1}"/>
-          <polygon points="158,84 164,56 150,58 146,82" fill="${c2}"/>
-          <!-- Ngôi sao Bắc Đẩu 4 cánh lớn -->
-          <polygon points="100,26 114,82 164,96 114,110 100,166 86,110 36,96 86,82" fill="${c1}"/>
-          <polygon points="100,66 114,96 100,126 86,96" fill="${c2}"/>
+          <polygon points="10,74 68,74 62,88 18,88" fill="${wht}"/>
+          <polygon points="22,96 66,96 60,110 30,110" fill="${tan}"/>
+          <polygon points="190,74 132,74 138,88 182,88" fill="${wht}"/>
+          <polygon points="178,96 134,96 140,110 170,110" fill="${tan}"/>
+          <polygon points="100,26 156,56 146,132 100,174 54,132 44,56" fill="${bg}" stroke="${wht}" stroke-width="8"/>
+          <polygon points="100,56 111,84 140,84 117,102 125,130 100,113 75,130 83,102 60,84 89,84" fill="${tan}"/>
         `;
         break;
 
-      case 6: // DIAMOND: Khối Tinh Thể Kim Cương Bất Hoại
+      case 6: // DIAMOND: Khối tinh thể Kim Cương cắt góc âm bản
         icon = `
-          <polygon points="100,16 184,100 100,184 16,100" fill="none" stroke="${c2}" stroke-width="7" stroke-dasharray="92 24" stroke-dashoffset="46"/>
-          <polygon points="66,62 134,62 158,92 100,158 42,92" fill="${c1}"/>
-          <polygon points="66,62 134,62 118,92 82,92" fill="${c2}"/>
-          <line x1="42" y1="92" x2="158" y2="92" stroke="${bg}" stroke-width="4.5"/>
-          <polyline points="82,92 100,158 118,92" fill="none" stroke="${bg}" stroke-width="4.5"/>
-          <polyline points="66,62 82,92 100,62 118,92 134,62" fill="none" stroke="${bg}" stroke-width="4"/>
+          <polygon points="100,18 182,100 100,182 18,100" fill="none" stroke="${tan}" stroke-width="8" stroke-dasharray="90 26" stroke-dashoffset="45"/>
+          <polygon points="66,62 134,62 158,92 100,158 42,92" fill="${wht}"/>
+          <polygon points="66,62 134,62 118,92 82,92" fill="${tan}"/>
+          <line x1="42" y1="92" x2="158" y2="92" stroke="${bg}" stroke-width="5"/>
+          <polyline points="82,92 100,158 118,92" fill="none" stroke="${bg}" stroke-width="5"/>
+          <polyline points="66,62 82,92 100,62 118,92 134,62" fill="none" stroke="${bg}" stroke-width="4.5"/>
         `;
         break;
 
-      case 7: // WARRIOR: Mũ Giáp Chiến Binh Spartan (Xông pha trận mạc)
+      case 7: // WARRIOR: Mũ giáp Chiến Binh Spartan Stencil
         icon = `
-          <!-- Mào lông giáp dựng đứng -->
-          <path d="M76,46 C76,20 124,20 124,46 L118,56 H82 Z" fill="${c2}"/>
-          <!-- Khung mũ thép -->
-          <path d="M56,62 H144 L140,136 L112,174 V124 H88 V174 L60,136 Z" fill="${c1}"/>
-          <!-- Khe mắt chữ T âm bản lạnh lùng -->
-          <polygon points="64,88 136,88 136,102 106,102 106,154 94,154 94,102 64,102" fill="${bg}"/>
-          <polygon points="68,74 96,82 96,86 68,80" fill="${c2}"/>
-          <polygon points="132,74 104,82 104,86 132,80" fill="${c2}"/>
+          <path d="M74,46 C74,18 126,18 126,46 L120,58 H80 Z" fill="${tan}"/>
+          <path d="M54,64 H146 L142,138 L112,176 V124 H88 V176 L58,138 Z" fill="${wht}"/>
+          <polygon points="64,90 136,90 136,104 106,104 106,156 94,156 94,104 64,104" fill="${bg}"/>
+          <polygon points="68,74 96,82 96,86 68,80" fill="${tan}"/>
+          <polygon points="132,74 104,82 104,86 132,80" fill="${tan}"/>
         `;
         break;
 
-      case 8: // ELITE: Chim Cắt Tinh Nhuệ Trong Vòng Ngắm (Sát thủ chính xác)
+      case 8: // ELITE: Đầu Chim Cắt Săn Mồi trong vòng ngắm
         icon = `
-          <circle cx="100" cy="100" r="70" fill="none" stroke="${c2}" stroke-width="9" stroke-dasharray="130 22" transform="rotate(-35 100 100)"/>
-          <!-- Đầu chim cắt góc cạnh nhìn nghiêng -->
-          <path d="M54,134 L72,62 L126,54 L154,78 L124,84 L138,98 L104,102 L96,134 Z" fill="${c1}"/>
-          <!-- Mắt chim cắt sắc lẹm -->
+          <circle cx="100" cy="100" r="70" fill="none" stroke="${tan}" stroke-width="10" stroke-dasharray="130 22" transform="rotate(-35 100 100)"/>
+          <path d="M54,134 L72,62 L126,54 L154,78 L124,84 L138,98 L104,102 L96,134 Z" fill="${wht}"/>
           <polygon points="96,72 118,70 112,80 94,78" fill="${bg}"/>
-          <!-- Vạch lông cổ chiến thuật -->
-          <polygon points="62,116 90,110 88,120 58,126" fill="${c2}"/>
+          <polygon points="62,116 90,110 88,120 58,126" fill="${tan}"/>
         `;
         break;
 
-      case 9: // MASTER: Đồng Hồ Cát Vĩnh Cửu & Con Mắt Làm Chủ Thời Gian
+      case 9: // MASTER: Đồng Hồ Cát Vĩnh Cửu (Làm chủ tuyệt đối thời gian)
         icon = `
-          <polygon points="100,18 166,58 166,142 100,182 34,142 34,58" fill="none" stroke="${c2}" stroke-width="8"/>
-          <!-- Khung đồng hồ cát sắc cạnh -->
-          <rect x="62" y="46" width="76" height="9" fill="${c1}"/>
-          <rect x="62" y="145" width="76" height="9" fill="${c1}"/>
-          <polygon points="68,55 132,55 104,100 132,145 68,145 96,100" fill="none" stroke="${c1}" stroke-width="7"/>
-          <!-- Dòng chảy năng lượng ở tâm -->
-          <polygon points="82,66 118,66 100,92" fill="${c2}"/>
-          <polygon points="100,108 122,138 78,138" fill="${c1}"/>
+          <polygon points="100,18 166,58 166,142 100,182 34,142 34,58" fill="none" stroke="${tan}" stroke-width="8"/>
+          <rect x="60" y="44" width="80" height="10" fill="${wht}"/>
+          <rect x="60" y="146" width="80" height="10" fill="${wht}"/>
+          <polygon points="66,54 134,54 104,100 134,146 66,146 96,100" fill="none" stroke="${wht}" stroke-width="8"/>
+          <polygon points="82,66 118,66 100,92" fill="${tan}"/>
+          <polygon points="100,108 122,138 78,138" fill="${wht}"/>
         `;
         break;
 
-      case 10: // CONQUEROR: Đại Kiếm Cắm Xuyên Vương Miện Vỡ (Kẻ chinh phục)
+      case 10: // CONQUEROR: Thanh Đại Kiếm cắm xuyên Vương Miện Vỡ
         icon = `
-          <!-- Cánh kiếm hai bên -->
-          <polygon points="16,86 64,74 60,88 22,100" fill="${c2}"/>
-          <polygon points="26,108 64,96 60,110 32,122" fill="${c1}"/>
-          <polygon points="184,86 136,74 140,88 178,100" fill="${c2}"/>
-          <polygon points="174,108 136,96 140,110 168,122" fill="${c1}"/>
-          <!-- Vương miện bị chém đôi -->
-          <polygon points="56,136 52,92 74,110 88,88 92,136" fill="${c2}"/>
-          <polygon points="144,136 148,92 126,110 112,88 108,136" fill="${c2}"/>
-          <!-- Thanh Đại Kiếm cắm xuyên thẳng tâm -->
-          <polygon points="100,14 110,44 107,164 100,188 93,164 90,44" fill="${c1}" stroke="${bg}" stroke-width="3"/>
-          <rect x="74" y="44" width="52" height="9" rx="2" fill="${c1}"/>
+          <polygon points="14,84 64,72 60,86 20,98" fill="${tan}"/>
+          <polygon points="24,106 64,94 60,108 30,120" fill="${wht}"/>
+          <polygon points="186,84 136,72 140,86 180,98" fill="${tan}"/>
+          <polygon points="176,106 136,94 140,108 170,120" fill="${wht}"/>
+          <polygon points="54,138 50,92 72,110 88,88 92,138" fill="${tan}"/>
+          <polygon points="146,138 150,92 128,110 112,88 108,138" fill="${tan}"/>
+          <polygon points="100,12 110,44 107,164 100,190 93,164 90,44" fill="${wht}" stroke="${bg}" stroke-width="4"/>
+          <rect x="72" y="44" width="56" height="10" fill="${wht}"/>
         `;
         break;
 
       case 11: // SOVEREIGN: Vương Miện Sắt 5 Đỉnh & Khiên Đế Vương
         icon = `
-          <!-- Vương miện 5 đỉnh sắc nhọn -->
-          <polygon points="48,74 44,32 70,56 86,28 100,52 114,28 130,56 156,32 152,74" fill="${c1}"/>
-          <polygon points="100,16 108,34 100,46 92,34" fill="${c2}"/>
-          <!-- Khiên hoàng gia gắn liền bên dưới -->
-          <path d="M50,82 H150 V126 C150,158 100,184 100,184 C100,184 50,158 50,126 Z" fill="none" stroke="${c1}" stroke-width="9"/>
-          <polygon points="100,96 124,122 100,156 76,122" fill="${c2}"/>
-          <polygon points="100,110 110,122 100,138 90,122" fill="${c1}"/>
+          <polygon points="48,74 44,32 70,56 86,28 100,52 114,28 130,56 156,32 152,74" fill="${tan}"/>
+          <polygon points="100,14 108,32 100,44 92,32" fill="${wht}"/>
+          <path d="M50,82 H150 V126 C150,158 100,184 100,184 C100,184 50,158 50,126 Z" fill="none" stroke="${wht}" stroke-width="9"/>
+          <polygon points="100,96 124,122 100,156 76,122" fill="${tan}"/>
+          <polygon points="100,110 110,122 100,138 90,122" fill="${wht}"/>
         `;
         break;
 
-      case 12: // LEGEND: Phượng Hoàng Tái Sinh Sải Cánh (Huyền thoại bất tử)
+      case 12: // LEGEND: Đại Bàng / Phượng Hoàng Tung Cánh Stencil
         icon = `
-          <!-- Cánh phượng hoàng 3 tầng sắc bén -->
-          <polygon points="88,76 8,36 22,64 82,92" fill="${c1}"/>
-          <polygon points="82,98 18,70 32,96 80,114" fill="${c2}"/>
-          <polygon points="80,120 34,104 48,126 84,136" fill="${c1}"/>
-          <polygon points="112,76 192,36 178,64 118,92" fill="${c1}"/>
-          <polygon points="118,98 182,70 168,96 120,114" fill="${c2}"/>
-          <polygon points="120,120 166,104 152,126 116,136" fill="${c1}"/>
-          <!-- Đầu mào lửa & Đuôi phượng hoàng -->
-          <polygon points="100,24 114,52 106,62 112,138 100,182 88,138 94,62 86,52" fill="${c1}"/>
-          <polygon points="100,136 126,164 100,186 74,164" fill="${c2}"/>
+          <polygon points="88,76 8,36 22,64 82,92" fill="${wht}"/>
+          <polygon points="82,98 18,70 32,96 80,114" fill="${tan}"/>
+          <polygon points="80,120 34,104 48,126 84,136" fill="${wht}"/>
+          <polygon points="112,76 192,36 178,64 118,92" fill="${wht}"/>
+          <polygon points="118,98 182,70 168,96 120,114" fill="${tan}"/>
+          <polygon points="120,120 166,104 152,126 116,136" fill="${wht}"/>
+          <polygon points="100,24 114,52 106,62 112,138 100,182 88,138 94,62 86,52" fill="${wht}"/>
+          <polygon points="100,136 126,164 100,186 74,164" fill="${tan}"/>
         `;
         break;
 
       case 13: // SUPREME: Thánh Ấn Mặt Trời & Đôi Cánh Tối Thượng
         icon = `
-          <!-- Đôi cánh thép 2 tầng vươn cao -->
-          <polygon points="62,68 6,24 18,76 62,92" fill="${c1}"/>
-          <polygon points="58,96 14,88 32,128 66,124" fill="${c2}"/>
-          <polygon points="138,68 194,24 182,76 138,92" fill="${c1}"/>
-          <polygon points="142,96 186,88 168,128 134,124" fill="${c2}"/>
-          <!-- Mặt trời 8 tia sắc lẹm ở tâm -->
-          <polygon points="100,26 112,74 154,54 126,92 174,104 126,116 154,154 112,134 100,182 88,134 46,154 74,116 26,104 74,92 46,54 88,74" fill="${c1}"/>
-          <circle cx="100" cy="104" r="22" fill="${bg}" stroke="${c2}" stroke-width="6"/>
-          <circle cx="100" cy="104" r="9" fill="${c1}"/>
+          <polygon points="62,68 6,24 18,76 62,92" fill="${wht}"/>
+          <polygon points="58,96 14,88 32,128 66,124" fill="${tan}"/>
+          <polygon points="138,68 194,24 182,76 138,92" fill="${wht}"/>
+          <polygon points="142,96 186,88 168,128 134,124" fill="${tan}"/>
+          <polygon points="100,26 112,74 154,54 126,92 174,104 126,116 154,154 112,134 100,182 88,134 46,154 74,116 26,104 74,92 46,54 88,74" fill="${wht}"/>
+          <circle cx="100" cy="104" r="22" fill="${bg}" stroke="${tan}" stroke-width="6"/>
+          <circle cx="100" cy="104" r="9" fill="${wht}"/>
         `;
         break;
 
-      case 14: // OBSESSED: Ngọn Lửa Cuồng Nhiệt Trong Vòng Xích Sắt (Ám ảnh kỷ luật)
+      case 14: // OBSESSED: Ngọn Lửa Bất Diệt Khóa Trong Vòng Gai Sắt
         icon = `
-          <!-- Vòng xích / Gai thép bao quanh -->
-          <circle cx="100" cy="104" r="66" fill="none" stroke="${c2}" stroke-width="9" stroke-dasharray="26 10"/>
-          <polygon points="100,16 110,34 90,34" fill="${c1}"/>
-          <polygon points="100,192 110,174 90,174" fill="${c1}"/>
-          <polygon points="16,104 34,94 34,114" fill="${c1}"/>
-          <polygon points="184,104 166,94 166,114" fill="${c1}"/>
-          <!-- Ngọn lửa bùng cháy dữ dội bên trong -->
-          <path d="M100,44 C128,76 142,102 136,128 C132,148 116,158 100,158 C84,158 68,148 64,128 C58,104 70,84 84,72 C82,88 90,96 96,96 C88,76 92,58 100,44 Z" fill="${c1}"/>
+          <circle cx="100" cy="104" r="66" fill="none" stroke="${tan}" stroke-width="10" stroke-dasharray="26 10"/>
+          <polygon points="100,14 110,34 90,34" fill="${wht}"/>
+          <polygon points="100,194 110,174 90,174" fill="${wht}"/>
+          <polygon points="14,104 34,94 34,114" fill="${wht}"/>
+          <polygon points="186,104 166,94 166,114" fill="${wht}"/>
+          <path d="M100,44 C128,76 142,102 136,128 C132,148 116,158 100,158 C84,158 68,148 64,128 C58,104 70,84 84,72 C82,88 90,96 96,96 C88,76 92,58 100,44 Z" fill="${wht}"/>
           <path d="M100,92 C112,108 116,122 112,136 C108,146 104,150 100,150 C96,150 92,146 88,136 C84,122 88,108 100,92 Z" fill="${bg}"/>
         `;
         break;
 
-      case 15: // WAR GOD: Ấn Ký Chiến Thần Tối Thượng (Mũ Sừng Sấm Sét + Thần Kiếm + Cánh Thần)
+      case 15: // WAR GOD: Ấn Ký Chiến Thần (Mũ Giáp Sừng + Thần Kiếm + Đôi Cánh)
         icon = `
-          <!-- Đôi cánh Chiến Thần sải rộng 2 tầng -->
-          <polygon points="56,64 4,20 18,76 58,92" fill="${c1}"/>
-          <polygon points="54,96 12,88 30,132 64,128" fill="${c2}"/>
-          <polygon points="144,64 196,20 182,76 142,92" fill="${c1}"/>
-          <polygon points="146,96 188,88 170,132 136,128" fill="${c2}"/>
-          <!-- Thanh Thần Kiếm xuyên dọc phía sau -->
-          <polygon points="100,8 109,38 107,172 100,196 93,172 91,38" fill="${c2}"/>
-          <!-- Sừng Chiến Thần vươn cao -->
-          <path d="M62,74 C44,54 44,28 64,16 C58,34 64,48 78,56 Z" fill="${c1}"/>
-          <path d="M138,74 C156,54 156,28 136,16 C142,34 136,48 122,56 Z" fill="${c1}"/>
-          <!-- Mũ giáp Chiến Thần -->
-          <path d="M64,66 H136 L132,134 L112,166 V122 H88 V166 L68,134 Z" fill="${c1}" stroke="${bg}" stroke-width="3"/>
-          <!-- Khe mắt Chiến Thần rực lửa -->
+          <polygon points="56,64 4,20 18,76 58,92" fill="${wht}"/>
+          <polygon points="54,96 12,88 30,132 64,128" fill="${tan}"/>
+          <polygon points="144,64 196,20 182,76 142,92" fill="${wht}"/>
+          <polygon points="146,96 188,88 170,132 136,128" fill="${tan}"/>
+          <polygon points="100,8 109,38 107,172 100,196 93,172 91,38" fill="${tan}"/>
+          <path d="M62,74 C44,54 44,28 64,16 C58,34 64,48 78,56 Z" fill="${wht}"/>
+          <path d="M138,74 C156,54 156,28 136,16 C142,34 136,48 122,56 Z" fill="${wht}"/>
+          <path d="M64,66 H136 L132,134 L112,166 V122 H88 V166 L68,134 Z" fill="${wht}" stroke="${bg}" stroke-width="4"/>
           <polygon points="70,92 130,92 130,104 105,104 105,148 95,148 95,104 70,104" fill="${bg}"/>
-          <polygon points="74,80 96,88 74,88" fill="${c2}"/>
-          <polygon points="126,80 104,88 126,88" fill="${c2}"/>
+          <polygon points="74,80 96,88 74,88" fill="${tan}"/>
+          <polygon points="126,80 104,88 126,88" fill="${tan}"/>
         `;
         break;
     }
