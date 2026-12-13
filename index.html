@@ -325,9 +325,10 @@
       text-align: center; padding: 20px 16px;
       background: var(--surface);
     }
-    .shield-emblem {
-      width: 104px; height: 118px; margin: 0 auto 8px;
+ .shield-emblem {
+      width: 132px; height: 144px; margin: 0 auto 8px;
       cursor: pointer; transition: transform 0.15s ease;
+      display: flex; align-items: center; justify-content: center;
     }
     .shield-emblem:active { transform: scale(0.95); }
     .rank-badge-pill {
@@ -678,14 +679,6 @@
         </div>
         <div class="rank-modal-body" id="rankModalList"></div>
       </div>
-    </div>
-
-    <div class="forge-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:0.8rem; font-weight:800; text-transform:uppercase;">Chuỗi kỷ luật 21 ngày</span>
-        <span style="font-size:0.74rem; color:var(--fire-bright); font-weight:700;" id="matrixHitCount">0 / 21 ngày đạt</span>
-      </div>
-      <div class="dots-grid" id="dots21Grid"></div>
     </div>
 
     <div class="forge-card">
@@ -1144,72 +1137,134 @@
     { tier: 15, name: 'WAR GOD',     days: 365, hours: 1200, color: '#fde047', stroke: '#ff6b00', bg1: '#451a03', bg2: '#121318', icon: 'wargod' }
   ];
 
-  function getRankSVG(t, uid = 'main') {
+ function getRankSVG(t, uid = 'main') {
     const gid = `rg_${t.tier}_${uid}`;
+    const glowId = `gl_${t.tier}_${uid}`;
     let core = '';
+
     switch (t.icon) {
-      case 'beta':
-        core = `<text x="100" y="134" text-anchor="middle" font-size="64" font-weight="900" fill="${t.color}" font-family="sans-serif">β</text>`;
+      case 'beta': // Bậc 1: Lõi chữ Beta cắt góc Cyber
+        core = `
+          <polygon points="100,72 132,90 132,126 100,144 68,126 68,90" fill="none" stroke="${t.stroke}" stroke-width="4"/>
+          <text x="100" y="124" text-anchor="middle" font-size="48" font-weight="900" fill="${t.color}" font-family="sans-serif">β</text>`;
         break;
-      case 'sprout':
-        core = `<polyline points="72,126 100,92 128,126" fill="none" stroke="${t.color}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><line x1="100" y1="96" x2="100" y2="152" stroke="${t.color}" stroke-width="12" stroke-linecap="round"/>`;
+      case 'sprout': // Bậc 2: Mũi tên phá kén kép
+        core = `
+          <polygon points="100,66 134,104 120,104 100,82 80,104 66,104" fill="${t.color}"/>
+          <polygon points="100,92 128,124 114,124 100,108 86,124 72,124" fill="${t.stroke}"/>
+          <rect x="94" y="114" width="12" height="34" rx="3" fill="${t.color}"/>`;
         break;
-      case 'chev1':
-        core = `<polyline points="66,130 100,94 134,130" fill="none" stroke="${t.color}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+      case 'chev1': // Bậc 3: Đồng - Khiên chữ V bọc thép
+        core = `
+          <polygon points="62,92 100,132 138,92 138,114 100,154 62,114" fill="${t.color}"/>
+          <polygon points="84,84 100,102 116,84 100,114" fill="${t.stroke}"/>`;
         break;
-      case 'chev2':
-        core = `<polyline points="68,116 100,84 132,116" fill="none" stroke="${t.color}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><polyline points="68,144 100,112 132,144" fill="none" stroke="${t.color}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
+      case 'chev2': // Bậc 4: Bạc - Song giáp lưỡi liềm
+        core = `
+          <polygon points="60,84 100,122 140,84 140,104 100,142 60,104" fill="${t.color}"/>
+          <polygon points="68,112 100,142 132,112 132,128 100,158 68,128" fill="${t.stroke}"/>
+          <polygon points="100,66 112,86 100,102 88,86" fill="${t.color}"/>`;
         break;
-      case 'star4':
-        core = `<polygon points="100,66 112,102 148,114 112,126 100,162 88,126 52,114 88,102" fill="${t.color}"/>`;
+      case 'star4': // Bậc 5: Vàng - Tinh tú Hoàng Kim 4 mũi giáo
+        core = `
+          <polygon points="100,56 112,96 150,108 112,120 100,160 88,120 50,108 88,96" fill="${t.color}"/>
+          <polygon points="100,76 107,101 132,108 107,115 100,140 93,115 68,108 93,101" fill="${t.bg2}"/>`;
         break;
-      case 'gem':
-        core = `<polygon points="100,68 138,106 100,162 62,106" fill="none" stroke="${t.color}" stroke-width="10"/><polygon points="100,84 122,106 100,144 78,106" fill="${t.color}"/>`;
+      case 'gem': // Bậc 6: Kim Cương - Tinh thể đa diện phát sáng
+        core = `
+          <polygon points="100,58 140,98 100,158 60,98" fill="${t.stroke}" fill-opacity="0.35" stroke="${t.color}" stroke-width="5"/>
+          <polygon points="100,68 128,98 100,144 72,98" fill="${t.color}"/>
+          <polygon points="100,68 114,98 100,144 86,98" fill="#ffffff" fill-opacity="0.55"/>`;
         break;
-      case 'swords':
-        core = `<line x1="72" y1="78" x2="128" y2="146" stroke="${t.color}" stroke-width="11" stroke-linecap="round"/><line x1="128" y1="78" x2="72" y2="146" stroke="${t.color}" stroke-width="11" stroke-linecap="round"/><circle cx="100" cy="112" r="14" fill="${t.stroke}"/>`;
+      case 'swords': // Bậc 7: Warrior - Song kiếm bắt chéo
+        core = `
+          <polygon points="66,68 78,68 134,136 126,144 66,78" fill="${t.color}"/>
+          <polygon points="134,68 122,68 66,136 74,144 134,78" fill="${t.color}"/>
+          <polygon points="100,64 118,106 100,148 82,106" fill="${t.stroke}" stroke="${t.color}" stroke-width="3"/>`;
         break;
-      case 'bolt1':
-        core = `<polygon points="108,64 68,120 98,120 90,166 134,106 102,106" fill="${t.color}"/>`;
+      case 'bolt1': // Bậc 8: Elite - Tia chớp Tử Điện xuyên giáp
+        core = `
+          <polygon points="100,62 136,108 100,154 64,108" fill="none" stroke="${t.stroke}" stroke-width="4"/>
+          <polygon points="112,56 66,114 98,114 86,164 136,102 104,102" fill="${t.color}"/>`;
         break;
-      case 'flame':
-        core = `<path d="M100 66 C122 92 134 110 134 130 A34 34 0 1 1 66 130 C66 116 74 104 84 94 C84 106 92 112 96 112 C90 96 94 80 100 66 Z" fill="${t.color}"/>`;
+      case 'flame': // Bậc 9: Master - Ngọn lửa Huyết Long
+        core = `
+          <path d="M100 56 C126 86 140 106 138 130 C136 150 120 162 100 162 C80 162 64 150 62 130 C60 112 72 96 84 86 C82 100 90 108 95 108 C88 90 92 72 100 56 Z" fill="${t.color}"/>
+          <path d="M100 92 C112 108 118 120 116 134 C114 146 108 152 100 152 C92 152 86 146 84 134 C82 122 90 110 100 92 Z" fill="${t.bg2}"/>`;
         break;
-      case 'bolt2':
-        core = `<polygon points="94,64 60,118 86,118 78,162 114,106 88,106" fill="${t.color}"/><polygon points="122,72 94,120 116,120 108,162 142,110 118,110" fill="${t.stroke}"/>`;
+      case 'bolt2': // Bậc 10: Conqueror - Song lôi Bá Vương
+        core = `
+          <polygon points="92,56 56,114 84,114 74,160 114,100 86,100" fill="${t.color}"/>
+          <polygon points="124,64 92,118 116,118 106,162 146,104 120,104" fill="${t.stroke}"/>`;
         break;
-      case 'crown':
-        core = `<polygon points="62,142 62,92 84,112 100,82 116,112 138,92 138,142" fill="${t.color}"/><rect x="62" y="148" width="76" height="10" rx="4" fill="${t.stroke}"/>`;
+      case 'crown': // Bậc 11: Sovereign - Vương miện Đế Vương 5 đỉnh
+        core = `
+          <polygon points="56,138 56,82 78,106 100,68 122,106 144,82 144,138" fill="${t.color}"/>
+          <polygon points="74,138 100,92 126,138" fill="${t.stroke}"/>
+          <rect x="56" y="144" width="88" height="11" rx="4" fill="${t.color}"/>`;
         break;
-      case 'sun':
-        core = `<circle cx="100" cy="114" r="24" fill="${t.color}"/><circle cx="100" cy="114" r="36" fill="none" stroke="${t.stroke}" stroke-width="6" stroke-dasharray="10 8"/>`;
+      case 'sun': // Bậc 12: Legend - Phượng Hoàng Mặt Trời
+        core = `
+          <polygon points="100,54 114,84 146,74 130,104 156,122 124,130 132,160 100,142 68,160 76,130 44,122 70,104 54,74 86,84" fill="${t.stroke}"/>
+          <circle cx="100" cy="110" r="22" fill="${t.color}"/>`;
         break;
-      case 'orb':
-        core = `<polygon points="100,66 138,90 138,138 100,162 62,138 62,90" fill="none" stroke="${t.color}" stroke-width="8"/><circle cx="100" cy="114" r="20" fill="${t.color}"/>`;
+      case 'orb': // Bậc 13: Supreme - Lõi Năng Lượng Lục Bảo Chí Tôn
+        core = `
+          <polygon points="100,56 142,82 142,134 100,160 58,134 58,82" fill="none" stroke="${t.color}" stroke-width="6"/>
+          <polygon points="100,72 128,108 100,144 72,108" fill="${t.stroke}"/>
+          <circle cx="100" cy="108" r="14" fill="${t.color}"/>`;
         break;
-      case 'vortex':
-        core = `<circle cx="100" cy="114" r="34" fill="none" stroke="${t.stroke}" stroke-width="8"/><circle cx="100" cy="114" r="20" fill="none" stroke="${t.color}" stroke-width="7"/><circle cx="100" cy="114" r="8" fill="${t.color}"/>`;
+      case 'vortex': // Bậc 14: Obsessed - Hố Đen Cuồng Nhiệt
+        core = `
+          <path d="M100 58 A50 50 0 0 1 148 118 L130 114 A32 32 0 0 0 100 76 Z" fill="${t.color}"/>
+          <path d="M100 158 A50 50 0 0 1 52 98 L70 102 A32 32 0 0 0 100 140 Z" fill="${t.stroke}"/>
+          <polygon points="100,82 114,108 100,134 86,108" fill="${t.color}"/>`;
         break;
-      case 'wargod':
-        core = `<polygon points="100,58 114,96 152,114 114,132 100,170 86,132 48,114 86,96" fill="${t.color}"/><circle cx="100" cy="114" r="16" fill="${t.bg2}" stroke="${t.stroke}" stroke-width="5"/>`;
+      case 'wargod': // Bậc 15 MAX: Chiến Thần Tối Thượng
+        core = `
+          <polygon points="100,48 112,86 150,74 128,106 158,126 122,134 130,168 100,146 70,168 78,134 42,126 72,106 50,74 88,86" fill="${t.stroke}"/>
+          <polygon points="100,62 114,98 148,110 114,122 100,158 86,122 52,110 86,98" fill="${t.color}"/>
+          <circle cx="100" cy="110" r="13" fill="${t.bg2}" stroke="#ffffff" stroke-width="3"/>`;
         break;
     }
 
-    const outerFrame = t.tier >= 10
-      ? `<polygon points="100,8 186,44 186,134 100,222 14,134 14,44" fill="url(#${gid})" stroke="${t.stroke}" stroke-width="6"/>`
-      : `<path d="M100 12 L182 48 V115 C182 168 147 205 100 220 C53 205 18 168 18 115 V48 Z" fill="url(#${gid})" stroke="${t.stroke}" stroke-width="6"/>`;
+    // Cánh thép 2 bên tự động mở rộng dần từ bậc 4 -> bậc 15
+    const wings = t.tier >= 4 ? `
+      <polygon points="24,62 4,48 12,88 26,96" fill="${t.stroke}" fill-opacity="0.85"/>
+      <polygon points="176,62 196,48 188,88 174,96" fill="${t.stroke}" fill-opacity="0.85"/>
+    ` : '';
+    const upperWings = t.tier >= 9 ? `
+      <polygon points="32,42 8,20 18,56 36,64" fill="${t.color}"/>
+      <polygon points="168,42 192,20 182,56 164,64" fill="${t.color}"/>
+    ` : '';
+
+    // Số sao hiển thị dưới đáy khiên (1 đến 5 sao theo cụm bậc)
+    const starCount = ((t.tier - 1) % 5) + 1;
+    let starsSVG = '';
+    const startX = 100 - (starCount - 1) * 11;
+    for (let s = 0; s < starCount; s++) {
+      const cx = startX + s * 22;
+      starsSVG += `<circle cx="${cx}" cy="182" r="4" fill="${t.color}"/>`;
+    }
 
     return `
-      <svg viewBox="0 0 200 230" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 200 225" style="width:100%; height:100%; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${t.bg1}"/>
             <stop offset="100%" stop-color="${t.bg2}"/>
           </linearGradient>
         </defs>
-        ${outerFrame}
-        <path d="M100 28 L166 58 V114 C166 156 137 188 100 202 C63 188 34 156 34 114 V58 Z" fill="#1e222b" fill-opacity="0.72" stroke="${t.color}" stroke-opacity="0.45" stroke-width="2.5"/>
+        ${upperWings}
+        ${wings}
+        <!-- Khung giáp ngoài góc cạnh -->
+        <polygon points="100,10 176,42 168,136 100,212 32,136 24,42" fill="url(#${gid})" stroke="${t.stroke}" stroke-width="6" stroke-linejoin="round"/>
+        <!-- Viền trong phát sáng -->
+        <polygon points="100,24 162,50 155,130 100,196 45,130 38,50" fill="#171a21" fill-opacity="0.78" stroke="${t.color}" stroke-width="2.5"/>
+        <!-- Đỉnh vương miện trên đầu khiên -->
+        <polygon points="84,14 100,2 116,14 100,22" fill="${t.color}"/>
         ${core}
+        ${starsSVG}
       </svg>
     `;
   }
@@ -1503,21 +1558,6 @@
       ? 'Đã đủ 21 ngày giữ hạng tháng này'
       : `Cần thêm ${remainSafeDays} ngày đạt để giữ hạng`;
     document.getElementById('peakRankNote').textContent = `Đỉnh năm: ${rankInfo.peakObj.name}`;
-
-    let dotsHTML = '';
-    let hitDays = 0;
-    for (let i = 20; i >= 0; i--) {
-      const k = shiftBioKey(todayKey, -i);
-      const dNum = k.slice(8);
-      const rec = appData.days[k];
-      const hMin = rec ? (rec.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0) : 0;
-      let cls = '';
-      if (hMin >= target) { cls = 'hit'; hitDays++; }
-      else if (hMin > 0) { cls = 'partial'; }
-      dotsHTML += `<div class="dot-cell ${cls}" title="${k}: ${Math.round(hMin)}p">${dNum}</div>`;
-    }
-    document.getElementById('dots21Grid').innerHTML = dotsHTML;
-    document.getElementById('matrixHitCount').textContent = `${hitDays} / 21 ngày đạt`;
 
     document.getElementById('statHighFocus').textContent = formatMinToHr(realHighMin);
     document.getElementById('statCraft').textContent = formatMinToHr(realCraftMin);
