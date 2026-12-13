@@ -541,34 +541,53 @@
       <p id="timerRuleHint">Ghi nhận giờ học tập & giờ công xưởng NTT Store</p>
     </div>
 
-    <div class="cat-pills">
-      <button class="cat-pill active" data-cat="IELTS 7.0" data-energy="high" onclick="selectCategory(this)">
+  <div class="cat-pills">
+      <button class="cat-pill active" data-cat="Học tập" data-energy="high" onclick="selectCategory(this)">
         <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-          <strong>Học IELTS 7.0</strong>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <strong>Học tập</strong>
         </div>
-        <span>Tập trung cao • Tính chuỗi</span>
+        <span>Phát triển • Tính chuỗi & hạng</span>
       </button>
-      <button class="cat-pill" data-cat="Đồ án & PLC/MOS" data-energy="high" onclick="selectCategory(this)">
+
+      <button class="cat-pill" data-cat="Tập luyện" data-energy="high" onclick="selectCategory(this)">
         <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <strong>Đồ án / PLC / MOS</strong>
+          <svg class="ico" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+          <strong>Tập luyện</strong>
         </div>
-        <span>Tập trung cao • Tính chuỗi</span>
+        <span>Gym & Thể thao • Tính chuỗi & hạng</span>
       </button>
-      <button class="cat-pill" data-cat="Xưởng NTT Store" data-energy="craft" onclick="selectCategory(this)">
+
+      <button class="cat-pill" data-cat="Kỹ năng & Sáng tạo" data-energy="high" onclick="selectCategory(this)">
         <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          <strong>Xưởng NTT Store</strong>
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <strong>Kỹ năng & Sáng tạo</strong>
         </div>
-        <span>Kỹ thuật • Tính giờ công</span>
+        <span>Phát triển • Tính chuỗi & hạng</span>
       </button>
-      <button class="cat-pill" data-cat="Việc vặt & Sổ sách" data-energy="low" onclick="selectCategory(this)">
+
+      <button class="cat-pill" data-cat="Làm việc" data-energy="craft" onclick="selectCategory(this)">
+        <div class="cat-pill-head">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <strong>Làm việc</strong>
+        </div>
+        <span>NTT Store • Chỉ thống kê giờ công</span>
+      </button>
+
+      <button class="cat-pill" data-cat="Sổ sách & Vận hành" data-energy="low" onclick="selectCategory(this)">
         <div class="cat-pill-head">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          <strong>Việc vặt / Sổ sách</strong>
+          <strong>Sổ sách & Vận hành</strong>
         </div>
-        <span>Nhẹ nhàng • Vận hành</span>
+        <span>Vận hành • Ghi nhận nhật ký</span>
+      </button>
+
+      <button class="cat-pill" data-cat="Thư giãn & Phục hồi" data-energy="low" onclick="selectCategory(this)">
+        <div class="cat-pill-head">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          <strong>Thư giãn & Phục hồi</strong>
+        </div>
+        <span>Nạp năng lượng • Ghi nhận nhật ký</span>
       </button>
     </div>
 
@@ -586,7 +605,7 @@
         <div class="ring-center">
           <div class="ring-sub" id="ringModeText">CÒN LẠI</div>
           <div class="ring-time" id="timerDisplay">45:00</div>
-          <div class="ring-tag" id="ringCatBadge">IELTS 7.0</div>
+          <div class="ring-tag" id="ringCatBadge">Học </div>
         </div>
       </div>
 
@@ -672,15 +691,15 @@
       <div class="stat-3">
         <div class="stat-tile">
           <div class="val" id="statHighFocus">0h 00p</div>
-          <div class="lbl">Học tập hôm nay</div>
+          <div class="lbl">Phát triển hôm nay</div>
         </div>
         <div class="stat-tile">
           <div class="val" id="statCraft">0h 00p</div>
-          <div class="lbl">Xưởng hôm nay</div>
+          <div class="lbl">Làm việc hôm nay</div>
         </div>
         <div class="stat-tile">
           <div class="val" id="monthWorkshopHours">0.0h</div>
-          <div class="lbl">Xưởng (Tháng này)</div>
+          <div class="lbl">Làm việc (Tháng này)</div>
         </div>
       </div>
     </div>
@@ -830,7 +849,7 @@
 
   let timerState = {
     mode: 'pomodoro',
-    category: 'IELTS 7.0',
+    category: 'Học tập',
     energy: 'high',
     presetMinutes: 45,
     remainingSec: 45 * 60,
@@ -1312,12 +1331,11 @@
     containerEl.innerHTML = '';
     containerEl.appendChild(document.importNode(svgNode, true));
   }
-
-  function getProductiveMinutesOnDay(bioKey) {
+function getProductiveMinutesOnDay(bioKey) {
     const rec = appData.days[bioKey];
     if (!rec || !rec.sessions) return 0;
     return rec.sessions
-      .filter(s => s.energy === 'high' || s.energy === 'craft')
+      .filter(s => s.energy === 'high')
       .reduce((sum, s) => sum + s.minutes, 0);
   }
 
