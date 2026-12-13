@@ -91,9 +91,7 @@
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 10px; gap: 8px;
     }
-    .cal-nav-group {
-      display: flex; align-items: center; gap: 8px;
-    }
+    .cal-nav-group { display: flex; align-items: center; gap: 8px; }
     .cal-arrow-btn {
       width: 30px; height: 30px; border-radius: 10px;
       background: var(--surface-2); border: 1px solid var(--border);
@@ -129,13 +127,8 @@
       position: relative;
     }
     .m-cell:active { transform: scale(0.93); }
-    .m-cell.other-month {
-      background: rgba(59, 65, 80, 0.35);
-      opacity: 0.42;
-    }
-    .m-cell .m-num {
-      font-size: 0.84rem; font-weight: 800; line-height: 1.1;
-    }
+    .m-cell.other-month { background: rgba(59, 65, 80, 0.35); opacity: 0.42; }
+    .m-cell .m-num { font-size: 0.84rem; font-weight: 800; line-height: 1.1; }
     .m-cell .m-dot {
       width: 5px; height: 5px; border-radius: 50%;
       background: transparent; margin-top: 3px;
@@ -144,12 +137,8 @@
       background: var(--red);
       box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
     }
-    .m-cell.is-today {
-      border-color: var(--fire-bright);
-    }
-    .m-cell.is-today .m-num {
-      color: var(--fire-bright);
-    }
+    .m-cell.is-today { border-color: var(--fire-bright); }
+    .m-cell.is-today .m-num { color: var(--fire-bright); }
     .m-cell.selected {
       background: linear-gradient(180deg, var(--fire-bright) 0%, var(--fire) 100%);
       border-color: var(--fire-bright);
@@ -157,9 +146,7 @@
       box-shadow: 0 3px 12px var(--fire-glow);
       opacity: 1;
     }
-    .m-cell.selected .m-num {
-      color: #000000; font-weight: 900;
-    }
+    .m-cell.selected .m-num { color: #000000; font-weight: 900; }
     .m-cell.selected.has-item .m-dot {
       background: #dc2626;
       box-shadow: 0 0 0 1.5px #ffffff;
@@ -235,10 +222,7 @@
     }
     .cat-pill-head .ico { color: var(--muted); }
     .cat-pill span { font-size: 0.7rem; color: var(--muted); display: block; }
-    .cat-pill.active {
-      border-color: var(--fire);
-      background: var(--surface-2);
-    }
+    .cat-pill.active { border-color: var(--fire); background: var(--surface-2); }
     .cat-pill.active .cat-pill-head,
     .cat-pill.active .cat-pill-head .ico { color: var(--fire-bright); }
 
@@ -304,29 +288,12 @@
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
 
-    .dots-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 10px;
-    }
-    .dot-cell {
-      aspect-ratio: 1; border-radius: 10px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.72rem; font-weight: 800; color: var(--muted);
-    }
-    .dot-cell.hit {
-      background: var(--fire); border-color: var(--fire-bright); color: #000;
-      box-shadow: 0 0 8px var(--fire-glow);
-    }
-    .dot-cell.partial {
-      border-color: var(--fire); color: var(--fire-bright);
-    }
-
-   .rank-showcase {
+    .rank-showcase {
       text-align: center; padding: 20px 16px;
       background: var(--surface);
     }
- .shield-emblem {
-      width: 132px; height: 144px; margin: 0 auto 8px;
+    .shield-emblem {
+      width: 132px; height: 144px; margin: 6px auto 10px;
       cursor: pointer; transition: transform 0.15s ease;
       display: flex; align-items: center; justify-content: center;
     }
@@ -395,8 +362,11 @@
       box-shadow: 0 0 12px var(--fire-glow);
     }
     .rank-row.locked { opacity: 0.52; }
-   .rank-row-svg { width: 44px; height: 50px; flex-shrink: 0; }
-    .rank-row-svg svg { width: 44px !important; height: 50px !important; }
+    .rank-row-svg {
+      width: 44px; height: 50px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
     .forge-input {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
       color: var(--text); padding: 11px 14px; border-radius: var(--radius-md);
@@ -640,13 +610,13 @@
     </div>
   </div>
 
-  <!-- TAB 3: THỐNG KÊ, CHUỖI 21 NGÀY & GIẤC NGỦ -->
+  <!-- TAB 3: THỐNG KÊ, 15 BẬC KỶ LUẬT & GIẤC NGỦ -->
   <div id="tab-stats" class="tab-pane">
- <div class="forge-card rank-showcase">
-      <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:6px;">
+    <div class="forge-card rank-showcase">
+      <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:4px;">
         Cấp độ kỷ luật mùa giải <span id="rankSeasonYear">2026</span>
       </div>
-   <svg id="rankEmblemBox" viewBox="0 0 200 225" width="132" height="144" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:132px; height:144px; display:block; margin:8px auto 12px; cursor:pointer; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="rankEmblemBox" class="shield-emblem" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật"></div>
       <div class="rank-badge-pill" id="rankTierPill">BẬC 1 / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH</div>
       <div class="rank-title" id="rankName">BETA</div>
       <div class="streak-line">
@@ -847,7 +817,7 @@
 
   let selectedBioKey = null;
   let viewYear = null;
-  let viewMonth = null; // 0-indexed (0 = Jan, 11 = Dec)
+  let viewMonth = null;
 
   let timerState = {
     mode: 'pomodoro',
@@ -1120,155 +1090,150 @@
     return streak;
   }
 
- const RANK_TIERS = [
-    { tier: 1,  name: 'BETA',        days: 0,   hours: 0,    color: '#94a3b8', stroke: '#64748b', bg1: '#334155', bg2: '#1e293b', icon: 'beta' },
-    { tier: 2,  name: 'NEWBIE',      days: 3,   hours: 10,   color: '#cbd5e1', stroke: '#94a3b8', bg1: '#475569', bg2: '#1e293b', icon: 'sprout' },
-    { tier: 3,  name: 'BRONZE',      days: 7,   hours: 25,   color: '#e09f67', stroke: '#cd7f32', bg1: '#5c3419', bg2: '#231710', icon: 'chev1' },
-    { tier: 4,  name: 'SILVER',      days: 14,  hours: 50,   color: '#f1f5f9', stroke: '#cbd5e1', bg1: '#475569', bg2: '#1e293b', icon: 'chev2' },
-    { tier: 5,  name: 'GOLD',        days: 21,  hours: 85,   color: '#fde047', stroke: '#eab308', bg1: '#614809', bg2: '#241b08', icon: 'star4' },
-    { tier: 6,  name: 'DIAMOND',     days: 30,  hours: 130,  color: '#67e8f9', stroke: '#22d3ee', bg1: '#164e63', bg2: '#0f2936', icon: 'gem' },
-    { tier: 7,  name: 'WARRIOR',     days: 45,  hours: 190,  color: '#ff9e5e', stroke: '#ff6b00', bg1: '#632908', bg2: '#26140a', icon: 'swords' },
-    { tier: 8,  name: 'ELITE',       days: 65,  hours: 260,  color: '#d8b4fe', stroke: '#a855f7', bg1: '#4c1d95', bg2: '#22103d', icon: 'bolt1' },
-    { tier: 9,  name: 'MASTER',      days: 90,  hours: 340,  color: '#fca5a5', stroke: '#ef4444', bg1: '#7f1d1d', bg2: '#2e1010', icon: 'flame' },
-    { tier: 10, name: 'CONQUEROR',   days: 120, hours: 430,  color: '#fdba74', stroke: '#f97316', bg1: '#7c2d12', bg2: '#29120a', icon: 'bolt2' },
-    { tier: 11, name: 'SOVEREIGN',   days: 150, hours: 530,  color: '#fef08a', stroke: '#facc15', bg1: '#713f12', bg2: '#26180b', icon: 'crown' },
-    { tier: 12, name: 'LEGEND',      days: 185, hours: 650,  color: '#fed7aa', stroke: '#fb923c', bg1: '#881337', bg2: '#2b0d17', icon: 'sun' },
-    { tier: 13, name: 'SUPREME',     days: 235, hours: 800,  color: '#6ee7b7', stroke: '#10b981', bg1: '#064e3b', bg2: '#0a261e', icon: 'orb' },
-    { tier: 14, name: 'OBSESSED',    days: 300, hours: 980,  color: '#f87171', stroke: '#dc2626', bg1: '#450a0a', bg2: '#14090c', icon: 'vortex' },
-    { tier: 15, name: 'WAR GOD',     days: 365, hours: 1200, color: '#fde047', stroke: '#ff6b00', bg1: '#451a03', bg2: '#121318', icon: 'wargod' }
+  const RANK_TIERS = [
+    { tier: 1,  name: 'BETA',        days: 0,   hours: 0,    color: '#94a3b8', stroke: '#64748b', bg1: '#2e3846', icon: 'beta' },
+    { tier: 2,  name: 'NEWBIE',      days: 3,   hours: 10,   color: '#cbd5e1', stroke: '#94a3b8', bg1: '#3a4657', icon: 'sprout' },
+    { tier: 3,  name: 'BRONZE',      days: 7,   hours: 25,   color: '#e09f67', stroke: '#cd7f32', bg1: '#4a2b17', icon: 'chev1' },
+    { tier: 4,  name: 'SILVER',      days: 14,  hours: 50,   color: '#f1f5f9', stroke: '#cbd5e1', bg1: '#3e4a5c', icon: 'chev2' },
+    { tier: 5,  name: 'GOLD',        days: 21,  hours: 85,   color: '#fde047', stroke: '#eab308', bg1: '#4d3a0a', icon: 'star4' },
+    { tier: 6,  name: 'DIAMOND',     days: 30,  hours: 130,  color: '#67e8f9', stroke: '#22d3ee', bg1: '#144254', icon: 'gem' },
+    { tier: 7,  name: 'WARRIOR',     days: 45,  hours: 190,  color: '#ff9e5e', stroke: '#ff6b00', bg1: '#522209', icon: 'swords' },
+    { tier: 8,  name: 'ELITE',       days: 65,  hours: 260,  color: '#d8b4fe', stroke: '#a855f7', bg1: '#3d1975', icon: 'bolt1' },
+    { tier: 9,  name: 'MASTER',      days: 90,  hours: 340,  color: '#fca5a5', stroke: '#ef4444', bg1: '#611717', icon: 'flame' },
+    { tier: 10, name: 'CONQUEROR',   days: 120, hours: 430,  color: '#fdba74', stroke: '#f97316', bg1: '#5e230f', icon: 'bolt2' },
+    { tier: 11, name: 'SOVEREIGN',   days: 150, hours: 530,  color: '#fef08a', stroke: '#facc15', bg1: '#57310f', icon: 'crown' },
+    { tier: 12, name: 'LEGEND',      days: 185, hours: 650,  color: '#fed7aa', stroke: '#fb923c', bg1: '#66112b', icon: 'sun' },
+    { tier: 13, name: 'SUPREME',     days: 235, hours: 800,  color: '#6ee7b7', stroke: '#10b981', bg1: '#083d30', icon: 'orb' },
+    { tier: 14, name: 'OBSESSED',    days: 300, hours: 980,  color: '#f87171', stroke: '#dc2626', bg1: '#3b0909', icon: 'vortex' },
+    { tier: 15, name: 'WAR GOD',     days: 365, hours: 1200, color: '#fde047', stroke: '#ff6b00', bg1: '#381604', icon: 'wargod' }
   ];
 
- function getRankSVG(t, uid = 'main') {
-    const gid = `rg_${t.tier}_${uid}`;
-    const glowId = `gl_${t.tier}_${uid}`;
+  function buildRankSVGString(t, isModal = false) {
+    const w = isModal ? 44 : 132;
+    const h = isModal ? 50 : 144;
     let core = '';
 
     switch (t.icon) {
-      case 'beta': // Bậc 1: Lõi chữ Beta cắt góc Cyber
+      case 'beta':
         core = `
           <polygon points="100,72 132,90 132,126 100,144 68,126 68,90" fill="none" stroke="${t.stroke}" stroke-width="4"/>
           <text x="100" y="124" text-anchor="middle" font-size="48" font-weight="900" fill="${t.color}" font-family="sans-serif">β</text>`;
         break;
-      case 'sprout': // Bậc 2: Mũi tên phá kén kép
+      case 'sprout':
         core = `
           <polygon points="100,66 134,104 120,104 100,82 80,104 66,104" fill="${t.color}"/>
           <polygon points="100,92 128,124 114,124 100,108 86,124 72,124" fill="${t.stroke}"/>
           <rect x="94" y="114" width="12" height="34" rx="3" fill="${t.color}"/>`;
         break;
-      case 'chev1': // Bậc 3: Đồng - Khiên chữ V bọc thép
+      case 'chev1':
         core = `
           <polygon points="62,92 100,132 138,92 138,114 100,154 62,114" fill="${t.color}"/>
           <polygon points="84,84 100,102 116,84 100,114" fill="${t.stroke}"/>`;
         break;
-      case 'chev2': // Bậc 4: Bạc - Song giáp lưỡi liềm
+      case 'chev2':
         core = `
           <polygon points="60,84 100,122 140,84 140,104 100,142 60,104" fill="${t.color}"/>
           <polygon points="68,112 100,142 132,112 132,128 100,158 68,128" fill="${t.stroke}"/>
           <polygon points="100,66 112,86 100,102 88,86" fill="${t.color}"/>`;
         break;
-      case 'star4': // Bậc 5: Vàng - Tinh tú Hoàng Kim 4 mũi giáo
+      case 'star4':
         core = `
           <polygon points="100,56 112,96 150,108 112,120 100,160 88,120 50,108 88,96" fill="${t.color}"/>
-          <polygon points="100,76 107,101 132,108 107,115 100,140 93,115 68,108 93,101" fill="${t.bg2}"/>`;
+          <polygon points="100,76 107,101 132,108 107,115 100,140 93,115 68,108 93,101" fill="${t.bg1}"/>`;
         break;
-      case 'gem': // Bậc 6: Kim Cương - Tinh thể đa diện phát sáng
+      case 'gem':
         core = `
           <polygon points="100,58 140,98 100,158 60,98" fill="${t.stroke}" fill-opacity="0.35" stroke="${t.color}" stroke-width="5"/>
           <polygon points="100,68 128,98 100,144 72,98" fill="${t.color}"/>
           <polygon points="100,68 114,98 100,144 86,98" fill="#ffffff" fill-opacity="0.55"/>`;
         break;
-      case 'swords': // Bậc 7: Warrior - Song kiếm bắt chéo
+      case 'swords':
         core = `
           <polygon points="66,68 78,68 134,136 126,144 66,78" fill="${t.color}"/>
           <polygon points="134,68 122,68 66,136 74,144 134,78" fill="${t.color}"/>
           <polygon points="100,64 118,106 100,148 82,106" fill="${t.stroke}" stroke="${t.color}" stroke-width="3"/>`;
         break;
-      case 'bolt1': // Bậc 8: Elite - Tia chớp Tử Điện xuyên giáp
+      case 'bolt1':
         core = `
           <polygon points="100,62 136,108 100,154 64,108" fill="none" stroke="${t.stroke}" stroke-width="4"/>
           <polygon points="112,56 66,114 98,114 86,164 136,102 104,102" fill="${t.color}"/>`;
         break;
-      case 'flame': // Bậc 9: Master - Ngọn lửa Huyết Long
+      case 'flame':
         core = `
           <path d="M100 56 C126 86 140 106 138 130 C136 150 120 162 100 162 C80 162 64 150 62 130 C60 112 72 96 84 86 C82 100 90 108 95 108 C88 90 92 72 100 56 Z" fill="${t.color}"/>
-          <path d="M100 92 C112 108 118 120 116 134 C114 146 108 152 100 152 C92 152 86 146 84 134 C82 122 90 110 100 92 Z" fill="${t.bg2}"/>`;
+          <path d="M100 92 C112 108 118 120 116 134 C114 146 108 152 100 152 C92 152 86 146 84 134 C82 122 90 110 100 92 Z" fill="${t.bg1}"/>`;
         break;
-      case 'bolt2': // Bậc 10: Conqueror - Song lôi Bá Vương
+      case 'bolt2':
         core = `
           <polygon points="92,56 56,114 84,114 74,160 114,100 86,100" fill="${t.color}"/>
           <polygon points="124,64 92,118 116,118 106,162 146,104 120,104" fill="${t.stroke}"/>`;
         break;
-      case 'crown': // Bậc 11: Sovereign - Vương miện Đế Vương 5 đỉnh
+      case 'crown':
         core = `
           <polygon points="56,138 56,82 78,106 100,68 122,106 144,82 144,138" fill="${t.color}"/>
           <polygon points="74,138 100,92 126,138" fill="${t.stroke}"/>
           <rect x="56" y="144" width="88" height="11" rx="4" fill="${t.color}"/>`;
         break;
-      case 'sun': // Bậc 12: Legend - Phượng Hoàng Mặt Trời
+      case 'sun':
         core = `
           <polygon points="100,54 114,84 146,74 130,104 156,122 124,130 132,160 100,142 68,160 76,130 44,122 70,104 54,74 86,84" fill="${t.stroke}"/>
           <circle cx="100" cy="110" r="22" fill="${t.color}"/>`;
         break;
-      case 'orb': // Bậc 13: Supreme - Lõi Năng Lượng Lục Bảo Chí Tôn
+      case 'orb':
         core = `
           <polygon points="100,56 142,82 142,134 100,160 58,134 58,82" fill="none" stroke="${t.color}" stroke-width="6"/>
           <polygon points="100,72 128,108 100,144 72,108" fill="${t.stroke}"/>
           <circle cx="100" cy="108" r="14" fill="${t.color}"/>`;
         break;
-      case 'vortex': // Bậc 14: Obsessed - Hố Đen Cuồng Nhiệt
+      case 'vortex':
         core = `
           <path d="M100 58 A50 50 0 0 1 148 118 L130 114 A32 32 0 0 0 100 76 Z" fill="${t.color}"/>
           <path d="M100 158 A50 50 0 0 1 52 98 L70 102 A32 32 0 0 0 100 140 Z" fill="${t.stroke}"/>
           <polygon points="100,82 114,108 100,134 86,108" fill="${t.color}"/>`;
         break;
-      case 'wargod': // Bậc 15 MAX: Chiến Thần Tối Thượng
+      case 'wargod':
         core = `
           <polygon points="100,48 112,86 150,74 128,106 158,126 122,134 130,168 100,146 70,168 78,134 42,126 72,106 50,74 88,86" fill="${t.stroke}"/>
           <polygon points="100,62 114,98 148,110 114,122 100,158 86,122 52,110 86,98" fill="${t.color}"/>
-          <circle cx="100" cy="110" r="13" fill="${t.bg2}" stroke="#ffffff" stroke-width="3"/>`;
+          <circle cx="100" cy="110" r="13" fill="${t.bg1}" stroke="#ffffff" stroke-width="3"/>`;
         break;
     }
 
-    // Cánh thép 2 bên tự động mở rộng dần từ bậc 4 -> bậc 15
     const wings = t.tier >= 4 ? `
-      <polygon points="24,62 4,48 12,88 26,96" fill="${t.stroke}" fill-opacity="0.85"/>
-      <polygon points="176,62 196,48 188,88 174,96" fill="${t.stroke}" fill-opacity="0.85"/>
+      <polygon points="24,62 4,48 12,88 26,96" fill="${t.stroke}"/>
+      <polygon points="176,62 196,48 188,88 174,96" fill="${t.stroke}"/>
     ` : '';
     const upperWings = t.tier >= 9 ? `
       <polygon points="32,42 8,20 18,56 36,64" fill="${t.color}"/>
       <polygon points="168,42 192,20 182,56 164,64" fill="${t.color}"/>
     ` : '';
 
-    // Số sao hiển thị dưới đáy khiên (1 đến 5 sao theo cụm bậc)
     const starCount = ((t.tier - 1) % 5) + 1;
     let starsSVG = '';
     const startX = 100 - (starCount - 1) * 11;
     for (let s = 0; s < starCount; s++) {
       const cx = startX + s * 22;
-      starsSVG += `<circle cx="${cx}" cy="182" r="4" fill="${t.color}"/>`;
+      starsSVG += `<circle cx="${cx}" cy="182" r="4.2" fill="${t.color}"/>`;
     }
 
-const isModal = uid === 'modal';
-    const w = isModal ? '44px' : '132px';
-    const h = isModal ? '50px' : '144px';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 225" width="${w}" height="${h}" style="width:${w}px; height:${h}px; display:block; overflow:visible;">
+      ${upperWings}
+      ${wings}
+      <polygon points="100,10 176,42 168,136 100,212 32,136 24,42" fill="${t.bg1}" stroke="${t.stroke}" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="100,24 162,50 155,130 100,196 45,130 38,50" fill="#171a21" stroke="${t.color}" stroke-width="2.5"/>
+      <polygon points="84,14 100,2 116,14 100,22" fill="${t.color}"/>
+      ${core}
+      ${starsSVG}
+    </svg>`;
+  }
 
-    return `
-      <svg viewBox="0 0 200 225" width="${isModal ? 44 : 132}" height="${isModal ? 50 : 144}" style="width:${w}; height:${h}; display:block; margin:0 auto; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${t.bg1}"/>
-            <stop offset="100%" stop-color="${t.bg2}"/>
-          </linearGradient>
-        </defs>
-        ${upperWings}
-        ${wings}
-        <polygon points="100,10 176,42 168,136 100,212 32,136 24,42" fill="url(#${gid})" stroke="${t.stroke}" stroke-width="6" stroke-linejoin="round"/>
-        <polygon points="100,24 162,50 155,130 100,196 45,130 38,50" fill="#171a21" fill-opacity="0.78" stroke="${t.color}" stroke-width="2.5"/>
-        <polygon points="84,14 100,2 116,14 100,22" fill="${t.color}"/>
-        ${core}
-        ${starsSVG}
-      </svg>
-    `;
+  function renderSVGIntoElement(containerEl, svgString) {
+    if (!containerEl) return;
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(svgString, 'image/svg+xml');
+    const svgNode = doc.documentElement;
+    containerEl.innerHTML = '';
+    containerEl.appendChild(document.importNode(svgNode, true));
   }
 
   function getProductiveMinutesOnDay(bioKey) {
@@ -1277,16 +1242,6 @@ const isModal = uid === 'modal';
     return rec.sessions
       .filter(s => s.energy === 'high' || s.energy === 'craft')
       .reduce((sum, s) => sum + s.minutes, 0);
-  }
-
-  function getWindowHours(todayKey, windowDays) {
-    if (windowDays <= 0) return 0;
-    let totalMin = 0;
-    for (let i = 0; i < windowDays; i++) {
-      const k = shiftBioKey(todayKey, -i);
-      totalMin += getProductiveMinutesOnDay(k);
-    }
-    return totalMin / 60;
   }
 
   function evaluateSeasonalRank(todayKey) {
@@ -1305,7 +1260,6 @@ const isModal = uid === 'modal';
 
     const meta = appData.rankMeta;
 
-    // Kiểm tra rớt 1 bậc nếu chuyển sang tháng mới trong cùng năm mà tháng trước < 21 ngày đạt
     if (meta.lastCheckedMonth && meta.lastCheckedMonth !== currentMonth && meta.lastCheckedMonth.startsWith(currentYear)) {
       const prevMonthPrefix = meta.lastCheckedMonth;
       let hitDaysInPrevMonth = 0;
@@ -1320,10 +1274,8 @@ const isModal = uid === 'modal';
       meta.lastCheckedMonth = currentMonth;
     }
 
-    // Kiểm tra thăng hạng theo cơ chế Cửa sổ thời gian (Rolling Window) trong năm hiện tại
     while (meta.tier < RANK_TIERS.length) {
-      const nextTierObj = RANK_TIERS[meta.tier]; // index = meta.tier là bậc kế tiếp
-      // Chỉ cộng dồn các ngày thuộc mùa giải năm hiện tại
+      const nextTierObj = RANK_TIERS[meta.tier];
       let seasonWindowMin = 0;
       for (let i = 0; i < nextTierObj.days; i++) {
         const k = shiftBioKey(todayKey, -i);
@@ -1339,7 +1291,6 @@ const isModal = uid === 'modal';
       }
     }
 
-    // Đếm số ngày đạt chỉ tiêu trong tháng hiện tại
     let currentMonthHitDays = 0;
     Object.keys(appData.days).filter(k => k.startsWith(currentMonth)).forEach(k => {
       const hMin = (appData.days[k].sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
@@ -1372,8 +1323,9 @@ const isModal = uid === 'modal';
     const todayKey = getBioDateKey();
     const info = evaluateSeasonalRank(todayKey);
     const curTier = info.curObj.tier;
+    const listEl = document.getElementById('rankModalList');
 
-    document.getElementById('rankModalList').innerHTML = RANK_TIERS.map(t => {
+    listEl.innerHTML = RANK_TIERS.map(t => {
       const isCur = t.tier === curTier;
       const isLocked = t.tier > curTier;
       const condText = t.tier === 1
@@ -1381,7 +1333,7 @@ const isModal = uid === 'modal';
         : `Đạt ${t.hours} giờ trong vòng ${t.days} ngày`;
       return `
         <div class="rank-row ${isCur ? 'current' : ''} ${isLocked ? 'locked' : ''}">
-          <div class="rank-row-svg">${getRankSVG(t, 'modal')}</div>
+          <div class="rank-row-svg" data-tier="${t.tier}"></div>
           <div style="flex:1;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="color:${t.color}; font-size:0.88rem; letter-spacing:0.6px;">${t.tier}. ${t.name}</strong>
@@ -1394,6 +1346,12 @@ const isModal = uid === 'modal';
         </div>
       `;
     }).join('');
+
+    listEl.querySelectorAll('.rank-row-svg').forEach(box => {
+      const tierNum = Number(box.dataset.tier);
+      const tObj = RANK_TIERS[tierNum - 1];
+      renderSVGIntoElement(box, buildRankSVGString(tObj, true));
+    });
 
     document.getElementById('rankModalBackdrop').classList.add('open');
   }
@@ -1419,7 +1377,6 @@ const isModal = uid === 'modal';
     const isViewingTodayMonthAndDay = (selectedBioKey === todayKey && viewYear === tY && viewMonth === tM - 1);
     document.getElementById('backTodayBtn').style.display = isViewingTodayMonthAndDay ? 'none' : 'inline-flex';
 
-    // Monday-first calculation (0 = Mon, 6 = Sun)
     const firstDayJS = new Date(viewYear, viewMonth, 1).getDay();
     const startOffset = (firstDayJS + 6) % 7;
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -1490,11 +1447,9 @@ const isModal = uid === 'modal';
       ? 'Nhật ký phiên làm việc hôm nay'
       : `Nhật ký phiên ngày ${selD}/${selM}`;
 
-    // Header total always reflects real today's work
     const realTodayTotalMin = todayRec.sessions.filter(s => s.energy !== 'leisure').reduce((a, b) => a + b.minutes, 0);
     document.getElementById('headerTotalTime').textContent = formatMinToHr(realTodayTotalMin);
 
-    // Progress Card for selected date
     const highMin = viewDay.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
     const craftMin = viewDay.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
     document.getElementById('todayHighLabel').textContent = `${Math.round(highMin)}p`;
@@ -1502,7 +1457,6 @@ const isModal = uid === 'modal';
     document.getElementById('todayProgressBar').style.width = `${Math.min(100, Math.round((highMin / target) * 100))}%`;
     document.getElementById('todayCraftBadge').textContent = `Xưởng: ${Math.round(craftMin)}p`;
 
-    // Goals / Tasks for selected date
     document.getElementById('goalCount').textContent = `${viewDay.goals.filter(g => g.done).length} / ${viewDay.goals.length} Xong`;
     document.getElementById('goalList').innerHTML = viewDay.goals.length === 0
       ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có việc cần làm hay lịch hẹn nào cho ngày ${selD}/${selM}.</div>`
@@ -1516,7 +1470,6 @@ const isModal = uid === 'modal';
         </div>
       `).join('');
 
-    // Session Logs for selected date
     const workSessions = viewDay.sessions.filter(s => s.energy !== 'leisure');
     document.getElementById('sessionLogs').innerHTML = workSessions.length === 0
       ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Chưa có phiên nào được ghi nhận trong ngày này.</div>`
@@ -1530,16 +1483,20 @@ const isModal = uid === 'modal';
         </div>
       `).join('');
 
-    // Stats Tab always based on real todayKey
     const realHighMin = todayRec.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
     const realCraftMin = todayRec.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
 
-  const streak = calculateStreak();
+    const streak = calculateStreak();
     const rankInfo = evaluateSeasonalRank(todayKey);
     document.getElementById('rankSeasonYear').textContent = rankInfo.currentYear;
-  const heroSVG = getRankSVG(rankInfo.curObj, 'hero');
-    document.getElementById('rankEmblemBox').innerHTML = heroSVG.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>[\s\S]*$/g, '');
-    document.getElementById('rankTierPill').textContent = `BẬC ${rankInfo.curObj.tier} / 15 • BẤM HUY HIỆU ĐỂ XEM`;
+
+    // Vẽ huy hiệu SVG bằng DOMParser trực tiếp để hiển thị sắc nét 100%
+    renderSVGIntoElement(
+      document.getElementById('rankEmblemBox'),
+      buildRankSVGString(rankInfo.curObj, false)
+    );
+
+    document.getElementById('rankTierPill').textContent = `BẬC ${rankInfo.curObj.tier} / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH`;
     const rankNameEl = document.getElementById('rankName');
     rankNameEl.textContent = rankInfo.curObj.name;
     rankNameEl.style.color = rankInfo.curObj.color;
@@ -1729,7 +1686,7 @@ const isModal = uid === 'modal';
     if (appData.settings.firebaseUrl) {
       pullFromFirebase();
     }
-   if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => {
         regs.forEach(r => r.unregister());
       });
