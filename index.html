@@ -616,7 +616,21 @@
       <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:4px;">
         Cấp độ kỷ luật mùa giải <span id="rankSeasonYear">2026</span>
       </div>
-   <canvas id="rankEmblemCanvas" width="264" height="288" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:132px; height:144px; display:block; margin:6px auto 10px; cursor:pointer;"></canvas>
+  <div id="rankEmblemBox" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:132px; height:144px; margin:6px auto 10px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+        <svg id="heroShieldSvg" viewBox="0 0 200 225" width="132" height="144" style="display:block; overflow:visible;">
+          <g id="heroWings"></g>
+          <polygon id="heroOuter" points="100,10 176,42 168,136 100,212 32,136 24,42" fill="#2e3846" stroke="#64748b" stroke-width="6" stroke-linejoin="round"/>
+          <polygon id="heroInner" points="100,24 162,50 155,130 100,196 45,130 38,50" fill="#171a21" stroke="#94a3b8" stroke-width="2.5"/>
+          <polygon id="heroCrown" points="84,14 100,2 116,14 100,22" fill="#94a3b8"/>
+          <g id="heroCore">
+            <polygon points="100,72 132,90 132,126 100,144 68,126 68,90" fill="none" stroke="#64748b" stroke-width="4"/>
+            <text x="100" y="124" text-anchor="middle" font-size="48" font-weight="900" fill="#94a3b8" font-family="sans-serif">β</text>
+          </g>
+          <g id="heroStars">
+            <circle cx="100" cy="182" r="4.2" fill="#94a3b8"/>
+          </g>
+        </svg>
+      </div>
       <div class="rank-badge-pill" id="rankTierPill">BẬC 1 / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH</div>
       <div class="rank-title" id="rankName">BETA</div>
       <div class="streak-line">
@@ -1655,7 +1669,22 @@
     document.getElementById('rankSeasonYear').textContent = rankInfo.currentYear;
 
     // Vẽ huy hiệu SVG bằng DOMParser trực tiếp để hiển thị sắc nét 100%
-  drawRankCanvas(document.getElementById('rankEmblemCanvas'), rankInfo.curObj);
+ const t = rankInfo.curObj;
+    const hOuter = document.getElementById('heroOuter');
+    if (hOuter) {
+      hOuter.setAttribute('fill', t.bg1);
+      hOuter.setAttribute('stroke', t.stroke);
+      document.getElementById('heroInner').setAttribute('stroke', t.color);
+      document.getElementById('heroCrown').setAttribute('fill', t.color);
+
+      const fullSvg = buildRankSVGString(t, false);
+      const tmp = document.createElement('div');
+      tmp.innerHTML = fullSvg;
+      const svgEl = tmp.querySelector('svg');
+      if (svgEl) {
+        document.getElementById('heroShieldSvg').innerHTML = svgEl.innerHTML;
+      }
+    }
 
     document.getElementById('rankTierPill').textContent = `BẬC ${rankInfo.curObj.tier} / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH`;
     const rankNameEl = document.getElementById('rankName');
