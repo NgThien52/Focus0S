@@ -395,13 +395,62 @@
     }
     .card-heading .ico { color: var(--fire-bright); }
 
-    .nav-bar {
+   .nav-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(41, 45, 56, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 0 8px; z-index: 60;
+    }
+
+    /* Workout Schedule Table */
+    .wo-day-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
+      align-items: center;
+    }
+    .wo-day-bar::-webkit-scrollbar { display: none; }
+    .wo-group-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); margin-bottom: 12px; overflow: hidden;
+    }
+    .wo-group-head {
+      background: var(--surface-2); padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .wo-group-title {
+      font-size: 0.84rem; font-weight: 900; letter-spacing: 0.8px;
+      color: var(--fire-bright); text-transform: uppercase;
+    }
+    .wo-table-wrap { overflow-x: auto; }
+    .wo-table {
+      width: 100%; border-collapse: collapse; min-width: 430px; font-size: 0.78rem;
+    }
+    .wo-table th {
+      background: rgba(59, 65, 80, 0.55); color: var(--muted);
+      font-weight: 800; font-size: 0.68rem; text-transform: uppercase;
+      padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: center;
+    }
+    .wo-table th:first-child { text-align: left; padding-left: 12px; }
+    .wo-table td {
+      padding: 6px 4px; border-bottom: 1px solid rgba(75, 83, 102, 0.45);
+      vertical-align: middle; text-align: center;
+    }
+    .wo-table tr:last-child td { border-bottom: none; }
+    .wo-table td:first-child { text-align: left; padding-left: 12px; min-width: 155px; }
+    .wo-ex-name {
+      font-weight: 700; color: var(--text); font-size: 0.8rem; line-height: 1.25;
+    }
+    .wo-cell-input {
+      width: 46px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 7px; padding: 5px 2px;
+      text-align: center; font-size: 0.76rem; font-weight: 700; outline: none;
+    }
+    .wo-cell-input:focus { border-color: var(--fire-bright); background: var(--bg); }
+    .wo-cell-input.weight { color: var(--fire-bright); width: 48px; }
+    .wo-cell-input.blocked {
+      background: #14171d; border-color: #14171d; color: transparent; cursor: pointer;
     }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
@@ -623,6 +672,49 @@
     </div>
   </div>
 
+<!-- TAB MỚI: WORKOUT SCHEDULE & TIẾN ĐỘ TẬP -->
+  <div id="tab-workout" class="tab-pane">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div>
+        <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.6px;">Workout Schedule</div>
+        <div style="font-size:0.72rem; color:var(--muted);">Nhập trực tiếp mức tạ & reps • Nhấn đúp ô Set 4 để khóa/mở</div>
+      </div>
+      <button class="filter-chip active" style="padding:7px 12px;" onclick="snapshotWorkoutWeek()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span>Lưu tuần này</span>
+      </button>
+    </div>
+
+    <!-- Thanh chọn Day 1, Day 2, Day 3... -->
+    <div class="wo-day-bar" id="workoutDayTabs"></div>
+
+    <!-- Form thêm nhanh nhóm cơ / bài tập -->
+    <div class="forge-card" style="padding:12px;">
+      <div style="display:grid; grid-template-columns: 1fr 1.4fr auto; gap:6px;">
+        <input type="text" class="forge-input" style="margin-bottom:0; padding:9px 10px; font-size:0.8rem;" id="woGroupInput" placeholder="Nhóm cơ (VD: CHEST)"/>
+        <input type="text" class="forge-input" style="margin-bottom:0; padding:9px 10px; font-size:0.8rem;" id="woExInput" placeholder="Tên bài tập mới..." onkeypress="if(event.key==='Enter') addWorkoutExercise()"/>
+        <button class="filter-chip active" style="border-radius:12px; padding:0 12px;" onclick="addWorkoutExercise()" title="Thêm bài tập">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Danh sách bảng bài tập theo từng nhóm cơ -->
+    <div id="workoutScheduleBody"></div>
+
+    <!-- Lịch sử tiến độ các tuần đã chốt -->
+    <div class="sec-title" style="margin-top:18px;">
+      <span class="sec-title-left">
+        <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Lịch sử tiến độ hàng tuần</span>
+      </span>
+      <span class="sub" id="woHistoryCount">0 bản ghi</span>
+    </div>
+    <div class="forge-card">
+      <div id="workoutHistoryList"></div>
+    </div>
+  </div>
+  
   <!-- TAB 3: THỐNG KÊ, 15 BẬC KỶ LUẬT & GIẤC NGỦ -->
   <div id="tab-stats" class="tab-pane">
     <div class="forge-card rank-showcase">
@@ -802,6 +894,12 @@
       <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
     </span>
     <span>Bấm giờ</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('workout', this)">
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+    </span>
+    <span>Tập luyện</span>
   </button>
   <button class="nav-btn" onclick="switchTab('stats', this)">
     <span class="nav-icon">
@@ -1798,6 +1896,7 @@ const t = rankInfo.curObj;
           </div>
         `;
       }).join('');
+    renderWorkoutTab();
   }
 
   function loadSettingsUI() {
@@ -1915,6 +2014,233 @@ const t = rankInfo.curObj;
     reader.readAsText(file);
   }
 
+let activeWorkoutDayIdx = 0;
+
+  function ensureWorkoutData() {
+    if (!appData.workout) {
+      appData.workout = {
+        days: [
+          {
+            id: 'day1',
+            name: 'Day 1',
+            groups: [
+              {
+                muscle: 'CHEST',
+                exercises: [
+                  { id: 101, name: 'Barbell Press', w: '46', s1: '8', s2: '8', s3: '', s4: '', s4Block: true },
+                  { id: 102, name: 'Dumbbell Press', w: '22', s1: '12', s2: '7', s3: '4', s4: '', s4Block: false }
+                ]
+              },
+              {
+                muscle: 'SHOULDER',
+                exercises: [
+                  { id: 201, name: 'Standing Dumbbell Shoulder Press', w: '12', s1: '8 10', s2: '5 6', s3: '5 7', s4: '', s4Block: true },
+                  { id: 202, name: 'Plate Front Raise', w: '', s1: '', s2: '', s3: '', s4: '', s4Block: true },
+                  { id: 203, name: 'Lateral Raises', w: '5', s1: '15', s2: '15', s3: '15', s4: '', s4Block: true },
+                  { id: 204, name: 'Leaning Dumbbell Lateral Raise', w: '5', s1: '15 15', s2: '15 15', s3: '20 20', s4: '', s4Block: true },
+                  { id: 205, name: 'Dumbbell Rear Delt Raise', w: '5', s1: '20', s2: '20', s3: '20', s4: '', s4Block: true },
+                  { id: 206, name: 'Meadows Row', w: '', s1: '', s2: '', s3: '', s4: '', s4Block: true }
+                ]
+              }
+            ]
+          },
+          { id: 'day2', name: 'Day 2', groups: [] },
+          { id: 'day3', name: 'Day 3', groups: [] }
+        ],
+        history: []
+      };
+    }
+    if (!Array.isArray(appData.workout.history)) appData.workout.history = [];
+  }
+
+  function selectWorkoutDay(idx) {
+    activeWorkoutDayIdx = idx;
+    renderWorkoutTab();
+  }
+
+  function addWorkoutDay() {
+    ensureWorkoutData();
+    const nextNum = appData.workout.days.length + 1;
+    const label = prompt('Nhập tên buổi tập mới:', `Day ${nextNum}`);
+    if (!label || !label.trim()) return;
+    appData.workout.days.push({ id: 'day_' + Date.now(), name: label.trim(), groups: [] });
+    activeWorkoutDayIdx = appData.workout.days.length - 1;
+    saveAndSync();
+    renderWorkoutTab();
+  }
+
+  function addWorkoutExercise() {
+    ensureWorkoutData();
+    const mInput = document.getElementById('woGroupInput');
+    const eInput = document.getElementById('woExInput');
+    const muscleName = (mInput.value.trim() || 'CHUNG').toUpperCase();
+    const exName = eInput.value.trim();
+    if (!exName) return alert('Hãy nhập tên bài tập!');
+
+    const dayObj = appData.workout.days[activeWorkoutDayIdx];
+    let grp = dayObj.groups.find(g => g.muscle.toUpperCase() === muscleName);
+    if (!grp) {
+      grp = { muscle: muscleName, exercises: [] };
+      dayObj.groups.push(grp);
+    }
+    grp.exercises.push({
+      id: Date.now(),
+      name: exName,
+      w: '', s1: '', s2: '', s3: '', s4: '', s4Block: true
+    });
+    eInput.value = '';
+    saveAndSync();
+    renderWorkoutTab();
+  }
+
+  function updateWorkoutCell(gIdx, eIdx, field, val) {
+    ensureWorkoutData();
+    const ex = appData.workout.days[activeWorkoutDayIdx].groups[gIdx].exercises[eIdx];
+    if (ex) {
+      ex[field] = val;
+      saveAndSync();
+    }
+  }
+
+  function toggleSet4Block(gIdx, eIdx) {
+    ensureWorkoutData();
+    const ex = appData.workout.days[activeWorkoutDayIdx].groups[gIdx].exercises[eIdx];
+    if (ex) {
+      ex.s4Block = !ex.s4Block;
+      if (ex.s4Block) ex.s4 = '';
+      saveAndSync();
+      renderWorkoutTab();
+    }
+  }
+
+  function deleteWorkoutExercise(gIdx, eIdx) {
+    ensureWorkoutData();
+    const dayObj = appData.workout.days[activeWorkoutDayIdx];
+    dayObj.groups[gIdx].exercises.splice(eIdx, 1);
+    if (dayObj.groups[gIdx].exercises.length === 0) {
+      dayObj.groups.splice(gIdx, 1);
+    }
+    saveAndSync();
+    renderWorkoutTab();
+  }
+
+  function snapshotWorkoutWeek() {
+    ensureWorkoutData();
+    const dayObj = appData.workout.days[activeWorkoutDayIdx];
+    if (!dayObj || dayObj.groups.length === 0) return alert('Buổi tập này chưa có bài tập nào!');
+    const dateStr = getBioDateKey().split('-').reverse().join('/');
+    const note = prompt(`Ghi chú tuần tập cho ${dayObj.name} (VD: Tuần 1 - Tăng tạ ngực):`, `Tuần ngày ${dateStr}`);
+    if (note === null) return;
+
+    const summaryLines = [];
+    dayObj.groups.forEach(g => {
+      g.exercises.forEach(ex => {
+        const sets = [ex.s1, ex.s2, ex.s3, ex.s4Block ? '' : ex.s4].filter(Boolean).join(' / ');
+        if (ex.w || sets) {
+          summaryLines.push(`${ex.name}: ${ex.w ? ex.w + 'kg' : '-'} (${sets || '0'})`);
+        }
+      });
+    });
+
+    appData.workout.history.unshift({
+      id: Date.now(),
+      date: dateStr,
+      dayName: dayObj.name,
+      note: note.trim() || dateStr,
+      details: summaryLines
+    });
+    saveAndSync();
+    renderWorkoutTab();
+    alert(`Đã lưu tiến độ ${dayObj.name} vào lịch sử tuần!`);
+  }
+
+  function deleteWorkoutHistory(id) {
+    ensureWorkoutData();
+    appData.workout.history = appData.workout.history.filter(h => h.id !== id);
+    saveAndSync();
+    renderWorkoutTab();
+  }
+
+  function renderWorkoutTab() {
+    ensureWorkoutData();
+    const days = appData.workout.days;
+    if (activeWorkoutDayIdx >= days.length) activeWorkoutDayIdx = 0;
+
+    document.getElementById('workoutDayTabs').innerHTML =
+      days.map((d, i) => `
+        <button class="filter-chip ${i === activeWorkoutDayIdx ? 'active' : ''}" onclick="selectWorkoutDay(${i})">${d.name}</button>
+      `).join('') +
+      `<button class="filter-chip" style="border-style:dashed;" onclick="addWorkoutDay()">+ Thêm Day</button>`;
+
+    const curDay = days[activeWorkoutDayIdx];
+    const bodyEl = document.getElementById('workoutScheduleBody');
+
+    if (!curDay.groups || curDay.groups.length === 0) {
+      bodyEl.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có nhóm cơ nào trong ${curDay.name}. Nhập tên nhóm cơ & bài tập ở trên để tạo bảng!</div>`;
+    } else {
+      bodyEl.innerHTML = curDay.groups.map((grp, gIdx) => `
+        <div class="wo-group-card">
+          <div class="wo-group-head">
+            <span class="wo-group-title">${grp.muscle}</span>
+            <span style="font-size:0.7rem; color:var(--muted); font-weight:700;">${grp.exercises.length} bài</span>
+          </div>
+          <div class="wo-table-wrap">
+            <table class="wo-table">
+              <thead>
+                <tr>
+                  <th>Exercises</th>
+                  <th>Weight</th>
+                  <th>Set 1</th>
+                  <th>Set 2</th>
+                  <th>Set 3</th>
+                  <th>Set 4</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${grp.exercises.map((ex, eIdx) => `
+                  <tr>
+                    <td><div class="wo-ex-name">${ex.name}</div></td>
+                    <td><input class="wo-cell-input weight" value="${ex.w || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'w',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${ex.s1 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s1',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${ex.s2 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s2',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${ex.s3 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s3',this.value)"/></td>
+                    <td>
+                      <input class="wo-cell-input ${ex.s4Block ? 'blocked' : ''}"
+                        value="${ex.s4Block ? '' : (ex.s4 || '')}"
+                        ${ex.s4Block ? 'readonly title="Nhấn đúp để mở khóa Set 4"' : 'title="Nhấn đúp để khóa đen Set 4"'}
+                        ondblclick="toggleSet4Block(${gIdx},${eIdx})"
+                        onchange="updateWorkoutCell(${gIdx},${eIdx},'s4',this.value)"/>
+                    </td>
+                    <td>
+                      <button class="filter-chip" style="padding:4px 6px;" onclick="deleteWorkoutExercise(${gIdx},${eIdx})" title="Xóa bài">${ICON_X}</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const hist = appData.workout.history;
+    document.getElementById('woHistoryCount').textContent = `${hist.length} bản ghi`;
+    document.getElementById('workoutHistoryList').innerHTML = hist.length === 0
+      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Bấm "Lưu tuần này" ở góc trên bên phải để chốt mức tạ & số reps sau mỗi tuần tập.</div>`
+      : hist.map(h => `
+        <div class="log-row" style="align-items:flex-start;">
+          <div style="flex:1;">
+            <div><strong style="color:var(--fire-bright);">${h.dayName}</strong> • <span style="font-weight:700;">${h.note}</span></div>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:4px; line-height:1.5;">
+              ${h.details.length ? h.details.join(' • ') : 'Chưa nhập số liệu'}
+            </div>
+          </div>
+          <button class="filter-chip" style="padding:5px 7px;" onclick="deleteWorkoutHistory(${h.id})">${ICON_X}</button>
+        </div>
+      `).join('');
+  }
+  
   function switchTab(tabName, btn) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
