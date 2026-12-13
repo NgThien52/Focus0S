@@ -1222,14 +1222,6 @@ function buildRankSVGString(t, isModal = false) {
       <polygon points="168,42 192,20 182,56 164,64" fill="${t.color}"/>
     ` : '';
 
-    const starCount = ((t.tier - 1) % 5) + 1;
-    let starsSVG = '';
-    const startX = 100 - (starCount - 1) * 11;
-    for (let s = 0; s < starCount; s++) {
-      const cx = startX + s * 22;
-      starsSVG += `<circle cx="${cx}" cy="186" r="4.2" fill="${t.color}"/>`;
-    }
-
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -4 216 228" width="${w}" height="${h}" style="width:${w}px; height:${h}px; display:block; margin:0 auto;">
       ${upperWings}
       ${wings}
@@ -1237,7 +1229,6 @@ function buildRankSVGString(t, isModal = false) {
       <polygon points="100,24 162,50 155,130 100,196 45,130 38,50" fill="#171a21" stroke="${t.color}" stroke-width="2.5"/>
       <polygon points="84,14 100,2 116,14 100,22" fill="${t.color}"/>
       <g transform="translate(100, 106) scale(0.92) translate(-100, -114)">${core}</g>
-      ${starsSVG}
     </svg>`;
   }
 
