@@ -616,7 +616,7 @@
       <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:4px;">
         Cấp độ kỷ luật mùa giải <span id="rankSeasonYear">2026</span>
       </div>
-      <div id="rankEmblemBox" class="shield-emblem" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật"></div>
+   <canvas id="rankEmblemCanvas" width="264" height="288" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:132px; height:144px; display:block; margin:6px auto 10px; cursor:pointer;"></canvas>
       <div class="rank-badge-pill" id="rankTierPill">BẬC 1 / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH</div>
       <div class="rank-title" id="rankName">BETA</div>
       <div class="streak-line">
@@ -1422,6 +1422,170 @@
     document.getElementById('monthGrid').innerHTML = html;
   }
 
+  function drawRankCanvas(canvas, t) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.scale(W / 200, H / 225);
+
+    // 1. Cánh thép mở rộng từ Bậc 4 -> 15
+    if (t.tier >= 9) {
+      ctx.fillStyle = t.color;
+      ctx.beginPath();
+      ctx.moveTo(32, 42); ctx.lineTo(8, 20); ctx.lineTo(18, 56); ctx.lineTo(36, 64); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(168, 42); ctx.lineTo(192, 20); ctx.lineTo(182, 56); ctx.lineTo(164, 64); ctx.closePath(); ctx.fill();
+    }
+    if (t.tier >= 4) {
+      ctx.fillStyle = t.stroke;
+      ctx.beginPath();
+      ctx.moveTo(24, 62); ctx.lineTo(4, 48); ctx.lineTo(12, 88); ctx.lineTo(26, 96); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(176, 62); ctx.lineTo(196, 48); ctx.lineTo(188, 88); ctx.lineTo(174, 96); ctx.closePath(); ctx.fill();
+    }
+
+    // 2. Khung giáp ngoài phát sáng
+    const grad = ctx.createLinearGradient(24, 10, 176, 212);
+    grad.addColorStop(0, t.bg1);
+    grad.addColorStop(1, '#12151c');
+
+    ctx.save();
+    ctx.shadowColor = t.stroke;
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = t.stroke;
+    ctx.lineWidth = 6;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(100, 10);
+    ctx.lineTo(176, 42);
+    ctx.lineTo(168, 136);
+    ctx.lineTo(100, 212);
+    ctx.lineTo(32, 136);
+    ctx.lineTo(24, 42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Viền giáp trong
+    ctx.fillStyle = 'rgba(20, 23, 30, 0.85)';
+    ctx.strokeStyle = t.color;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(100, 24);
+    ctx.lineTo(162, 50);
+    ctx.lineTo(155, 130);
+    ctx.lineTo(100, 196);
+    ctx.lineTo(45, 130);
+    ctx.lineTo(38, 50);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 4. Đỉnh vương miện trên đầu khiên
+    ctx.fillStyle = t.color;
+    ctx.beginPath();
+    ctx.moveTo(84, 14); ctx.lineTo(100, 2); ctx.lineTo(116, 14); ctx.lineTo(100, 22);
+    ctx.closePath();
+    ctx.fill();
+
+    // 5. Lõi biểu tượng đặc trưng của từng bậc
+    ctx.save();
+    ctx.shadowColor = t.color;
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = t.color;
+    ctx.strokeStyle = t.color;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (t.icon === 'beta') {
+      ctx.strokeStyle = t.stroke;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(100, 70); ctx.lineTo(134, 89); ctx.lineTo(134, 127);
+      ctx.lineTo(100, 146); ctx.lineTo(66, 127); ctx.lineTo(66, 89);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.font = '900 54px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('β', 100, 110);
+    } else if (t.icon === 'sprout') {
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(72, 118); ctx.lineTo(100, 86); ctx.lineTo(128, 118); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(100, 90); ctx.lineTo(100, 148); ctx.stroke();
+    } else if (t.icon === 'chev1') {
+      ctx.lineWidth = 13;
+      ctx.beginPath(); ctx.moveTo(66, 98); ctx.lineTo(100, 134); ctx.lineTo(134, 98); ctx.stroke();
+    } else if (t.icon === 'chev2') {
+      ctx.lineWidth = 11;
+      ctx.beginPath(); ctx.moveTo(66, 86); ctx.lineTo(100, 118); ctx.lineTo(134, 86); ctx.stroke();
+      ctx.strokeStyle = t.stroke;
+      ctx.beginPath(); ctx.moveTo(68, 114); ctx.lineTo(100, 146); ctx.lineTo(132, 114); ctx.stroke();
+    } else if (t.icon === 'star4' || t.icon === 'wargod') {
+      ctx.beginPath();
+      ctx.moveTo(100, 56); ctx.lineTo(113, 96); ctx.lineTo(152, 108); ctx.lineTo(113, 120);
+      ctx.lineTo(100, 160); ctx.lineTo(87, 120); ctx.lineTo(48, 108); ctx.lineTo(87, 96);
+      ctx.closePath(); ctx.fill();
+      if (t.icon === 'wargod') {
+        ctx.fillStyle = '#12151c';
+        ctx.beginPath(); ctx.arc(100, 108, 13, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (t.icon === 'gem') {
+      ctx.beginPath();
+      ctx.moveTo(100, 58); ctx.lineTo(140, 102); ctx.lineTo(100, 156); ctx.lineTo(60, 102);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath();
+      ctx.moveTo(100, 58); ctx.lineTo(118, 102); ctx.lineTo(100, 156); ctx.lineTo(82, 102);
+      ctx.closePath(); ctx.fill();
+    } else if (t.icon === 'swords') {
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(68, 72); ctx.lineTo(132, 142); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(132, 72); ctx.lineTo(68, 142); ctx.stroke();
+      ctx.fillStyle = t.stroke;
+      ctx.beginPath(); ctx.arc(100, 107, 13, 0, Math.PI * 2); ctx.fill();
+    } else if (t.icon === 'bolt1' || t.icon === 'bolt2') {
+      ctx.beginPath();
+      ctx.moveTo(112, 58); ctx.lineTo(66, 114); ctx.lineTo(98, 114);
+      ctx.lineTo(86, 162); ctx.lineTo(136, 102); ctx.lineTo(104, 102);
+      ctx.closePath(); ctx.fill();
+    } else if (t.icon === 'flame') {
+      ctx.beginPath();
+      ctx.moveTo(100, 56);
+      ctx.bezierCurveTo(132, 88, 144, 116, 132, 142);
+      ctx.bezierCurveTo(122, 160, 78, 160, 68, 142);
+      ctx.bezierCurveTo(56, 116, 68, 88, 100, 56);
+      ctx.fill();
+    } else if (t.icon === 'crown') {
+      ctx.beginPath();
+      ctx.moveTo(56, 138); ctx.lineTo(56, 82); ctx.lineTo(78, 106);
+      ctx.lineTo(100, 68); ctx.lineTo(122, 106); ctx.lineTo(144, 82); ctx.lineTo(144, 138);
+      ctx.closePath(); ctx.fill();
+    } else if (t.icon === 'sun' || t.icon === 'orb' || t.icon === 'vortex') {
+      ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(100, 108, 34, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(100, 108, 18, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    // 6. Sao cấp bậc dưới đáy khiên (1 -> 5 sao)
+    const starCount = ((t.tier - 1) % 5) + 1;
+    const startX = 100 - (starCount - 1) * 11;
+    ctx.fillStyle = t.color;
+    for (let s = 0; s < starCount; s++) {
+      ctx.beginPath();
+      ctx.arc(startX + s * 22, 182, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
   function renderAll() {
     const todayKey = getBioDateKey();
     if (!selectedBioKey) selectedBioKey = todayKey;
@@ -1491,10 +1655,7 @@
     document.getElementById('rankSeasonYear').textContent = rankInfo.currentYear;
 
     // Vẽ huy hiệu SVG bằng DOMParser trực tiếp để hiển thị sắc nét 100%
-    renderSVGIntoElement(
-      document.getElementById('rankEmblemBox'),
-      buildRankSVGString(rankInfo.curObj, false)
-    );
+  drawRankCanvas(document.getElementById('rankEmblemCanvas'), rankInfo.curObj);
 
     document.getElementById('rankTierPill').textContent = `BẬC ${rankInfo.curObj.tier} / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH`;
     const rankNameEl = document.getElementById('rankName');
