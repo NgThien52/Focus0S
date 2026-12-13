@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#16181d" />
+  <meta name="theme-color" content="#262a33" />
   <title>Lock In - Kỷ Luật & Hiệu Suất</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <style>
     :root {
-      --bg: #16181d;
-      --surface: #20232b;
-      --surface-2: #292d38;
-      --surface-3: #333846;
-      --border: #383e4d;
-      --text: #f8fafc;
-      --text-dim: #cbd5e1;
-      --muted: #94a3b8;
+      --bg: #262a33;
+      --surface: #313642;
+      --surface-2: #3b4150;
+      --surface-3: #464d5e;
+      --border: #4b5366;
+      --text: #ffffff;
+      --text-dim: #e2e8f0;
+      --muted: #a8b2c4;
       --fire: #ff6b00;
       --fire-bright: #ff8c38;
       --fire-glow: rgba(255, 107, 0, 0.28);
-      --fire-dim: rgba(255, 107, 0, 0.16);
+      --fire-dim: rgba(255, 107, 0, 0.18);
       --green: #10b981;
       --red: #ef4444;
       --radius-lg: 20px;
@@ -33,7 +33,6 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(circle at 50% -10%, rgba(255, 107, 0, 0.14), transparent 60%);
       color: var(--text);
       line-height: 1.45;
       padding-bottom: 88px;
@@ -45,7 +44,7 @@
     header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 16px;
-      background: rgba(22, 24, 29, 0.92);
+      background: rgba(38, 42, 51, 0.94);
       backdrop-filter: blur(12px);
       position: sticky; top: 0; z-index: 50;
       border-bottom: 1px solid var(--border);
@@ -65,7 +64,7 @@
       padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
       display: flex; align-items: center; gap: 5px;
     }
-    .bank-pill.debt { border-color: var(--red); background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+    .bank-pill.debt { border-color: var(--red); background: rgba(239, 68, 68, 0.22); color: #fecaca; }
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
@@ -81,28 +80,23 @@
     }
     .day-pill .dow { font-size: 0.65rem; color: var(--muted); font-weight: 700; }
     .day-pill .dom { font-size: 0.92rem; font-weight: 800; margin-top: 2px; }
-    .day-pill.has-work { border-color: rgba(255, 107, 0, 0.55); }
+    .day-pill.has-work { border-color: rgba(255, 107, 0, 0.65); }
     .day-pill.today {
       background: linear-gradient(180deg, var(--fire-bright) 0%, var(--fire) 100%);
       border-color: var(--fire-bright);
       color: #000;
-      box-shadow: 0 4px 16px var(--fire-glow);
+      box-shadow: 0 4px 14px var(--fire-glow);
     }
     .day-pill.today .dow { color: rgba(0, 0, 0, 0.78); }
 
-    .chip-strip {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .chip-strip::-webkit-scrollbar { display: none; }
     .filter-chip {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text-dim);
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
       padding: 7px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
       white-space: nowrap; cursor: pointer; transition: 0.15s;
     }
     .filter-chip.active {
       background: var(--fire); color: #000; border-color: var(--fire);
-      box-shadow: 0 2px 12px var(--fire-glow);
+      box-shadow: 0 2px 10px var(--fire-glow);
     }
 
     .sec-title {
@@ -120,7 +114,7 @@
       margin-bottom: 12px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
 
     .goal-item {
@@ -133,7 +127,7 @@
       content: ""; position: absolute; left: 0; top: 12px; bottom: 12px;
       width: 4px; border-radius: 0 4px 4px 0; background: var(--fire);
     }
-    .goal-item.done { opacity: 0.55; }
+    .goal-item.done { opacity: 0.6; }
     .goal-item.done::before { background: var(--green); }
     .goal-item.done .goal-text { text-decoration: line-through; }
     .goal-left { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
@@ -152,7 +146,7 @@
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
     }
     .cat-pill {
-      background: var(--surface-2); border: 1px solid var(--border);
+      background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 10px 12px; text-align: left;
       color: var(--text-dim); cursor: pointer; transition: 0.15s;
     }
@@ -160,7 +154,7 @@
     .cat-pill span { font-size: 0.7rem; color: var(--muted); }
     .cat-pill.active {
       border-color: var(--fire);
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.22), var(--surface-2));
+      background: var(--surface-2);
     }
     .cat-pill.active strong { color: var(--fire-bright); }
 
@@ -173,7 +167,7 @@
       padding: 6px 16px; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
       cursor: pointer;
     }
-    .mode-toggle button.active { background: #ffffff; color: #000; }
+    .mode-toggle button.active { background: #ffffff; color: #16181d; }
 
     .ring-wrap {
       position: relative; width: 230px; height: 230px; margin: 4px auto 16px;
@@ -184,7 +178,7 @@
     .ring-prog {
       fill: none; stroke: var(--fire); stroke-width: 12; stroke-linecap: round;
       stroke-dasharray: 628; stroke-dashoffset: 0;
-      filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.6));
+      filter: drop-shadow(0 0 8px rgba(255, 107, 0, 0.5));
       transition: stroke-dashoffset 0.5s linear;
     }
     .ring-center { text-align: center; z-index: 2; }
@@ -207,16 +201,16 @@
     .p-chip.active { border-color: var(--fire); color: var(--fire-bright); background: var(--fire-dim); }
 
     .btn-primary-cta {
-      width: 100%; background: #ffffff; color: #16181d; border: none;
+      width: 100%; background: #ffffff; color: #1e222a; border: none;
       border-radius: var(--radius-md); padding: 15px;
       font-size: 0.92rem; font-weight: 900; letter-spacing: 0.8px;
       text-transform: uppercase; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
       transition: transform 0.12s;
     }
     .btn-primary-cta:active { transform: scale(0.98); }
-    .btn-primary-cta.running { background: var(--fire); color: #000; box-shadow: 0 6px 24px var(--fire-glow); }
+    .btn-primary-cta.running { background: var(--fire); color: #000; box-shadow: 0 6px 20px var(--fire-glow); }
 
     .btn-secondary {
       width: 100%; background: var(--surface-2); color: var(--text);
@@ -236,7 +230,7 @@
     }
     .dot-cell.hit {
       background: var(--fire); border-color: var(--fire-bright); color: #000;
-      box-shadow: 0 0 10px var(--fire-glow);
+      box-shadow: 0 0 8px var(--fire-glow);
     }
     .dot-cell.partial {
       border-color: var(--fire); color: var(--fire-bright);
@@ -244,11 +238,10 @@
 
     .rank-showcase {
       text-align: center; padding: 22px 16px;
-      background: radial-gradient(circle at 50% 35%, rgba(255, 107, 0, 0.18), var(--surface) 70%);
+      background: var(--surface);
     }
     .shield-emblem {
       width: 92px; height: 106px; margin: 0 auto 10px;
-      filter: drop-shadow(0 0 18px rgba(255, 107, 0, 0.45));
     }
     .rank-title {
       font-size: 1.35rem; font-weight: 900; letter-spacing: 1.5px;
@@ -260,6 +253,7 @@
       color: var(--text); padding: 11px 14px; border-radius: var(--radius-md);
       font-size: 0.88rem; outline: none; margin-bottom: 10px;
     }
+    .forge-input::placeholder { color: var(--muted); }
     .forge-input:focus { border-color: var(--fire); }
     .form-group { margin-bottom: 12px; }
     .form-group label {
@@ -277,7 +271,7 @@
 
     .nav-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(26, 29, 36, 0.96);
+      background: rgba(41, 45, 56, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -296,7 +290,7 @@
     .tab-pane.active { display: block; }
 
     .alert-debt {
-      background: rgba(239, 68, 68, 0.18); border: 1px solid var(--red);
+      background: rgba(239, 68, 68, 0.2); border: 1px solid var(--red);
       color: #fecaca; padding: 10px 14px; border-radius: var(--radius-md);
       font-size: 0.8rem; margin-bottom: 12px; display: none;
     }
@@ -334,13 +328,6 @@
   <!-- TAB 1: TỔNG QUAN & MỤC TIÊU HÔM NAY -->
   <div id="tab-home" class="tab-pane active">
     <div class="date-strip" id="dateStrip"></div>
-
-    <div class="chip-strip">
-      <button class="filter-chip active" onclick="switchTab('home', document.querySelectorAll('.nav-btn')[0])">🔥 Hôm nay</button>
-      <button class="filter-chip" onclick="switchTab('timer', document.querySelectorAll('.nav-btn')[1])">⏱️ Bấm giờ</button>
-      <button class="filter-chip" onclick="switchTab('stats', document.querySelectorAll('.nav-btn')[2])">📊 Thống kê & Chuỗi</button>
-      <button class="filter-chip" onclick="switchTab('settings', document.querySelectorAll('.nav-btn')[3])">⚙️ Cài đặt</button>
-    </div>
 
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -455,12 +442,12 @@
         <defs>
           <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#475569"/>
-            <stop offset="50%" stop-color="#1e293b"/>
+            <stop offset="50%" stop-color="#262a33"/>
             <stop offset="100%" stop-color="#ff6b00"/>
           </linearGradient>
         </defs>
         <path d="M100 12 L182 48 V115 C182 168 147 205 100 220 C53 205 18 168 18 115 V48 Z" fill="url(#shieldGrad)" stroke="#ff6b00" stroke-width="5"/>
-        <path d="M100 30 L165 60 V114 C165 156 137 187 100 200 C63 187 35 156 35 114 V60 Z" fill="#16181d" stroke="#64748b" stroke-width="2"/>
+        <path d="M100 30 L165 60 V114 C165 156 137 187 100 200 C63 187 35 156 35 114 V60 Z" fill="#262a33" stroke="#64748b" stroke-width="2"/>
         <polygon points="108,58 66,118 98,118 90,166 136,104 102,104" fill="#ff6b00"/>
       </svg>
       <div class="rank-title" id="rankName">TẬP SỰ</div>
