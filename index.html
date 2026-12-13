@@ -68,14 +68,12 @@
       border: 1px solid var(--border);
     }
     .header-right { display: flex; align-items: center; gap: 10px; }
-    .bank-pill {
+    .total-pill {
       background: var(--surface-2); border: 1px solid var(--border);
       padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
       display: flex; align-items: center; gap: 6px;
     }
-    .bank-pill .ico { color: var(--fire-bright); }
-    .bank-pill.debt { border-color: var(--red); background: rgba(239, 68, 68, 0.22); color: #fecaca; }
-    .bank-pill.debt .ico { color: #fecaca; }
+    .total-pill .ico { color: var(--fire-bright); }
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
@@ -333,14 +331,6 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    .alert-debt {
-      background: rgba(239, 68, 68, 0.2); border: 1px solid var(--red);
-      color: #fecaca; padding: 10px 14px; border-radius: var(--radius-md);
-      font-size: 0.8rem; margin-bottom: 12px; display: none;
-      align-items: center; gap: 8px;
-    }
-    .alert-debt.show { display: flex; }
-
     .log-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.84rem;
@@ -356,21 +346,16 @@
     <span>Lock <span style="color:var(--fire);">In</span></span>
   </div>
   <div class="header-right">
-    <div class="bank-pill" id="bankPill" title="Quỹ giải trí khả dụng">
-      <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-      <span>Quỹ chơi:</span>
-      <span id="bankMinutes">30p</span>
+    <div class="total-pill" title="Tổng thời gian làm việc hôm nay">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Hôm nay:</span>
+      <span id="headerTotalTime">0h 00p</span>
     </div>
     <span class="sync-dot" id="syncDot" title="Trạng thái đồng bộ Firebase"></span>
   </div>
 </header>
 
 <div class="container">
-
-  <div class="alert-debt" id="debtAlert">
-    <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    <div><strong>Quỹ giải trí đang âm:</strong> Hãy tắt mạng xã hội/game ngay và hoàn thành một phiên học tập trung để gỡ nợ!</div>
-  </div>
 
   <!-- TAB 1: TỔNG QUAN & MỤC TIÊU HÔM NAY -->
   <div id="tab-home" class="tab-pane active">
@@ -429,7 +414,7 @@
   <div id="tab-timer" class="tab-pane">
     <div class="timer-header">
       <h2>Đồng hồ tập trung</h2>
-      <p id="timerRuleHint">Học 45p tập trung cao = Thưởng +15p giải trí</p>
+      <p id="timerRuleHint">Ghi nhận giờ học tập & giờ công xưởng NTT Store</p>
     </div>
 
     <div class="cat-pills">
@@ -438,14 +423,14 @@
           <svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
           <strong>Học IELTS 7.0</strong>
         </div>
-        <span>Tập trung cao • +Quỹ thưởng</span>
+        <span>Tập trung cao • Tính chuỗi</span>
       </button>
       <button class="cat-pill" data-cat="Đồ án & PLC/MOS" data-energy="high" onclick="selectCategory(this)">
         <div class="cat-pill-head">
           <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           <strong>Đồ án / PLC / MOS</strong>
         </div>
-        <span>Tập trung cao • +Quỹ thưởng</span>
+        <span>Tập trung cao • Tính chuỗi</span>
       </button>
       <button class="cat-pill" data-cat="Xưởng NTT Store" data-energy="craft" onclick="selectCategory(this)">
         <div class="cat-pill-head">
@@ -460,13 +445,6 @@
           <strong>Việc vặt / Sổ sách</strong>
         </div>
         <span>Nhẹ nhàng • Vận hành</span>
-      </button>
-      <button class="cat-pill" style="grid-column: span 2;" data-cat="Giải trí / MXH / Game" data-energy="leisure" onclick="selectCategory(this)">
-        <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
-          <strong>Xả hơi (Lướt MXH / Chơi Game)</strong>
-        </div>
-        <span>Trừ trực tiếp vào quỹ giải trí theo từng phút</span>
       </button>
     </div>
 
@@ -493,7 +471,6 @@
         <button class="p-chip active" onclick="setPreset(45)">45 phút</button>
         <button class="p-chip" onclick="setPreset(60)">60 phút</button>
         <button class="p-chip" onclick="setPreset(90)">90 phút</button>
-        <button class="p-chip" onclick="setPreset(15)">15p (Xả hơi)</button>
       </div>
 
       <input type="text" class="forge-input" id="sessionNote" placeholder="Ghi chú nội dung phiên (VD: Writing Task 2, Hàn pack 5S2P)..."/>
@@ -594,7 +571,7 @@
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
         <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        <span>Tùy chỉnh quy tắc & Thưởng phạt</span>
+        <span>Tùy chỉnh mục tiêu & Ngày sinh học</span>
       </div>
       <div class="grid-2 form-group">
         <div>
@@ -602,23 +579,9 @@
           <input type="number" class="forge-input" id="cfgResetHour" min="0" max="12" value="5"/>
         </div>
         <div>
-          <label>Quỹ giải trí cơ bản/ngày (Phút)</label>
-          <input type="number" class="forge-input" id="cfgBaseLeisure" min="0" max="300" value="30"/>
+          <label>Chỉ tiêu học/ngày (Phút)</label>
+          <input type="number" class="forge-input" id="cfgStreakTarget" min="15" max="600" value="90"/>
         </div>
-      </div>
-      <div class="grid-2 form-group">
-        <div>
-          <label>Phút tập trung cao để nhận thưởng</label>
-          <input type="number" class="forge-input" id="cfgEarnWorkMin" min="5" max="180" value="45"/>
-        </div>
-        <div>
-          <label>Phút giải trí được cộng thêm</label>
-          <input type="number" class="forge-input" id="cfgEarnRewardMin" min="1" max="120" value="15"/>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Chỉ tiêu học tối thiểu/ngày để giữ chuỗi (Phút)</label>
-        <input type="number" class="forge-input" id="cfgStreakTarget" min="15" max="600" value="90"/>
       </div>
       <button class="btn-primary-cta" onclick="saveSettings()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -711,9 +674,6 @@
   let appData = {
     settings: {
       resetHour: 5,
-      baseLeisure: 30,
-      earnWorkMin: 45,
-      earnRewardMin: 15,
       streakTarget: 90,
       firebaseUrl: '',
       userKey: 'ngthien52'
@@ -748,32 +708,13 @@
 
   function ensureDayRecord(bioKey) {
     if (!appData.days[bioKey]) {
-      const yKey = shiftBioKey(bioKey, -1);
-      let carryDebt = 0;
-      if (appData.days[yKey]) {
-        const yAvail = getAvailableLeisure(yKey);
-        if (yAvail < 0) carryDebt = Math.abs(yAvail);
-      }
       appData.days[bioKey] = {
         goals: [],
         sessions: [],
-        sleep: null,
-        bonusLeisure: 0,
-        usedLeisure: 0,
-        carryDebt: carryDebt
+        sleep: null
       };
     }
     return appData.days[bioKey];
-  }
-
-  function getAvailableLeisure(bioKey) {
-    const day = appData.days[bioKey];
-    if (!day) return appData.settings.baseLeisure;
-    const base = Number(appData.settings.baseLeisure) || 0;
-    const bonus = Number(day.bonusLeisure) || 0;
-    const used = Number(day.usedLeisure) || 0;
-    const debt = Number(day.carryDebt) || 0;
-    return Math.round((base + bonus - used - debt) * 10) / 10;
   }
 
   function playChime() {
@@ -824,9 +765,6 @@
     timerState.category = btn.dataset.cat;
     timerState.energy = btn.dataset.energy;
     document.getElementById('ringCatBadge').textContent = timerState.category;
-    if (timerState.energy === 'leisure' && timerState.mode === 'pomodoro') {
-      setPreset(15);
-    }
   }
 
   function toggleTimer() {
@@ -898,14 +836,6 @@
         note: note,
         timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
       });
-
-      if (timerState.energy === 'high') {
-        const ratio = (Number(appData.settings.earnRewardMin) || 15) / (Number(appData.settings.earnWorkMin) || 45);
-        const earned = Math.round(workedMinutes * ratio * 10) / 10;
-        day.bonusLeisure = Math.round((day.bonusLeisure + earned) * 10) / 10;
-      } else if (timerState.energy === 'leisure') {
-        day.usedLeisure = Math.round((day.usedLeisure + workedMinutes) * 10) / 10;
-      }
 
       document.getElementById('sessionNote').value = '';
       saveAndSync();
@@ -1009,19 +939,6 @@
     const target = Number(appData.settings.streakTarget) || 90;
 
     document.getElementById('bioDateLabel').textContent = `Ngày sinh học: ${bioKey.split('-').reverse().join('/')}`;
-    document.getElementById('timerRuleHint').textContent = `Học ${appData.settings.earnWorkMin}p tập trung cao = Thưởng +${appData.settings.earnRewardMin}p giải trí`;
-
-    const avail = getAvailableLeisure(bioKey);
-    const bankPill = document.getElementById('bankPill');
-    const alertEl = document.getElementById('debtAlert');
-    document.getElementById('bankMinutes').textContent = `${avail}p`;
-    if (avail < 0) {
-      bankPill.classList.add('debt');
-      alertEl.classList.add('show');
-    } else {
-      bankPill.classList.remove('debt');
-      alertEl.classList.remove('show');
-    }
 
     const dowNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
     let stripHTML = '';
@@ -1042,6 +959,9 @@
 
     const highMin = day.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
     const craftMin = day.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
+    const totalDayMin = day.sessions.filter(s => s.energy !== 'leisure').reduce((a, b) => a + b.minutes, 0);
+
+    document.getElementById('headerTotalTime').textContent = formatMinToHr(totalDayMin);
     document.getElementById('todayHighLabel').textContent = `${Math.round(highMin)}p`;
     document.getElementById('targetGoalLabel').textContent = `${target}p`;
     document.getElementById('todayProgressBar').style.width = `${Math.min(100, Math.round((highMin / target) * 100))}%`;
@@ -1060,9 +980,10 @@
         </div>
       `).join('');
 
-    document.getElementById('sessionLogs').innerHTML = day.sessions.length === 0
+    const workSessions = day.sessions.filter(s => s.energy !== 'leisure');
+    document.getElementById('sessionLogs').innerHTML = workSessions.length === 0
       ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Chưa có phiên nào được ghi nhận hôm nay.</div>`
-      : day.sessions.map(s => `
+      : workSessions.map(s => `
         <div class="log-row">
           <div>
             <strong>${s.category}</strong> <span style="color:var(--muted); font-size:0.74rem;">• ${s.timestamp}</span>
@@ -1120,9 +1041,6 @@
   function loadSettingsUI() {
     const s = appData.settings;
     document.getElementById('cfgResetHour').value = s.resetHour;
-    document.getElementById('cfgBaseLeisure').value = s.baseLeisure;
-    document.getElementById('cfgEarnWorkMin').value = s.earnWorkMin;
-    document.getElementById('cfgEarnRewardMin').value = s.earnRewardMin;
     document.getElementById('cfgStreakTarget').value = s.streakTarget;
     document.getElementById('cfgFirebaseUrl').value = s.firebaseUrl || '';
     document.getElementById('cfgUserKey').value = s.userKey || 'ngthien52';
@@ -1130,9 +1048,6 @@
 
   function saveSettings() {
     appData.settings.resetHour = Number(document.getElementById('cfgResetHour').value);
-    appData.settings.baseLeisure = Number(document.getElementById('cfgBaseLeisure').value);
-    appData.settings.earnWorkMin = Number(document.getElementById('cfgEarnWorkMin').value);
-    appData.settings.earnRewardMin = Number(document.getElementById('cfgEarnRewardMin').value);
     appData.settings.streakTarget = Number(document.getElementById('cfgStreakTarget').value);
     saveAndSync();
     renderAll();
@@ -1198,7 +1113,7 @@
   function exportCSV() {
     let csv = '\uFEFFNgay_Sinh_Hoc,Danh_Muc,Nhom_Nang_Luong,So_Phut,Gio_Ghi_Nhan,Ghi_Chu\n';
     Object.entries(appData.days).sort().reverse().forEach(([dayKey, d]) => {
-      (d.sessions || []).forEach(s => {
+      (d.sessions || []).filter(s => s.energy !== 'leisure').forEach(s => {
         csv += `${dayKey},"${s.category}",${s.energy},${s.minutes},${s.timestamp},"${(s.note || '').replace(/"/g, '""')}"\n`;
       });
     });
