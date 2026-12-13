@@ -1,6 +1,6 @@
 {
-  "name": "FocusOS - Kỷ Luật & Hiệu Suất",
-  "short_name": "FocusOS",
+  "name": "Lock In - Kỷ Luật & Hiệu Suất",
+  "short_name": "Lock In",
   "description": "Quản lý thời gian, kỷ luật cá nhân và giờ công xưởng",
   "start_url": "./index.html",
   "display": "standalone",
