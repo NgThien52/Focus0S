@@ -9,15 +9,15 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./logo.webp",
+      "src": "./logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./logo.webp",
+      "src": "./logo.png",
       "sizes": "512x512",
-      "type": "image/",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ]
