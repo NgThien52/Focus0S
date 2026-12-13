@@ -78,31 +78,52 @@
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
+    /* Calendar Bar & Date Strip */
+    .cal-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; gap: 8px;
+    }
+    .cal-month-title {
+      font-size: 0.78rem; font-weight: 800; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.4px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .cal-month-title .ico { color: var(--fire-bright); }
+    .cal-actions { display: flex; align-items: center; gap: 6px; }
+
     .date-strip {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
       margin-bottom: 14px;
     }
     .day-pill {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 8px 4px; text-align: center;
-      transition: 0.2s;
+      border-radius: 14px; padding: 7px 4px 6px; text-align: center;
+      cursor: pointer; transition: 0.15s; position: relative;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .day-pill .dow { font-size: 0.65rem; color: var(--muted); font-weight: 700; }
+    .day-pill:active { transform: scale(0.95); }
+    .day-pill .dow { font-size: 0.64rem; color: var(--muted); font-weight: 700; }
     .day-pill .dom { font-size: 0.92rem; font-weight: 800; margin-top: 2px; }
-    .day-pill.has-work { border-color: rgba(255, 107, 0, 0.65); }
-    .day-pill.today {
+    .day-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: transparent; margin-top: 3px;
+    }
+    .day-pill.has-item .day-dot { background: var(--fire-bright); }
+    .day-pill.is-today { border-color: var(--fire); }
+    .day-pill.selected {
       background: linear-gradient(180deg, var(--fire-bright) 0%, var(--fire) 100%);
       border-color: var(--fire-bright);
       color: #000;
       box-shadow: 0 4px 14px var(--fire-glow);
     }
-    .day-pill.today .dow { color: rgba(0, 0, 0, 0.78); }
+    .day-pill.selected .dow { color: rgba(0, 0, 0, 0.78); }
+    .day-pill.selected.has-item .day-dot { background: #000000; }
 
     .filter-chip {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
-      padding: 7px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
       white-space: nowrap; cursor: pointer; transition: 0.15s;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .filter-chip.active {
       background: var(--fire); color: #000; border-color: var(--fire);
@@ -131,7 +152,7 @@
 
     .goal-item {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 14px 14px 14px 18px;
+      border-radius: var(--radius-md); padding: 13px 14px 13px 18px;
       margin-bottom: 10px; position: relative;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
@@ -357,15 +378,32 @@
 
 <div class="container">
 
-  <!-- TAB 1: TỔNG QUAN & MỤC TIÊU HÔM NAY -->
+  <!-- TAB 1: TỔNG QUAN & LỊCH VIỆC CẦN LÀM -->
   <div id="tab-home" class="tab-pane active">
+    <div class="cal-toolbar">
+      <div class="cal-month-title">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span id="calMonthLabel">Tháng 12 / 2026</span>
+      </div>
+      <div class="cal-actions">
+        <button class="filter-chip" id="backTodayBtn" style="display:none; border-color:var(--fire); color:var(--fire-bright);" onclick="jumpToToday()">
+          <span>Hôm nay</span>
+        </button>
+        <label class="filter-chip" style="cursor:pointer; position:relative;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Chọn ngày</span>
+          <input type="date" id="jumpDatePicker" onchange="onPickDate(this.value)" style="position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer;" />
+        </label>
+      </div>
+    </div>
+
     <div class="date-strip" id="dateStrip"></div>
 
     <div class="forge-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
           <div style="font-size:0.72rem; color:var(--muted); font-weight:700; text-transform:uppercase;" id="bioDateLabel">
-            Ngày sinh học: --/--
+            Ngày đang xem: --/--
           </div>
           <div style="font-size:1.35rem; font-weight:900; margin-top:2px;">
             <span style="color:var(--fire-bright);" id="todayHighLabel">0p</span> <span style="font-size:0.85rem; color:var(--text-dim); font-weight:600;">/ <span id="targetGoalLabel">90p</span> chỉ tiêu học</span>
@@ -384,14 +422,14 @@
     <div class="sec-title">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span>Mục tiêu trọng tâm hôm nay</span>
+        <span id="goalSectionTitle">Việc cần làm hôm nay</span>
       </span>
-      <span class="sub" id="goalCount">0 / 3 Xong</span>
+      <span class="sub" id="goalCount">0 / 0 Xong</span>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newGoalInput" placeholder="Thêm việc quan trọng nhất hôm nay (tối đa 3)..." onkeypress="if(event.key==='Enter') addGoal()"/>
-      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addGoal()" aria-label="Thêm mục tiêu">
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newGoalInput" placeholder="Thêm việc cần làm hoặc sự kiện cho ngày này..." onkeypress="if(event.key==='Enter') addGoal()"/>
+      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addGoal()" aria-label="Thêm việc cần làm">
         <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
@@ -401,7 +439,7 @@
     <div class="sec-title" style="margin-top:20px;">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>Nhật ký phiên làm việc hôm nay</span>
+        <span id="logSectionTitle">Nhật ký phiên làm việc</span>
       </span>
       <span class="sub" id="todayCraftBadge">Xưởng: 0p</span>
     </div>
@@ -682,6 +720,8 @@
     lastUpdated: 0
   };
 
+  let selectedBioKey = null;
+
   let timerState = {
     mode: 'pomodoro',
     category: 'IELTS 7.0',
@@ -715,6 +755,22 @@
       };
     }
     return appData.days[bioKey];
+  }
+
+  function selectDate(bioKey) {
+    selectedBioKey = bioKey;
+    renderAll();
+  }
+
+  function onPickDate(val) {
+    if (!val) return;
+    selectedBioKey = val;
+    renderAll();
+  }
+
+  function jumpToToday() {
+    selectedBioKey = getBioDateKey();
+    renderAll();
   }
 
   function playChime() {
@@ -837,6 +893,7 @@
         timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
       });
 
+      selectedBioKey = bioKey;
       document.getElementById('sessionNote').value = '';
       saveAndSync();
       if (autoCompleted) {
@@ -854,9 +911,10 @@
     const input = document.getElementById('newGoalInput');
     const text = input.value.trim();
     if (!text) return;
-    const day = ensureDayRecord(getBioDateKey());
-    if (day.goals.length >= 3) {
-      return alert('Chỉ đặt tối đa 3 mục tiêu trọng tâm mỗi ngày để tránh ôm đồm!');
+    const activeKey = selectedBioKey || getBioDateKey();
+    const day = ensureDayRecord(activeKey);
+    if (day.goals.length >= 8) {
+      return alert('Tối đa 8 đầu việc cho một ngày để giữ danh sách gọn gàng!');
     }
     day.goals.push({ id: Date.now(), text, done: false });
     input.value = '';
@@ -865,7 +923,8 @@
   }
 
   function toggleGoal(id) {
-    const day = ensureDayRecord(getBioDateKey());
+    const activeKey = selectedBioKey || getBioDateKey();
+    const day = ensureDayRecord(activeKey);
     const g = day.goals.find(x => x.id === id);
     if (g) g.done = !g.done;
     saveAndSync();
@@ -873,7 +932,8 @@
   }
 
   function deleteGoal(id) {
-    const day = ensureDayRecord(getBioDateKey());
+    const activeKey = selectedBioKey || getBioDateKey();
+    const day = ensureDayRecord(activeKey);
     day.goals = day.goals.filter(x => x.id !== id);
     saveAndSync();
     renderAll();
@@ -934,55 +994,82 @@
   }
 
   function renderAll() {
-    const bioKey = getBioDateKey();
-    const day = ensureDayRecord(bioKey);
+    const todayKey = getBioDateKey();
+    if (!selectedBioKey) selectedBioKey = todayKey;
+    const isToday = selectedBioKey === todayKey;
+
+    const viewDay = ensureDayRecord(selectedBioKey);
+    const todayRec = ensureDayRecord(todayKey);
     const target = Number(appData.settings.streakTarget) || 90;
 
-    document.getElementById('bioDateLabel').textContent = `Ngày sinh học: ${bioKey.split('-').reverse().join('/')}`;
+    const [selY, selM, selD] = selectedBioKey.split('-');
+    const formattedViewDate = `${selD}/${selM}/${selY}`;
 
+    document.getElementById('calMonthLabel').textContent = `Tháng ${Number(selM)} / ${selY}`;
+    document.getElementById('jumpDatePicker').value = selectedBioKey;
+    document.getElementById('backTodayBtn').style.display = isToday ? 'none' : 'inline-flex';
+    document.getElementById('bioDateLabel').textContent = isToday
+      ? `Hôm nay (${formattedViewDate})`
+      : `Ngày đang xem: ${formattedViewDate}`;
+
+    document.getElementById('goalSectionTitle').textContent = isToday
+      ? 'Việc cần làm hôm nay'
+      : `Kế hoạch ngày ${selD}/${selM}`;
+    document.getElementById('logSectionTitle').textContent = isToday
+      ? 'Nhật ký phiên làm việc hôm nay'
+      : `Nhật ký phiên ngày ${selD}/${selM}`;
+
+    // Header total always reflects real today's work
+    const realTodayTotalMin = todayRec.sessions.filter(s => s.energy !== 'leisure').reduce((a, b) => a + b.minutes, 0);
+    document.getElementById('headerTotalTime').textContent = formatMinToHr(realTodayTotalMin);
+
+    // 7-Day Horizontal Strip centered around selectedBioKey
     const dowNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
     let stripHTML = '';
     for (let offset = -3; offset <= 3; offset++) {
-      const k = shiftBioKey(bioKey, offset);
+      const k = shiftBioKey(selectedBioKey, offset);
       const [yy, mm, dd] = k.split('-').map(Number);
       const dt = new Date(yy, mm - 1, dd);
       const rec = appData.days[k];
-      const hasWork = rec && rec.sessions && rec.sessions.length > 0;
+      const hasItem = rec && ((rec.goals && rec.goals.length > 0) || (rec.sessions && rec.sessions.length > 0));
+      const isSelected = k === selectedBioKey;
+      const isRealToday = k === todayKey;
       stripHTML += `
-        <div class="day-pill ${offset === 0 ? 'today' : ''} ${hasWork ? 'has-work' : ''}">
+        <div class="day-pill ${isSelected ? 'selected' : ''} ${isRealToday ? 'is-today' : ''} ${hasItem ? 'has-item' : ''}" onclick="selectDate('${k}')">
           <div class="dow">${dowNames[dt.getDay()]}</div>
           <div class="dom">${dd}</div>
+          <div class="day-dot"></div>
         </div>
       `;
     }
     document.getElementById('dateStrip').innerHTML = stripHTML;
 
-    const highMin = day.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
-    const craftMin = day.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
-    const totalDayMin = day.sessions.filter(s => s.energy !== 'leisure').reduce((a, b) => a + b.minutes, 0);
-
-    document.getElementById('headerTotalTime').textContent = formatMinToHr(totalDayMin);
+    // Progress Card for selected date
+    const highMin = viewDay.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
+    const craftMin = viewDay.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
     document.getElementById('todayHighLabel').textContent = `${Math.round(highMin)}p`;
     document.getElementById('targetGoalLabel').textContent = `${target}p`;
     document.getElementById('todayProgressBar').style.width = `${Math.min(100, Math.round((highMin / target) * 100))}%`;
     document.getElementById('todayCraftBadge').textContent = `Xưởng: ${Math.round(craftMin)}p`;
 
-    document.getElementById('goalCount').textContent = `${day.goals.filter(g => g.done).length} / ${day.goals.length} Xong`;
-    document.getElementById('goalList').innerHTML = day.goals.length === 0
-      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có mục tiêu nào cho ngày hôm nay.</div>`
-      : day.goals.map(g => `
+    // Goals / Tasks for selected date
+    document.getElementById('goalCount').textContent = `${viewDay.goals.filter(g => g.done).length} / ${viewDay.goals.length} Xong`;
+    document.getElementById('goalList').innerHTML = viewDay.goals.length === 0
+      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có việc cần làm hay lịch hẹn nào cho ngày ${selD}/${selM}.</div>`
+      : viewDay.goals.map(g => `
         <div class="goal-item ${g.done ? 'done' : ''}">
           <div class="goal-left" onclick="toggleGoal(${g.id})">
             <div class="goal-ring">${g.done ? ICON_CHECK : ''}</div>
             <span class="goal-text" style="font-weight:700; font-size:0.9rem;">${g.text}</span>
           </div>
-          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteGoal(${g.id})" aria-label="Xóa mục tiêu">${ICON_X}</button>
+          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteGoal(${g.id})" aria-label="Xóa việc">${ICON_X}</button>
         </div>
       `).join('');
 
-    const workSessions = day.sessions.filter(s => s.energy !== 'leisure');
+    // Session Logs for selected date
+    const workSessions = viewDay.sessions.filter(s => s.energy !== 'leisure');
     document.getElementById('sessionLogs').innerHTML = workSessions.length === 0
-      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Chưa có phiên nào được ghi nhận hôm nay.</div>`
+      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Chưa có phiên nào được ghi nhận trong ngày này.</div>`
       : workSessions.map(s => `
         <div class="log-row">
           <div>
@@ -992,6 +1079,10 @@
           <div style="font-weight:900; color:var(--fire-bright);">+${s.minutes}p</div>
         </div>
       `).join('');
+
+    // Stats Tab always based on real todayKey
+    const realHighMin = todayRec.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
+    const realCraftMin = todayRec.sessions.filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
 
     const streak = calculateStreak();
     let totalAllHighMin = 0;
@@ -1004,7 +1095,7 @@
     let dotsHTML = '';
     let hitDays = 0;
     for (let i = 20; i >= 0; i--) {
-      const k = shiftBioKey(bioKey, -i);
+      const k = shiftBioKey(todayKey, -i);
       const dNum = k.slice(8);
       const rec = appData.days[k];
       const hMin = rec ? (rec.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0) : 0;
@@ -1016,26 +1107,28 @@
     document.getElementById('dots21Grid').innerHTML = dotsHTML;
     document.getElementById('matrixHitCount').textContent = `${hitDays} / 21 ngày đạt`;
 
-    document.getElementById('statHighFocus').textContent = formatMinToHr(highMin);
-    document.getElementById('statCraft').textContent = formatMinToHr(craftMin);
+    document.getElementById('statHighFocus').textContent = formatMinToHr(realHighMin);
+    document.getElementById('statCraft').textContent = formatMinToHr(realCraftMin);
 
-    const monthPrefix = bioKey.slice(0, 7);
+    const monthPrefix = todayKey.slice(0, 7);
     let monthCraft = 0;
     Object.entries(appData.days).filter(([k]) => k.startsWith(monthPrefix)).forEach(([, d]) => {
       monthCraft += (d.sessions || []).filter(s => s.energy === 'craft').reduce((a, b) => a + b.minutes, 0);
     });
     document.getElementById('monthWorkshopHours').textContent = `${(monthCraft / 60).toFixed(1)}h`;
 
-    const last7Keys = Object.keys(appData.days).sort().reverse().slice(0, 7);
-    document.getElementById('sleepLogs').innerHTML = last7Keys.map(k => {
-      const sl = appData.days[k].sleep;
-      return `
-        <div class="log-row" style="font-size:0.8rem;">
-          <span style="color:var(--text-dim);">${k}</span>
-          <span>${sl ? `Ngủ ${sl.sleepT} → Dậy ${sl.wakeT} (<strong style="color:var(--fire-bright);">${sl.hours}h</strong>)` : '<span style="color:var(--muted);">Chưa ghi</span>'}</span>
-        </div>
-      `;
-    }).join('');
+    const last7Keys = Object.keys(appData.days).filter(k => appData.days[k].sleep).sort().reverse().slice(0, 7);
+    document.getElementById('sleepLogs').innerHTML = last7Keys.length === 0
+      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center; padding-top:6px;">Chưa có dữ liệu giấc ngủ nào được lưu.</div>`
+      : last7Keys.map(k => {
+        const sl = appData.days[k].sleep;
+        return `
+          <div class="log-row" style="font-size:0.8rem;">
+            <span style="color:var(--text-dim);">${k.split('-').reverse().join('/')}</span>
+            <span>Ngủ ${sl.sleepT} → Dậy ${sl.wakeT} (<strong style="color:var(--fire-bright);">${sl.hours}h</strong>)</span>
+          </div>
+        `;
+      }).join('');
   }
 
   function loadSettingsUI() {
@@ -1169,6 +1262,7 @@
         appData = { ...appData, ...parsed, settings: { ...appData.settings, ...(parsed.settings || {}) } };
       } catch (e) {}
     }
+    selectedBioKey = getBioDateKey();
     loadSettingsUI();
     updateTimerDisplay();
     renderAll();
