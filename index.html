@@ -646,7 +646,7 @@
       <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:6px;">
         Cấp độ kỷ luật mùa giải <span id="rankSeasonYear">2026</span>
       </div>
-     <div id="rankEmblemBox" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:132px; height:144px; margin:8px auto 12px; cursor:pointer; display:flex; align-items:center; justify-content:center; position:relative; z-index:5;"></div>
+   <svg id="rankEmblemBox" viewBox="0 0 200 225" width="132" height="144" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:132px; height:144px; display:block; margin:8px auto 12px; cursor:pointer; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg"></svg>
       <div class="rank-badge-pill" id="rankTierPill">BẬC 1 / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH</div>
       <div class="rank-title" id="rankName">BETA</div>
       <div class="streak-line">
@@ -1537,7 +1537,8 @@ const isModal = uid === 'modal';
   const streak = calculateStreak();
     const rankInfo = evaluateSeasonalRank(todayKey);
     document.getElementById('rankSeasonYear').textContent = rankInfo.currentYear;
-    document.getElementById('rankEmblemBox').innerHTML = getRankSVG(rankInfo.curObj, 'hero');
+  const heroSVG = getRankSVG(rankInfo.curObj, 'hero');
+    document.getElementById('rankEmblemBox').innerHTML = heroSVG.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>[\s\S]*$/g, '');
     document.getElementById('rankTierPill').textContent = `BẬC ${rankInfo.curObj.tier} / 15 • BẤM HUY HIỆU ĐỂ XEM`;
     const rankNameEl = document.getElementById('rankName');
     rankNameEl.textContent = rankInfo.curObj.name;
