@@ -395,7 +395,8 @@
       box-shadow: 0 0 12px var(--fire-glow);
     }
     .rank-row.locked { opacity: 0.52; }
-    .rank-row-svg { width: 44px; height: 50px; flex-shrink: 0; }
+   .rank-row-svg { width: 44px; height: 50px; flex-shrink: 0; }
+    .rank-row-svg svg { width: 44px !important; height: 50px !important; }
     .forge-input {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
       color: var(--text); padding: 11px 14px; border-radius: var(--radius-md);
@@ -1247,8 +1248,8 @@
       starsSVG += `<circle cx="${cx}" cy="182" r="4" fill="${t.color}"/>`;
     }
 
-    return `
-      <svg viewBox="0 0 200 225" style="width:100%; height:100%; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg">
+  return `
+      <svg viewBox="0 0 200 225" width="132" height="144" style="display:block; margin:0 auto; overflow:visible; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${t.bg1}"/>
@@ -1257,11 +1258,8 @@
         </defs>
         ${upperWings}
         ${wings}
-        <!-- Khung giáp ngoài góc cạnh -->
         <polygon points="100,10 176,42 168,136 100,212 32,136 24,42" fill="url(#${gid})" stroke="${t.stroke}" stroke-width="6" stroke-linejoin="round"/>
-        <!-- Viền trong phát sáng -->
         <polygon points="100,24 162,50 155,130 100,196 45,130 38,50" fill="#171a21" fill-opacity="0.78" stroke="${t.color}" stroke-width="2.5"/>
-        <!-- Đỉnh vương miện trên đầu khiên -->
         <polygon points="84,14 100,2 116,14 100,22" fill="${t.color}"/>
         ${core}
         ${starsSVG}
