@@ -689,16 +689,33 @@
   </div>
 
 <!-- TAB TẬP LUYỆN: LỊCH THEO THỨ & KỶ LỤC TẠ/REPS -->
+<!-- TAB TẬP LUYỆN: ĐỒNG HỒ TẬP, LỊCH THEO THỨ & KỶ LỤC -->
   <div id="tab-workout" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div>
         <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.6px;">Lịch Tập & Kỷ Lục</div>
-        <div style="font-size:0.72rem; color:var(--muted);">Chọn Thứ trong tuần để tập • Nhấn đúp Set 4 để khóa/mở</div>
+        <div style="font-size:0.72rem; color:var(--muted);">Tự tạo giáo án & lưu kỷ lục tạ/reps từng buổi</div>
       </div>
       <button class="filter-chip active" style="padding:7px 12px;" onclick="commitWorkoutSession()">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         <span>Chốt buổi tập</span>
       </button>
+    </div>
+
+    <!-- Đồng hồ đếm thời gian tập mỗi ngày -->
+    <div class="forge-card" style="padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <div>
+        <div style="font-size:0.68rem; color:var(--muted); font-weight:800; text-transform:uppercase;">
+          Thời gian tập hôm nay: <span id="woTodayTotalLabel" style="color:var(--green);">0p</span>
+        </div>
+        <div id="woTimerDisplay" style="font-size:1.55rem; font-weight:900; font-variant-numeric:tabular-nums; color:var(--fire-bright); line-height:1.15; margin-top:2px;">
+          00:00
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="filter-chip active" id="woStartPauseBtn" style="padding:9px 14px;" onclick="toggleWoTimer()">Bắt đầu</button>
+        <button class="filter-chip" style="padding:9px 12px;" onclick="saveWoTimerSession()">Lưu giờ</button>
+      </div>
     </div>
 
     <!-- Thanh chọn Thứ 2 -> Chủ Nhật -->
@@ -2051,47 +2068,92 @@ const DOW_LIST = [
 
   let selectedWoDow = String(new Date().getDay());
 
+  let woTimerState = {
+    elapsedSec: 0,
+    running: false,
+    intervalId: null
+  };
+
+  function updateWoTimerUI() {
+    const disp = document.getElementById('woTimerDisplay');
+    if (!disp) return;
+    const sec = woTimerState.elapsedSec;
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    disp.textContent = h > 0
+      ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+      : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+    const btn = document.getElementById('woStartPauseBtn');
+    if (btn) btn.textContent = woTimerState.running ? 'Tạm dừng' : 'Bắt đầu';
+
+    const todayRec = ensureDayRecord(getBioDateKey());
+    const woMin = (todayRec.sessions || [])
+      .filter(item => item.category === 'Tập luyện')
+      .reduce((sum, item) => sum + item.minutes, 0);
+    const totalEl = document.getElementById('woTodayTotalLabel');
+    if (totalEl) totalEl.textContent = `${Math.round(woMin)}p`;
+  }
+
+  function toggleWoTimer() {
+    if (woTimerState.running) {
+      clearInterval(woTimerState.intervalId);
+      woTimerState.running = false;
+    } else {
+      woTimerState.running = true;
+      woTimerState.intervalId = setInterval(() => {
+        woTimerState.elapsedSec++;
+        updateWoTimerUI();
+      }, 1000);
+    }
+    updateWoTimerUI();
+  }
+
+  function saveWoTimerSession() {
+    clearInterval(woTimerState.intervalId);
+    woTimerState.running = false;
+
+    const workedMinutes = Math.round((woTimerState.elapsedSec / 60) * 10) / 10;
+    if (workedMinutes < 1) {
+      woTimerState.elapsedSec = 0;
+      updateWoTimerUI();
+      return alert('Thời gian tập cần tối thiểu 1 phút để lưu!');
+    }
+
+    const bioKey = getBioDateKey();
+    const day = ensureDayRecord(bioKey);
+    const curPlanId = appData.workoutV2?.schedule?.[selectedWoDow];
+    const planName = curPlanId && appData.workoutV2?.plans?.[curPlanId]
+      ? appData.workoutV2.plans[curPlanId].name
+      : 'Buổi tập luyện';
+
+    day.sessions.unshift({
+      id: Date.now(),
+      category: 'Tập luyện',
+      energy: 'high',
+      minutes: workedMinutes,
+      note: planName,
+      timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+    });
+
+    woTimerState.elapsedSec = 0;
+    saveAndSync();
+    renderAll();
+    alert(`Đã lưu ${workedMinutes} phút tập luyện (${planName})!`);
+  }
+
   function ensureWorkoutData() {
     if (!appData.workoutV2) {
       appData.workoutV2 = {
-        // Mặc định gán Thứ 2 ('1') và Thứ 5 ('4') tập giáo án 'nguc_vai'
-        schedule: {
-          '1': 'nguc_vai',
-          '2': '',
-          '3': '',
-          '4': 'nguc_vai',
-          '5': '',
-          '6': '',
-          '0': ''
-        },
-        plans: {
-          'nguc_vai': {
-            name: 'Ngực - Vai',
-            groups: [
-              {
-                muscle: 'CHEST',
-                exercises: [
-                  { id: 101, name: 'Barbell Press', prevW: '46', prevReps: '8 / 8', curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: true },
-                  { id: 102, name: 'Dumbbell Press', prevW: '22', prevReps: '12 / 7 / 4', curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: false }
-                ]
-              },
-              {
-                muscle: 'SHOULDER',
-                exercises: [
-                  { id: 201, name: 'Standing Dumbbell Shoulder Press', prevW: '12', prevReps: '8 10 / 5 6 / 5 7', curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: true },
-                  { id: 202, name: 'Plate Front Raise', prevW: '', prevReps: '', curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: true },
-                  { id: 203, name: 'Lateral Raises', prevW: '5', prevReps: '15 / 15 / 15', curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: true },
-                  { id: 204, name: 'Leaning Dumbbell Lateral Raise', prevW: '5', prevReps: '15 15 / 15 15 / 20 20', curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: true },
-                  { id: 205, name: 'Dumbbell Rear Delt Raise', prevW: '5', prevReps: '20 / 20 / 20', curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: true },
-                  { id: 206, name: 'Meadows Row', prevW: '', prevReps: '', curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: true }
-                ]
-              }
-            ]
-          }
-        },
+        schedule: { '1': '', '2': '', '3': '', '4': '', '5': '', '6': '', '0': '' },
+        plans: {},
         history: []
       };
     }
+    if (!appData.workoutV2.schedule) appData.workoutV2.schedule = { '1': '', '2': '', '3': '', '4': '', '5': '', '6': '', '0': '' };
+    if (!appData.workoutV2.plans) appData.workoutV2.plans = {};
+    if (!Array.isArray(appData.workoutV2.history)) appData.workoutV2.history = [];
   }
 
   function selectWoDow(dowKey) {
@@ -2108,7 +2170,7 @@ const DOW_LIST = [
 
   function createNewWorkoutPlan() {
     ensureWorkoutData();
-    const title = prompt('Nhập tên giáo án mới (VD: Lưng - Tay trước, Chân - Bụng):');
+    const title = prompt('Nhập tên giáo án mới (VD: Ngực - Vai, Lưng - Tay trước, Chân):');
     if (!title || !title.trim()) return;
     const id = 'plan_' + Date.now();
     appData.workoutV2.plans[id] = { name: title.trim(), groups: [] };
@@ -2139,7 +2201,7 @@ const DOW_LIST = [
       id: Date.now(),
       name: exName,
       prevW: '', prevReps: '',
-      curW: '', s1: '', s2: '', s3: '', s4: '', s4Block: true
+      curW: '', s1: '', s2: '', s3: '', s4: ''
     });
     eInput.value = '';
     saveAndSync();
@@ -2156,18 +2218,6 @@ const DOW_LIST = [
     }
   }
 
-  function toggleSet4Block(gIdx, eIdx) {
-    ensureWorkoutData();
-    const planId = appData.workoutV2.schedule[selectedWoDow];
-    const ex = appData.workoutV2.plans[planId]?.groups[gIdx]?.exercises[eIdx];
-    if (ex) {
-      ex.s4Block = !ex.s4Block;
-      if (ex.s4Block) ex.s4 = '';
-      saveAndSync();
-      renderWorkoutTab();
-    }
-  }
-
   function deleteWorkoutExercise(gIdx, eIdx) {
     ensureWorkoutData();
     const planId = appData.workoutV2.schedule[selectedWoDow];
@@ -2181,7 +2231,6 @@ const DOW_LIST = [
     renderWorkoutTab();
   }
 
-  // Chốt buổi tập: Đẩy toàn bộ số tạ/reps mới nhập thành Kỷ lục lần trước & lưu vào nhật ký
   function commitWorkoutSession() {
     ensureWorkoutData();
     const planId = appData.workoutV2.schedule[selectedWoDow];
@@ -2191,14 +2240,13 @@ const DOW_LIST = [
     const lines = [];
     plan.groups.forEach(g => {
       g.exercises.forEach(ex => {
-        const setsArr = [ex.s1, ex.s2, ex.s3, ex.s4Block ? '' : ex.s4].map(x => (x || '').trim()).filter(Boolean);
+        const setsArr = [ex.s1, ex.s2, ex.s3, ex.s4].map(x => (x || '').trim()).filter(Boolean);
         const wNow = (ex.curW || '').trim();
         if (wNow || setsArr.length > 0) {
           const finalW = wNow || ex.prevW || '';
           const finalReps = setsArr.join(' / ');
           lines.push(`${ex.name}: ${finalW ? finalW + 'kg' : '-'} (${finalReps || 'giữ mức'})`);
 
-          // Cập nhật thành kỷ lục lần trước cho buổi tập sau và làm trống ô nhập mới
           if (wNow) ex.prevW = wNow;
           if (finalReps) ex.prevReps = finalReps;
           ex.curW = '';
@@ -2238,9 +2286,9 @@ const DOW_LIST = [
     const barEl = document.getElementById('woWeekBar');
     if (!barEl) return;
     ensureWorkoutData();
+    updateWoTimerUI();
     const wo = appData.workoutV2;
 
-    // 1. Vẽ thanh Thứ 2 -> Chủ Nhật
     barEl.innerHTML = DOW_LIST.map(d => {
       const pId = wo.schedule[d.key];
       const pName = pId && wo.plans[pId] ? wo.plans[pId].name : 'Nghỉ';
@@ -2253,7 +2301,6 @@ const DOW_LIST = [
       `;
     }).join('');
 
-    // 2. Dropdown chọn giáo án cho Thứ đang chọn
     const dowLabel = DOW_LIST.find(d => d.key === selectedWoDow)?.label || '';
     document.getElementById('woSelectedDowTitle').textContent = `Lịch ${dowLabel}:`;
 
@@ -2291,13 +2338,7 @@ const DOW_LIST = [
                 <td><input class="wo-cell-input" value="${ex.s1 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s1',this.value)"/></td>
                 <td><input class="wo-cell-input" value="${ex.s2 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s2',this.value)"/></td>
                 <td><input class="wo-cell-input" value="${ex.s3 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s3',this.value)"/></td>
-                <td>
-                  <input class="wo-cell-input ${ex.s4Block ? 'blocked' : ''}"
-                    value="${ex.s4Block ? '' : (ex.s4 || '')}"
-                    ${ex.s4Block ? 'readonly title="Nhấn đúp để mở Set 4"' : 'title="Nhấn đúp để khóa Set 4"'}
-                    ondblclick="toggleSet4Block(${gIdx},${eIdx})"
-                    onchange="updateWorkoutCell(${gIdx},${eIdx},'s4',this.value)"/>
-                </td>
+                <td><input class="wo-cell-input" value="${ex.s4 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s4',this.value)"/></td>
                 <td>
                   <button class="filter-chip" style="padding:3px 5px;" onclick="deleteWorkoutExercise(${gIdx},${eIdx})">${ICON_X}</button>
                 </td>
@@ -2331,7 +2372,6 @@ const DOW_LIST = [
       }
     }
 
-    // 3. Lịch sử kỷ lục đã chốt
     document.getElementById('woHistoryCount').textContent = `${wo.history.length} buổi`;
     document.getElementById('workoutHistoryList').innerHTML = wo.history.length === 0
       ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Nhập số rep/tạ hôm nay rồi bấm "Chốt buổi tập" để tự động nâng kỷ lục cho buổi sau.</div>`
