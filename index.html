@@ -1859,6 +1859,7 @@ function evaluateSeasonalRank(todayKey) {
           <button class="filter-chip" style="padding:6px 8px;" onclick="deleteGoal(${g.id})" aria-label="Xóa việc">${ICON_X}</button>
         </div>
       `).join('');
+  }
 
     const workSessions = viewDay.sessions.filter(s => s.energy !== 'leisure');
     document.getElementById('sessionLogs').innerHTML = workSessions.length === 0
