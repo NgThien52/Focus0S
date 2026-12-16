@@ -623,13 +623,6 @@
         </div>
       </button>
 
-      <button class="cat-pill" data-cat="Tập luyện" data-energy="high" onclick="selectCategory(this)">
-        <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
-          <strong>Tập luyện</strong>
-        </div>
-      </button>
-
       <button class="cat-pill" data-cat="Kỹ năng & Sáng tạo" data-energy="high" onclick="selectCategory(this)">
         <div class="cat-pill-head">
           <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -743,16 +736,48 @@
     <!-- Bảng kẻ ô chuẩn Google Sheets -->
     <div id="workoutScheduleBody"></div>
 
-    <!-- Lịch sử các buổi tập đã chốt -->
+   <!-- Lịch sử & So sánh tiến độ dài hạn (1 - 10 năm) -->
     <div class="sec-title" style="margin-top:16px;">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>Nhật ký kỷ lục đã chốt</span>
+        <span>Lịch sử & So sánh dài hạn</span>
       </span>
       <span class="sub" id="woHistoryCount">0 buổi</span>
     </div>
-    <div class="forge-card">
+
+    <div class="forge-card" style="padding:12px;">
+      <!-- Chọn bài tập & Năm để tra cứu -->
+      <div style="display:grid; grid-template-columns: 1.5fr 0.8fr; gap:6px; margin-bottom:10px;">
+        <select class="forge-input" style="margin-bottom:0; padding:8px 10px; font-size:0.78rem;" id="woCompareExSelect" onchange="renderWorkoutCompare()">
+          <option value="">-- Chọn bài tập để so sánh --</option>
+        </select>
+        <select class="forge-input" style="margin-bottom:0; padding:8px 10px; font-size:0.78rem;" id="woFilterYearSelect" onchange="renderWorkoutTab()">
+          <option value="ALL">Tất cả năm</option>
+        </select>
+      </div>
+
+      <!-- Khung đối chiếu Buổi đầu tiên vs Ngày tùy chọn -->
+      <div id="woCompareBox" style="display:none; background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:10px 12px; margin-bottom:10px;">
+        <div style="display:grid; grid-template-columns: 1fr auto 1fr; gap:8px; align-items:center; text-align:center;">
+          <div style="background:var(--bg); padding:8px 6px; border-radius:10px; border:1px solid var(--border);">
+            <div style="font-size:0.65rem; color:var(--muted); font-weight:800; text-transform:uppercase;">Buổi đầu tiên</div>
+            <div id="woFirstDate" style="font-size:0.7rem; color:var(--text-dim); margin:2px 0;">--/--/----</div>
+            <div id="woFirstPerf" style="font-size:0.84rem; font-weight:900; color:var(--text);">-</div>
+          </div>
+
+          <div style="font-weight:900; color:var(--fire-bright); font-size:0.9rem;">→</div>
+
+          <div style="background:var(--bg); padding:8px 6px; border-radius:10px; border:1px solid var(--fire);">
+            <select id="woCompareTargetSelect" onchange="updateWoTargetDetail()" style="background:transparent; border:none; color:var(--fire-bright); font-size:0.68rem; font-weight:800; outline:none; max-width:100%; text-align:center;"></select>
+            <div id="woTargetPerf" style="font-size:0.84rem; font-weight:900; color:#6ee7b7; margin-top:3px;">-</div>
+          </div>
+        </div>
+        <div id="woDiffSummary" style="text-align:center; font-size:0.72rem; color:var(--fire-bright); font-weight:800; margin-top:8px;"></div>
+      </div>
+
+      <!-- Danh sách các buổi đã tập (bấm vào từng ngày để bung lại nguyên bảng hôm đó) -->
       <div id="workoutHistoryList"></div>
+    </div>
     </div>
   </div>
   
@@ -2109,7 +2134,7 @@ const DOW_LIST = [
     updateWoTimerUI();
   }
 
-  function saveWoTimerSession() {
+ function saveWoTimerSession() {
     clearInterval(woTimerState.intervalId);
     woTimerState.running = false;
 
@@ -2120,7 +2145,7 @@ const DOW_LIST = [
       return alert('Thời gian tập cần tối thiểu 1 phút để lưu!');
     }
 
-   const bioKey = getBioDateKey();
+    const bioKey = getBioDateKey();
     const day = ensureDayRecord(bioKey);
     const dayGroups = appData.workoutV2?.days?.[selectedWoDow] || [];
     const planName = dayGroups.length > 0
@@ -2142,12 +2167,10 @@ const DOW_LIST = [
     alert(`Đã lưu ${workedMinutes} phút tập luyện (${planName})!`);
   }
 
- function ensureWorkoutData() {
+  function ensureWorkoutData() {
     if (!appData.workoutV2 || !appData.workoutV2.days) {
       appData.workoutV2 = {
-        days: {
-          '1': [], '2': [], '3': [], '4': [], '5': [], '6': [], '0': []
-        },
+        days: { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [], '0': [] },
         history: Array.isArray(appData.workoutV2?.history) ? appData.workoutV2.history : []
       };
     }
@@ -2216,14 +2239,25 @@ const DOW_LIST = [
     if (!groups || groups.length === 0) return alert('Ngày này chưa có bài tập nào!');
 
     const lines = [];
+    const items = [];
+    const snapshot = [];
+
     groups.forEach(g => {
+      const snapExs = [];
       g.exercises.forEach(ex => {
-        const setsArr = [ex.s1, ex.s2, ex.s3, ex.s4].map(x => (x || '').trim()).filter(Boolean);
+        const s1 = (ex.s1 || '').trim();
+        const s2 = (ex.s2 || '').trim();
+        const s3 = (ex.s3 || '').trim();
+        const s4 = (ex.s4 || '').trim();
+        const setsArr = [s1, s2, s3, s4].filter(Boolean);
         const wNow = (ex.curW || '').trim();
+
         if (wNow || setsArr.length > 0) {
           const finalW = wNow || ex.prevW || '';
           const finalReps = setsArr.join(' / ');
           lines.push(`${ex.name}: ${finalW ? finalW + 'kg' : '-'} (${finalReps || 'giữ mức'})`);
+          items.push({ muscle: g.muscle, name: ex.name, weight: finalW, reps: finalReps });
+          snapExs.push({ name: ex.name, weight: finalW, s1, s2, s3, s4 });
 
           if (wNow) ex.prevW = wNow;
           if (finalReps) ex.prevReps = finalReps;
@@ -2234,6 +2268,9 @@ const DOW_LIST = [
           ex.s4 = '';
         }
       });
+      if (snapExs.length > 0) {
+        snapshot.push({ muscle: g.muscle, exercises: snapExs });
+      }
     });
 
     if (lines.length === 0) {
@@ -2242,16 +2279,21 @@ const DOW_LIST = [
 
     const dowObj = DOW_LIST.find(d => d.key === selectedWoDow);
     const muscleTags = groups.map(g => g.muscle).join(' - ');
-    const dateStr = getBioDateKey().split('-').reverse().join('/');
+    const bioKey = getBioDateKey();
+    const dateStr = bioKey.split('-').reverse().join('/');
     appData.workoutV2.history.unshift({
       id: Date.now(),
+      dateKey: bioKey,
+      dateStr,
       header: `${dowObj ? dowObj.label : ''} (${dateStr}) • ${muscleTags}`,
-      lines
+      lines,
+      items,
+      snapshot
     });
 
     saveAndSync();
     renderWorkoutTab();
-    alert('Đã chốt buổi tập! Số liệu mới đã được cập nhật thành kỷ lục cho buổi sau.');
+    alert('Đã chốt buổi tập! Kỷ lục mới đã cập nhật & lưu vào lịch sử dài hạn.');
   }
 
   function deleteWorkoutHistory(id) {
@@ -2261,6 +2303,124 @@ const DOW_LIST = [
     renderWorkoutTab();
   }
 
+  let expandedHistoryId = null;
+  function toggleHistorySnapshot(id) {
+    expandedHistoryId = (expandedHistoryId === id) ? null : id;
+    renderWorkoutTab();
+  }
+
+  let currentCompareRecords = [];
+
+  function renderWorkoutCompare() {
+    const exSelect = document.getElementById('woCompareExSelect');
+    const box = document.getElementById('woCompareBox');
+    if (!exSelect || !box) return;
+
+    const chosenEx = exSelect.value;
+    if (!chosenEx) {
+      box.style.display = 'none';
+      return;
+    }
+
+    const records = [];
+    const histAsc = [...(appData.workoutV2?.history || [])].reverse();
+    histAsc.forEach(h => {
+      const dLabel = h.dateStr || (h.header.match(/\(([^)]+)\)/)?.[1]) || 'Không rõ ngày';
+      if (Array.isArray(h.items)) {
+        h.items.filter(it => it.name.toLowerCase() === chosenEx.toLowerCase()).forEach(it => {
+          records.push({ date: dLabel, weight: it.weight, reps: it.reps });
+        });
+      } else if (Array.isArray(h.lines)) {
+        h.lines.forEach(ln => {
+          if (ln.toLowerCase().startsWith(chosenEx.toLowerCase() + ':')) {
+            const m = ln.match(/:\s*([^\s(]+)?\s*\(([^)]+)\)/);
+            const wParsed = m && m[1] && m[1] !== '-' ? m[1].replace(/kg$/i, '') : '';
+            const rParsed = m && m[2] ? m[2] : '';
+            records.push({ date: dLabel, weight: wParsed, reps: rParsed });
+          }
+        });
+      }
+    });
+
+    if (records.length === 0) {
+      box.style.display = 'none';
+      return;
+    }
+
+    currentCompareRecords = records;
+    box.style.display = 'block';
+
+    const first = records[0];
+    document.getElementById('woFirstDate').textContent = first.date;
+    document.getElementById('woFirstPerf').textContent =
+      `${first.weight ? first.weight + 'kg' : '-'} • ${first.reps || '-'}`;
+
+    const targetSel = document.getElementById('woCompareTargetSelect');
+    targetSel.innerHTML = records.map((r, idx) =>
+      `<option value="${idx}" ${idx === records.length - 1 ? 'selected' : ''}>${idx === records.length - 1 ? 'Mới nhất: ' : ''}${r.date}</option>`
+    ).join('');
+
+    updateWoTargetDetail();
+  }
+
+  function updateWoTargetDetail() {
+    if (!currentCompareRecords.length) return;
+    const first = currentCompareRecords[0];
+    const idx = Number(document.getElementById('woCompareTargetSelect').value) || 0;
+    const target = currentCompareRecords[idx];
+
+    document.getElementById('woTargetPerf').textContent =
+      `${target.weight ? target.weight + 'kg' : '-'} • ${target.reps || '-'}`;
+
+    const w1 = parseFloat(first.weight);
+    const w2 = parseFloat(target.weight);
+    const diffEl = document.getElementById('woDiffSummary');
+    if (!isNaN(w1) && !isNaN(w2)) {
+      const diff = Math.round((w2 - w1) * 10) / 10;
+      const sign = diff > 0 ? '+' : '';
+      diffEl.textContent = `Chênh lệch mức tạ: ${sign}${diff}kg (Qua ${currentCompareRecords.length} buổi ghi nhận)`;
+    } else {
+      diffEl.textContent = `Đã ghi nhận tổng cộng ${currentCompareRecords.length} buổi cho bài tập này`;
+    }
+  }
+
+  function renderHistorySnapshotTable(h) {
+    if (Array.isArray(h.snapshot) && h.snapshot.length > 0) {
+      return h.snapshot.map(grp => `
+        <div class="wo-sheet-card" style="margin-top:8px; margin-bottom:4px;">
+          <div class="wo-muscle-banner" style="padding:5px 10px; font-size:0.74rem;">
+            <span>${grp.muscle}</span>
+          </div>
+          <table class="wo-sheet-table" style="font-size:0.74rem;">
+            <thead>
+              <tr>
+                <th style="width:42%;">Bài tập</th>
+                <th style="color:var(--fire-bright);">Tạ</th>
+                <th>S1</th>
+                <th>S2</th>
+                <th>S3</th>
+                <th>S4</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${grp.exercises.map(ex => `
+                <tr>
+                  <td class="wo-ex-cell" style="padding:5px 8px !important; font-weight:700;">${ex.name}</td>
+                  <td style="color:var(--fire-bright); font-weight:800;">${ex.weight ? ex.weight + 'kg' : '-'}</td>
+                  <td>${ex.s1 || '-'}</td>
+                  <td>${ex.s2 || '-'}</td>
+                  <td>${ex.s3 || '-'}</td>
+                  <td>${ex.s4 || '-'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+    }
+    return `<div style="font-size:0.75rem; color:var(--text-dim); margin-top:6px; line-height:1.5;">${(h.lines || []).join(' • ')}</div>`;
+  }
+
   function renderWorkoutTab() {
     const barEl = document.getElementById('woWeekBar');
     if (!barEl) return;
@@ -2268,7 +2428,6 @@ const DOW_LIST = [
     updateWoTimerUI();
     const wo = appData.workoutV2;
 
-    // 1. Thanh Thứ 2 -> Chủ Nhật (tự hiện tên nhóm cơ đã thêm trong ngày đó)
     barEl.innerHTML = DOW_LIST.map(d => {
       const grps = wo.days[d.key] || [];
       const tag = grps.length > 0 ? grps.map(g => g.muscle).join('/') : 'Nghỉ';
@@ -2281,7 +2440,6 @@ const DOW_LIST = [
       `;
     }).join('');
 
-    // 2. Bảng bài tập trực tiếp của Thứ đang chọn
     const dowLabel = DOW_LIST.find(d => d.key === selectedWoDow)?.label || '';
     const groups = wo.days[selectedWoDow] || [];
     const bodyEl = document.getElementById('workoutScheduleBody');
@@ -2289,7 +2447,7 @@ const DOW_LIST = [
     if (groups.length === 0) {
       bodyEl.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">${dowLabel} chưa có bài tập nào. Nhập nhóm cơ & tên bài ở trên để thêm!</div>`;
     } else {
-     bodyEl.innerHTML = groups.map((grp, gIdx) => `
+      bodyEl.innerHTML = groups.map((grp, gIdx) => `
         <div class="wo-sheet-card">
           <div class="wo-muscle-banner">
             <span>${grp.muscle}</span>
@@ -2334,21 +2492,50 @@ const DOW_LIST = [
         </div>
       `).join('');
     }
-    // 3. Lịch sử kỷ lục đã chốt
-    document.getElementById('woHistoryCount').textContent = `${wo.history.length} buổi`;
-    document.getElementById('workoutHistoryList').innerHTML = wo.history.length === 0
-      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Nhập số rep/tạ hôm nay rồi bấm "Chốt buổi tập" để tự động nâng kỷ lục cho buổi sau.</div>`
-      : wo.history.map(h => `
-        <div class="log-row" style="align-items:flex-start;">
-          <div style="flex:1;">
-            <strong style="color:var(--fire-bright);">${h.header}</strong>
-            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:4px; line-height:1.5;">
-              ${h.lines.join(' • ')}
+
+    const exSet = new Set();
+    const yearSet = new Set();
+    Object.values(wo.days).forEach(dayGrps => dayGrps.forEach(g => g.exercises.forEach(ex => exSet.add(ex.name))));
+    wo.history.forEach(h => {
+      if (Array.isArray(h.items)) h.items.forEach(it => exSet.add(it.name));
+      const yr = h.dateKey ? h.dateKey.slice(0, 4) : (h.header.match(/\/(\d{4})\)/)?.[1]);
+      if (yr) yearSet.add(yr);
+    });
+
+    const exSel = document.getElementById('woCompareExSelect');
+    const prevExVal = exSel.value;
+    exSel.innerHTML = `<option value="">-- Chọn bài tập để so sánh --</option>` +
+      Array.from(exSet).map(name => `<option value="${name}" ${name === prevExVal ? 'selected' : ''}>${name}</option>`).join('');
+
+    const yrSel = document.getElementById('woFilterYearSelect');
+    const prevYrVal = yrSel.value || 'ALL';
+    yrSel.innerHTML = `<option value="ALL">Tất cả năm</option>` +
+      Array.from(yearSet).sort().reverse().map(y => `<option value="${y}" ${y === prevYrVal ? 'selected' : ''}>Năm ${y}</option>`).join('');
+
+    renderWorkoutCompare();
+
+    const filteredHist = prevYrVal === 'ALL'
+      ? wo.history
+      : wo.history.filter(h => (h.dateKey && h.dateKey.startsWith(prevYrVal)) || h.header.includes('/' + prevYrVal + ')'));
+
+    document.getElementById('woHistoryCount').textContent = `${filteredHist.length} buổi`;
+    document.getElementById('workoutHistoryList').innerHTML = filteredHist.length === 0
+      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Nhập số rep/tạ hôm nay rồi bấm "Chốt buổi tập" để lưu mốc tiến độ.</div>`
+      : filteredHist.map(h => {
+        const isOpen = expandedHistoryId === h.id;
+        return `
+          <div class="log-row" style="flex-direction:column; align-items:stretch;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="flex:1; cursor:pointer;" onclick="toggleHistorySnapshot(${h.id})">
+                <strong style="color:var(--fire-bright);">${h.header}</strong>
+                <span style="font-size:0.7rem; color:var(--muted); margin-left:6px;">${isOpen ? '▲ Thu gọn bảng' : '▼ Xem bảng'}</span>
+              </div>
+              <button class="filter-chip" style="padding:5px 7px;" onclick="deleteWorkoutHistory(${h.id})">${ICON_X}</button>
             </div>
+            ${isOpen ? renderHistorySnapshotTable(h) : ''}
           </div>
-          <button class="filter-chip" style="padding:5px 7px;" onclick="deleteWorkoutHistory(${h.id})">${ICON_X}</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
   }
   
   function switchTab(tabName, btn) {
