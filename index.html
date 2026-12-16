@@ -1859,7 +1859,6 @@ function evaluateSeasonalRank(todayKey) {
           <button class="filter-chip" style="padding:6px 8px;" onclick="deleteGoal(${g.id})" aria-label="Xóa việc">${ICON_X}</button>
         </div>
       `).join('');
-  }
 
     const workSessions = viewDay.sessions.filter(s => s.energy !== 'leisure');
     document.getElementById('sessionLogs').innerHTML = workSessions.length === 0
@@ -1939,6 +1938,7 @@ const t = rankInfo.curObj;
         `;
       }).join('');
     renderWorkoutTab();
+  }
 
   function loadSettingsUI() {
     const s = appData.settings;
@@ -2120,11 +2120,11 @@ const DOW_LIST = [
       return alert('Thời gian tập cần tối thiểu 1 phút để lưu!');
     }
 
-    const bioKey = getBioDateKey();
+   const bioKey = getBioDateKey();
     const day = ensureDayRecord(bioKey);
-    const curPlanId = appData.workoutV2?.schedule?.[selectedWoDow];
-    const planName = curPlanId && appData.workoutV2?.plans?.[curPlanId]
-      ? appData.workoutV2.plans[curPlanId].name
+    const dayGroups = appData.workoutV2?.days?.[selectedWoDow] || [];
+    const planName = dayGroups.length > 0
+      ? dayGroups.map(g => g.muscle).join(' - ')
       : 'Buổi tập luyện';
 
     day.sessions.unshift({
@@ -2333,7 +2333,7 @@ const DOW_LIST = [
           </table>
         </div>
       `).join('');
-
+    }
     // 3. Lịch sử kỷ lục đã chốt
     document.getElementById('woHistoryCount').textContent = `${wo.history.length} buổi`;
     document.getElementById('workoutHistoryList').innerHTML = wo.history.length === 0
