@@ -724,16 +724,16 @@
 
       <input type="text" class="forge-input" id="sessionNote" placeholder="Chi tiết nội dung (tự điền khi bấm thẻ ở trên)..."/>
 
-      <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">
+   <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">
         <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         <span>BẮT ĐẦU</span>
       </button>
       <button class="btn-secondary" id="finishBtn" onclick="finishSession(false)">
-        <button class="btn-secondary" style="color:var(--muted); background:transparent;" onclick="resetTimerOnly()">
-        <span>Đặt lại đồng hồ (Không lưu)</span>
-      </button>
         <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
         <span>LƯU & KẾT THÚC</span>
+      </button>
+      <button class="btn-secondary" style="color:var(--muted); background:transparent;" onclick="resetTimerOnly()">
+        <span>Đặt lại đồng hồ (Không lưu)</span>
       </button>
     </div>
   </div>
