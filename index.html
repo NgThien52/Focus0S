@@ -225,6 +225,32 @@
     .cat-pill.active { border-color: var(--fire); background: var(--surface-2); }
     .cat-pill.active .cat-pill-head,
     .cat-pill.active .cat-pill-head .ico { color: var(--fire-bright); }
+    .timer-group-lbl {
+      font-size: 0.68rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.6px;
+      margin: 4px 0 6px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .quick-tags-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 12px;
+    }
+    .quick-tags-list {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+    }
+    .q-tag {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text-dim); padding: 5px 10px; border-radius: 99px;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+    }
+    .q-tag.active {
+      background: var(--fire-dim); border-color: var(--fire);
+      color: var(--fire-bright);
+    }
+    .q-tag-del {
+      opacity: 0.6; font-size: 0.78rem; line-height: 1; padding-left: 2px;
+    }
+    .q-tag-del:hover { opacity: 1; color: var(--red); }
 
     .mode-toggle {
       display: inline-flex; background: var(--surface-2); padding: 4px;
@@ -609,13 +635,17 @@
   </div>
 
   <!-- TAB 2: BẤM GIỜ TẬP TRUNG -->
+ <!-- TAB 2: BẤM GIỜ TẬP TRUNG -->
   <div id="tab-timer" class="tab-pane">
     <div class="timer-header">
       <h2>Đồng hồ tập trung</h2>
-      <p id="timerRuleHint">Ghi nhận giờ học tập & giờ công xưởng NTT Store</p>
+      <p id="timerRuleHint">Hôm nay đã tích lũy: 0p / 90p chỉ tiêu thăng cấp</p>
     </div>
 
-  <div class="cat-pills">
+    <div class="timer-group-lbl">
+      <span>Phát triển & Thăng cấp (Tính chuỗi 90p/ngày)</span>
+    </div>
+    <div class="cat-pills" style="margin-bottom:10px;">
       <button class="cat-pill active" data-cat="Học tập" data-energy="high" onclick="selectCategory(this)">
         <div class="cat-pill-head">
           <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -629,27 +659,43 @@
           <strong>Kỹ năng & Sáng tạo</strong>
         </div>
       </button>
+    </div>
 
-      <button class="cat-pill" data-cat="Làm việc" data-energy="craft" onclick="selectCategory(this)">
-        <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    <div class="timer-group-lbl">
+      <span>Công việc & Phục hồi (Chỉ ghi nhận giờ)</span>
+    </div>
+    <div class="cat-pills" style="grid-template-columns: repeat(3, 1fr); margin-bottom:12px;">
+      <button class="cat-pill" style="padding:11px 6px;" data-cat="Làm việc" data-energy="craft" onclick="selectCategory(this)">
+        <div class="cat-pill-head" style="font-size:0.78rem; gap:5px;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
           <strong>Làm việc</strong>
         </div>
       </button>
 
-      <button class="cat-pill" data-cat="Sổ sách & Vận hành" data-energy="low" onclick="selectCategory(this)">
-        <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          <strong>Sổ sách & Vận hành</strong>
+      <button class="cat-pill" style="padding:11px 6px;" data-cat="Sổ sách & Vận hành" data-energy="low" onclick="selectCategory(this)">
+        <div class="cat-pill-head" style="font-size:0.78rem; gap:5px;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <strong>Sổ sách</strong>
         </div>
       </button>
 
-      <button class="cat-pill" data-cat="Thư giãn & Phục hồi" data-energy="low" onclick="selectCategory(this)">
-        <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-          <strong>Thư giãn & Phục hồi</strong>
+      <button class="cat-pill" style="padding:11px 6px;" data-cat="Thư giãn & Phục hồi" data-energy="low" onclick="selectCategory(this)">
+        <div class="cat-pill-head" style="font-size:0.78rem; gap:5px;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+          <strong>Thư giãn</strong>
         </div>
       </button>
+    </div>
+
+    <!-- Dải thẻ chọn nhanh môn học / kỹ năng (tự ẩn khi chọn Làm việc / Sổ sách / Thư giãn) -->
+    <div class="quick-tags-box" id="timerQuickTagsBox">
+      <div class="quick-tags-list" id="timerQuickTagsList"></div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" class="forge-input" style="margin-bottom:0; padding:7px 10px; font-size:0.78rem;" id="newQuickTagInput" placeholder="Thêm môn học / kỹ năng mới..." onkeypress="if(event.key==='Enter') addTimerQuickTag()"/>
+        <button class="filter-chip active" style="border-radius:10px; padding:0 12px;" onclick="addTimerQuickTag()" title="Thêm thẻ">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
     </div>
 
     <div class="forge-card" style="text-align:center;">
@@ -666,7 +712,7 @@
         <div class="ring-center">
           <div class="ring-sub" id="ringModeText">CÒN LẠI</div>
           <div class="ring-time" id="timerDisplay">45:00</div>
-          <div class="ring-tag" id="ringCatBadge">Học </div>
+          <div class="ring-tag" id="ringCatBadge">Học tập</div>
         </div>
       </div>
 
@@ -677,7 +723,7 @@
         <button class="p-chip" onclick="setPreset(90)">90 phút</button>
       </div>
 
-      <input type="text" class="forge-input" id="sessionNote" placeholder="Ghi chú nội dung phiên (VD: Writing Task 2, Hàn pack 5S2P)..."/>
+      <input type="text" class="forge-input" id="sessionNote" placeholder="Chi tiết nội dung (tự điền khi bấm thẻ ở trên)..."/>
 
       <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">
         <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -689,7 +735,6 @@
       </button>
     </div>
   </div>
-
 <!-- TAB TẬP LUYỆN: ĐỒNG HỒ TẬP, LỊCH THEO THỨ & KỶ LỤC -->
   <div id="tab-workout" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1109,39 +1154,114 @@
     updateTimerDisplay();
   }
 
+  let selectedQuickTag = '';
+
+  function ensureTimerTags() {
+    if (!appData.timerTags) {
+      appData.timerTags = {
+        'Học tập': ['IELTS', 'MOS', 'PLC / Tự động hóa', 'Vi điều khiển', 'AI'],
+        'Kỹ năng & Sáng tạo': ['Code Web / App', 'Thiết kế 3D', 'Edit Video', 'Lắp ráp pin']
+      };
+    }
+  }
+
+  function renderTimerQuickTags() {
+    const box = document.getElementById('timerQuickTagsBox');
+    const listEl = document.getElementById('timerQuickTagsList');
+    const noteInput = document.getElementById('sessionNote');
+    const hintEl = document.getElementById('timerRuleHint');
+    if (!box || !listEl) return;
+
+    // Cập nhật dòng tiến độ 90p/ngày trên đầu tab Bấm giờ
+    const todayRec = ensureDayRecord(getBioDateKey());
+    const highMin = Math.round((todayRec.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0));
+    const target = Number(appData.settings.streakTarget) || 90;
+    if (hintEl) {
+      hintEl.innerHTML = timerState.energy === 'high'
+        ? `Hôm nay đã tích lũy: <strong style="color:var(--fire-bright);">${highMin}p / ${target}p</strong> chỉ tiêu thăng cấp`
+        : `Chế độ ghi nhận giờ công & phục hồi (không tính vào chuỗi ${target}p/ngày)`;
+    }
+
+    const cat = timerState.category;
+    if (cat === 'Học tập' || cat === 'Kỹ năng & Sáng tạo') {
+      box.style.display = 'block';
+      if (noteInput) noteInput.style.display = 'block';
+      ensureTimerTags();
+      const tags = appData.timerTags[cat] || [];
+      listEl.innerHTML = tags.length === 0
+        ? `<span style="font-size:0.74rem; color:var(--muted);">Chưa có thẻ nào. Nhập tên môn/kỹ năng ở dưới để thêm!</span>`
+        : tags.map((tag, idx) => `
+          <div class="q-tag ${selectedQuickTag === tag ? 'active' : ''}" onclick="pickTimerQuickTag('${tag.replace(/'/g, "\\'")}')">
+            <span>${tag}</span>
+            <span class="q-tag-del" onclick="event.stopPropagation(); deleteTimerQuickTag(${idx})" title="Xóa thẻ">×</span>
+          </div>
+        `).join('');
+      const inp = document.getElementById('newQuickTagInput');
+      if (inp) inp.placeholder = cat === 'Học tập' ? 'Thêm môn học mới (VD: Giải tích)...' : 'Thêm kỹ năng mới...';
+    } else {
+      // Làm việc / Sổ sách / Thư giãn: tối giản hết mức, chỉ bấm giờ
+      box.style.display = 'none';
+      if (noteInput) {
+        noteInput.style.display = 'none';
+        noteInput.value = '';
+      }
+      selectedQuickTag = '';
+    }
+  }
+
+  function pickTimerQuickTag(tag) {
+    if (selectedQuickTag === tag) {
+      selectedQuickTag = '';
+      document.getElementById('sessionNote').value = '';
+    } else {
+      selectedQuickTag = tag;
+      document.getElementById('sessionNote').value = tag;
+    }
+    document.getElementById('ringCatBadge').textContent = selectedQuickTag
+      ? `${timerState.category} • ${selectedQuickTag}`
+      : timerState.category;
+    renderTimerQuickTags();
+  }
+
+  function addTimerQuickTag() {
+    const inp = document.getElementById('newQuickTagInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    ensureTimerTags();
+    const cat = timerState.category;
+    if (!appData.timerTags[cat]) appData.timerTags[cat] = [];
+    if (!appData.timerTags[cat].includes(val)) {
+      appData.timerTags[cat].push(val);
+    }
+    inp.value = '';
+    pickTimerQuickTag(val);
+    saveAndSync();
+  }
+
+  function deleteTimerQuickTag(idx) {
+    ensureTimerTags();
+    const cat = timerState.category;
+    const removed = appData.timerTags[cat][idx];
+    appData.timerTags[cat].splice(idx, 1);
+    if (selectedQuickTag === removed) {
+      selectedQuickTag = '';
+      document.getElementById('sessionNote').value = '';
+      document.getElementById('ringCatBadge').textContent = cat;
+    }
+    saveAndSync();
+    renderTimerQuickTags();
+  }
+
   function selectCategory(btn) {
     if (timerState.running) return alert('Đang chạy giờ, hãy lưu phiên trước khi đổi đầu việc!');
     document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     timerState.category = btn.dataset.cat;
     timerState.energy = btn.dataset.energy;
+    selectedQuickTag = '';
+    document.getElementById('sessionNote').value = '';
     document.getElementById('ringCatBadge').textContent = timerState.category;
-  }
-
-  function toggleTimer() {
-    const btn = document.getElementById('startPauseBtn');
-    if (timerState.running) {
-      clearInterval(timerState.intervalId);
-      timerState.running = false;
-      btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC PHIÊN</span>`;
-      btn.classList.remove('running');
-    } else {
-      timerState.running = true;
-      btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
-      btn.classList.add('running');
-      timerState.intervalId = setInterval(() => {
-        timerState.elapsedSec++;
-        if (timerState.mode === 'pomodoro') {
-          timerState.remainingSec--;
-          if (timerState.remainingSec <= 0) {
-            playChime();
-            finishSession(true);
-            return;
-          }
-        }
-        updateTimerDisplay();
-      }, 1000);
-    }
+    renderTimerQuickTags();
   }
 
   function updateTimerDisplay() {
@@ -1962,6 +2082,7 @@ const t = rankInfo.curObj;
         `;
       }).join('');
     renderWorkoutTab();
+    renderTimerQuickTags();
   }
 
   function loadSettingsUI() {
