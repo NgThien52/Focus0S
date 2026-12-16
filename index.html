@@ -1128,6 +1128,53 @@ function ensureDayRecord(bioKey) {
     } catch (e) {}
   }
 
+ const TIMER_PERSIST_KEY = 'lockin_active_timers_v1';
+
+  function persistTimers() {
+    localStorage.setItem(TIMER_PERSIST_KEY, JSON.stringify({
+      main: {
+        mode: timerState.mode,
+        category: timerState.category,
+        energy: timerState.energy,
+        presetMinutes: timerState.presetMinutes,
+        baseElapsedSec: timerState.baseElapsedSec || 0,
+        startedAt: timerState.startedAt || null,
+        running: timerState.running,
+        note: document.getElementById('sessionNote')?.value || '',
+        quickTag: selectedQuickTag || ''
+      },
+      wo: {
+        baseElapsedSec: woTimerState.baseElapsedSec || 0,
+        startedAt: woTimerState.startedAt || null,
+        running: woTimerState.running
+      }
+    }));
+  }
+
+  function syncMainTimerClock() {
+    const extraSec = (timerState.running && timerState.startedAt)
+      ? Math.max(0, Math.floor((Date.now() - timerState.startedAt) / 1000))
+      : 0;
+    timerState.elapsedSec = (timerState.baseElapsedSec || 0) + extraSec;
+
+    if (timerState.mode === 'pomodoro') {
+      timerState.remainingSec = (timerState.presetMinutes * 60) - timerState.elapsedSec;
+      if (timerState.running && timerState.remainingSec <= 0) {
+        timerState.elapsedSec = timerState.presetMinutes * 60;
+        timerState.remainingSec = 0;
+        playChime();
+        finishSession(true);
+        return;
+      }
+    }
+    updateTimerDisplay();
+  }
+
+  function startMainTickLoop() {
+    clearInterval(timerState.intervalId);
+    timerState.intervalId = setInterval(syncMainTimerClock, 500);
+  }
+
   function setTimerMode(mode) {
     if (timerState.running) return alert('Hãy dừng hoặc lưu phiên hiện tại trước khi đổi chế độ!');
     timerState.mode = mode;
@@ -1135,221 +1182,25 @@ function ensureDayRecord(bioKey) {
     document.getElementById('modeStopBtn').classList.toggle('active', mode === 'stopwatch');
     document.getElementById('presetRow').style.display = mode === 'pomodoro' ? 'flex' : 'none';
     document.getElementById('ringModeText').textContent = mode === 'pomodoro' ? 'CÒN LẠI' : 'ĐÃ TRÔI QUA';
+    timerState.baseElapsedSec = 0;
+    timerState.startedAt = null;
     timerState.elapsedSec = 0;
     timerState.remainingSec = timerState.presetMinutes * 60;
+    persistTimers();
     updateTimerDisplay();
   }
 
   function setPreset(min) {
     if (timerState.running) return;
     timerState.presetMinutes = min;
+    timerState.baseElapsedSec = 0;
+    timerState.startedAt = null;
     timerState.remainingSec = min * 60;
     timerState.elapsedSec = 0;
     document.querySelectorAll('.p-chip').forEach(c => {
       c.classList.toggle('active', c.textContent.startsWith(min + ' '));
     });
-    updateTimerDisplay();
-  }
-
-  let selectedQuickTag = '';
-
-  function ensureTimerTags() {
-    if (!appData.timerTags) {
-      appData.timerTags = {
-        'Học tập': ['IELTS', 'MOS', 'PLC / Tự động hóa', 'Vi điều khiển', 'AI'],
-        'Kỹ năng & Sáng tạo': ['Code Web / App', 'Thiết kế 3D', 'Edit Video', 'Lắp ráp pin']
-      };
-    }
-  }
-
-  function renderTimerQuickTags() {
-    const box = document.getElementById('timerQuickTagsBox');
-    const listEl = document.getElementById('timerQuickTagsList');
-    const noteInput = document.getElementById('sessionNote');
-    const hintEl = document.getElementById('timerRuleHint');
-    if (!box || !listEl) return;
-
-    // Cập nhật dòng tiến độ 90p/ngày trên đầu tab Bấm giờ
-    const todayRec = ensureDayRecord(getBioDateKey());
-    const highMin = Math.round((todayRec.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0));
-    const target = Number(appData.settings.streakTarget) || 90;
-    if (hintEl) {
-      hintEl.innerHTML = timerState.energy === 'high'
-        ? `Hôm nay đã tích lũy: <strong style="color:var(--fire-bright);">${highMin}p / ${target}p</strong> chỉ tiêu thăng cấp`
-        : `Chế độ ghi nhận giờ công & phục hồi (không tính vào chuỗi ${target}p/ngày)`;
-    }
-
-    const cat = timerState.category;
-    if (cat === 'Học tập' || cat === 'Kỹ năng & Sáng tạo') {
-      box.style.display = 'block';
-      if (noteInput) noteInput.style.display = 'block';
-      ensureTimerTags();
-      const tags = appData.timerTags[cat] || [];
-      listEl.innerHTML = tags.length === 0
-        ? `<span style="font-size:0.74rem; color:var(--muted);">Chưa có thẻ nào. Nhập tên môn/kỹ năng ở dưới để thêm!</span>`
-        : tags.map((tag, idx) => `
-          <div class="q-tag ${selectedQuickTag === tag ? 'active' : ''}" onclick="pickTimerQuickTag('${tag.replace(/'/g, "\\'")}')">
-            <span>${tag}</span>
-            <span class="q-tag-del" onclick="event.stopPropagation(); deleteTimerQuickTag(${idx})" title="Xóa thẻ">×</span>
-          </div>
-        `).join('');
-      const inp = document.getElementById('newQuickTagInput');
-      if (inp) inp.placeholder = cat === 'Học tập' ? 'Thêm môn học mới (VD: Giải tích)...' : 'Thêm kỹ năng mới...';
-    } else {
-      // Làm việc / Sổ sách / Thư giãn: tối giản hết mức, chỉ bấm giờ
-      box.style.display = 'none';
-      if (noteInput) {
-        noteInput.style.display = 'none';
-        noteInput.value = '';
-      }
-      selectedQuickTag = '';
-    }
-  }
-
-  function pickTimerQuickTag(tag) {
-    if (selectedQuickTag === tag) {
-      selectedQuickTag = '';
-      document.getElementById('sessionNote').value = '';
-    } else {
-      selectedQuickTag = tag;
-      document.getElementById('sessionNote').value = tag;
-    }
-    document.getElementById('ringCatBadge').textContent = selectedQuickTag
-      ? `${timerState.category} • ${selectedQuickTag}`
-      : timerState.category;
-    renderTimerQuickTags();
-  }
-
-  function addTimerQuickTag() {
-    const inp = document.getElementById('newQuickTagInput');
-    const val = inp.value.trim();
-    if (!val) return;
-    ensureTimerTags();
-    const cat = timerState.category;
-    if (!appData.timerTags[cat]) appData.timerTags[cat] = [];
-    if (!appData.timerTags[cat].includes(val)) {
-      appData.timerTags[cat].push(val);
-    }
-    inp.value = '';
-    pickTimerQuickTag(val);
-    saveAndSync();
-  }
-
-  function deleteTimerQuickTag(idx) {
-    ensureTimerTags();
-    const cat = timerState.category;
-    const removed = appData.timerTags[cat][idx];
-    appData.timerTags[cat].splice(idx, 1);
-    if (selectedQuickTag === removed) {
-      selectedQuickTag = '';
-      document.getElementById('sessionNote').value = '';
-      document.getElementById('ringCatBadge').textContent = cat;
-    }
-    saveAndSync();
-    renderTimerQuickTags();
-  }
-
-  function selectCategory(btn) {
-    if (timerState.running) return alert('Đang chạy giờ, hãy lưu phiên trước khi đổi đầu việc!');
-    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    timerState.category = btn.dataset.cat;
-    timerState.energy = btn.dataset.energy;
-    selectedQuickTag = '';
-    document.getElementById('sessionNote').value = '';
-    document.getElementById('ringCatBadge').textContent = timerState.category;
-    renderTimerQuickTags();
-  }
-function toggleTimer() {
-    const btn = document.getElementById('startPauseBtn');
-    if (timerState.running) {
-      clearInterval(timerState.intervalId);
-      timerState.running = false;
-      btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC</span>`;
-      btn.classList.remove('running');
-    } else {
-      timerState.running = true;
-      btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
-      btn.classList.add('running');
-      timerState.intervalId = setInterval(() => {
-        timerState.elapsedSec++;
-        if (timerState.mode === 'pomodoro') {
-          timerState.remainingSec--;
-          if (timerState.remainingSec <= 0) {
-            playChime();
-            finishSession(true);
-            return;
-          }
-        }
-        updateTimerDisplay();
-      }, 1000);
-    }
-  }
-  function updateTimerDisplay() {
-    const sec = timerState.mode === 'pomodoro' ? Math.max(0, timerState.remainingSec) : timerState.elapsedSec;
-    const h = Math.floor(sec / 3600);
-    const m = Math.floor((sec % 3600) / 60);
-    const s = sec % 60;
-    const str = h > 0
-      ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-      : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    document.getElementById('timerDisplay').textContent = str;
-    document.title = timerState.running ? `(${str}) ${timerState.category}` : 'Lock In - Kỷ Luật & Hiệu Suất';
-
-    const ring = document.getElementById('ringProgress');
-    if (timerState.mode === 'pomodoro') {
-      const total = timerState.presetMinutes * 60 || 1;
-      const ratio = Math.max(0, timerState.remainingSec / total);
-      ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
-    } else {
-      const cycle = (timerState.elapsedSec % 3600) / 3600;
-      ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - cycle);
-    }
-  }
-
-  function finishSession(autoCompleted = false) {
-    clearInterval(timerState.intervalId);
-    timerState.running = false;
-    const btn = document.getElementById('startPauseBtn');
-    btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU</span>`;
-    btn.classList.remove('running');
-
-    const workedMinutes = Math.round((timerState.elapsedSec / 60) * 10) / 10;
-    if (workedMinutes >= 1) {
-      const bioKey = getBioDateKey();
-      const day = ensureDayRecord(bioKey);
-      const note = document.getElementById('sessionNote').value.trim();
-
-      day.sessions.unshift({
-        id: Date.now(),
-        category: timerState.category,
-        energy: timerState.energy,
-        minutes: workedMinutes,
-        note: note,
-        timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
-      });
-
-      selectDate(bioKey);
-      document.getElementById('sessionNote').value = '';
-      saveAndSync();
-      if (autoCompleted) {
-        alert(`Hoàn thành ${workedMinutes} phút [${timerState.category}]!`);
-      }
-    }
-
-    timerState.elapsedSec = 0;
-    timerState.remainingSec = timerState.presetMinutes * 60;
-    updateTimerDisplay();
-    renderAll();
-  }
-function resetTimerOnly() {
-    clearInterval(timerState.intervalId);
-    timerState.running = false;
-    timerState.elapsedSec = 0;
-    timerState.remainingSec = timerState.presetMinutes * 60;
-    const btn = document.getElementById('startPauseBtn');
-    btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU</span>`;
-    btn.classList.remove('running');
+    persistTimers();
     updateTimerDisplay();
   }
   function addGoal() {
