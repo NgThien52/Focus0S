@@ -1203,6 +1203,216 @@ function ensureDayRecord(bioKey) {
     persistTimers();
     updateTimerDisplay();
   }
+  let selectedQuickTag = '';
+
+  function ensureTimerTags() {
+    if (!appData.timerTags) {
+      appData.timerTags = {
+        'Học tập': ['IELTS', 'MOS', 'PLC / Tự động hóa', 'Vi điều khiển', 'AI'],
+        'Kỹ năng & Sáng tạo': ['Code Web / App', 'Thiết kế 3D', 'Edit Video', 'Lắp ráp pin']
+      };
+    }
+  }
+
+  function renderTimerQuickTags() {
+    const box = document.getElementById('timerQuickTagsBox');
+    const listEl = document.getElementById('timerQuickTagsList');
+    const noteInput = document.getElementById('sessionNote');
+    const hintEl = document.getElementById('timerRuleHint');
+    if (!box || !listEl) return;
+
+    const todayRec = ensureDayRecord(getBioDateKey());
+    const highMin = Math.round((todayRec.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0));
+    const target = Number(appData.settings.streakTarget) || 90;
+    if (hintEl) {
+      hintEl.innerHTML = timerState.energy === 'high'
+        ? `Hôm nay đã tích lũy: <strong style="color:var(--fire-bright);">${highMin}p / ${target}p</strong> chỉ tiêu thăng cấp`
+        : `Chế độ ghi nhận giờ công & phục hồi (không tính vào chuỗi ${target}p/ngày)`;
+    }
+
+    const cat = timerState.category;
+    if (cat === 'Học tập' || cat === 'Kỹ năng & Sáng tạo') {
+      box.style.display = 'block';
+      if (noteInput) noteInput.style.display = 'block';
+      ensureTimerTags();
+      const tags = appData.timerTags[cat] || [];
+      listEl.innerHTML = tags.length === 0
+        ? `<span style="font-size:0.74rem; color:var(--muted);">Chưa có thẻ nào. Nhập tên môn/kỹ năng ở dưới để thêm!</span>`
+        : tags.map((tag, idx) => `
+          <div class="q-tag ${selectedQuickTag === tag ? 'active' : ''}" onclick="pickTimerQuickTag('${tag.replace(/'/g, "\\'")}')">
+            <span>${tag}</span>
+            <span class="q-tag-del" onclick="event.stopPropagation(); deleteTimerQuickTag(${idx})" title="Xóa thẻ">×</span>
+          </div>
+        `).join('');
+      const inp = document.getElementById('newQuickTagInput');
+      if (inp) inp.placeholder = cat === 'Học tập' ? 'Thêm môn học mới (VD: Giải tích)...' : 'Thêm kỹ năng mới...';
+    } else {
+      box.style.display = 'none';
+      if (noteInput) {
+        noteInput.style.display = 'none';
+        noteInput.value = '';
+      }
+      selectedQuickTag = '';
+    }
+  }
+
+  function pickTimerQuickTag(tag) {
+    if (selectedQuickTag === tag) {
+      selectedQuickTag = '';
+      document.getElementById('sessionNote').value = '';
+    } else {
+      selectedQuickTag = tag;
+      document.getElementById('sessionNote').value = tag;
+    }
+    document.getElementById('ringCatBadge').textContent = selectedQuickTag
+      ? `${timerState.category} • ${selectedQuickTag}`
+      : timerState.category;
+    persistTimers();
+    renderTimerQuickTags();
+  }
+
+  function addTimerQuickTag() {
+    const inp = document.getElementById('newQuickTagInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    ensureTimerTags();
+    const cat = timerState.category;
+    if (!appData.timerTags[cat]) appData.timerTags[cat] = [];
+    if (!appData.timerTags[cat].includes(val)) {
+      appData.timerTags[cat].push(val);
+    }
+    inp.value = '';
+    pickTimerQuickTag(val);
+    saveAndSync();
+  }
+
+  function deleteTimerQuickTag(idx) {
+    ensureTimerTags();
+    const cat = timerState.category;
+    const removed = appData.timerTags[cat][idx];
+    appData.timerTags[cat].splice(idx, 1);
+    if (selectedQuickTag === removed) {
+      selectedQuickTag = '';
+      document.getElementById('sessionNote').value = '';
+      document.getElementById('ringCatBadge').textContent = cat;
+    }
+    saveAndSync();
+    renderTimerQuickTags();
+  }
+
+  function selectCategory(btn) {
+    if (timerState.running) return alert('Đang chạy giờ, hãy lưu phiên trước khi đổi đầu việc!');
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    timerState.category = btn.dataset.cat;
+    timerState.energy = btn.dataset.energy;
+    selectedQuickTag = '';
+    document.getElementById('sessionNote').value = '';
+    document.getElementById('ringCatBadge').textContent = timerState.category;
+    persistTimers();
+    renderTimerQuickTags();
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('startPauseBtn');
+    if (timerState.running) {
+      syncMainTimerClock();
+      clearInterval(timerState.intervalId);
+      timerState.baseElapsedSec = timerState.elapsedSec;
+      timerState.startedAt = null;
+      timerState.running = false;
+      btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC</span>`;
+      btn.classList.remove('running');
+    } else {
+      timerState.baseElapsedSec = timerState.elapsedSec || 0;
+      timerState.startedAt = Date.now();
+      timerState.running = true;
+      btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
+      btn.classList.add('running');
+      startMainTickLoop();
+    }
+    persistTimers();
+  }
+
+  function updateTimerDisplay() {
+    const sec = timerState.mode === 'pomodoro' ? Math.max(0, timerState.remainingSec) : timerState.elapsedSec;
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    const str = h > 0
+      ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+      : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    document.getElementById('timerDisplay').textContent = str;
+    document.title = timerState.running ? `(${str}) ${timerState.category}` : 'Lock In - Kỷ Luật & Hiệu Suất';
+
+    const ring = document.getElementById('ringProgress');
+    if (timerState.mode === 'pomodoro') {
+      const total = timerState.presetMinutes * 60 || 1;
+      const ratio = Math.max(0, timerState.remainingSec / total);
+      ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+    } else {
+      const cycle = (timerState.elapsedSec % 3600) / 3600;
+      ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - cycle);
+    }
+  }
+
+  function finishSession(autoCompleted = false) {
+    if (timerState.running && timerState.startedAt && !autoCompleted) {
+      const extra = Math.max(0, Math.floor((Date.now() - timerState.startedAt) / 1000));
+      timerState.elapsedSec = (timerState.baseElapsedSec || 0) + extra;
+    }
+    clearInterval(timerState.intervalId);
+    timerState.running = false;
+    timerState.baseElapsedSec = 0;
+    timerState.startedAt = null;
+
+    const btn = document.getElementById('startPauseBtn');
+    btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU</span>`;
+    btn.classList.remove('running');
+
+    const workedMinutes = Math.round((timerState.elapsedSec / 60) * 10) / 10;
+    if (workedMinutes >= 1) {
+      const bioKey = getBioDateKey();
+      const day = ensureDayRecord(bioKey);
+      const note = document.getElementById('sessionNote').value.trim();
+
+      day.sessions.unshift({
+        id: Date.now(),
+        category: timerState.category,
+        energy: timerState.energy,
+        minutes: workedMinutes,
+        note: note,
+        timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      selectDate(bioKey);
+      document.getElementById('sessionNote').value = '';
+      saveAndSync();
+      if (autoCompleted) {
+        alert(`Hoàn thành ${workedMinutes} phút [${timerState.category}]!`);
+      }
+    }
+
+    timerState.elapsedSec = 0;
+    timerState.remainingSec = timerState.presetMinutes * 60;
+    persistTimers();
+    updateTimerDisplay();
+    renderAll();
+  }
+
+  function resetTimerOnly() {
+    clearInterval(timerState.intervalId);
+    timerState.running = false;
+    timerState.baseElapsedSec = 0;
+    timerState.startedAt = null;
+    timerState.elapsedSec = 0;
+    timerState.remainingSec = timerState.presetMinutes * 60;
+    const btn = document.getElementById('startPauseBtn');
+    btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU</span>`;
+    btn.classList.remove('running');
+    persistTimers();
+    updateTimerDisplay();
+  }
   function addGoal() {
     const input = document.getElementById('newGoalInput');
     const text = input.value.trim();
@@ -1951,6 +2161,14 @@ const DOW_LIST = [
     intervalId: null
   };
 
+  function syncWoTimerClock() {
+    const extra = (woTimerState.running && woTimerState.startedAt)
+      ? Math.max(0, Math.floor((Date.now() - woTimerState.startedAt) / 1000))
+      : 0;
+    woTimerState.elapsedSec = (woTimerState.baseElapsedSec || 0) + extra;
+    updateWoTimerUI();
+  }
+
   function updateWoTimerUI() {
     const disp = document.getElementById('woTimerDisplay');
     if (!disp) return;
@@ -1975,25 +2193,34 @@ const DOW_LIST = [
 
   function toggleWoTimer() {
     if (woTimerState.running) {
+      syncWoTimerClock();
       clearInterval(woTimerState.intervalId);
+      woTimerState.baseElapsedSec = woTimerState.elapsedSec;
+      woTimerState.startedAt = null;
       woTimerState.running = false;
     } else {
+      woTimerState.baseElapsedSec = woTimerState.elapsedSec || 0;
+      woTimerState.startedAt = Date.now();
       woTimerState.running = true;
-      woTimerState.intervalId = setInterval(() => {
-        woTimerState.elapsedSec++;
-        updateWoTimerUI();
-      }, 1000);
+      woTimerState.intervalId = setInterval(syncWoTimerClock, 500);
     }
+    persistTimers();
     updateWoTimerUI();
   }
 
- function saveWoTimerSession() {
+  function saveWoTimerSession() {
+    if (woTimerState.running && woTimerState.startedAt) {
+      syncWoTimerClock();
+    }
     clearInterval(woTimerState.intervalId);
     woTimerState.running = false;
 
     const workedMinutes = Math.round((woTimerState.elapsedSec / 60) * 10) / 10;
     if (workedMinutes < 1) {
+      woTimerState.baseElapsedSec = 0;
+      woTimerState.startedAt = null;
       woTimerState.elapsedSec = 0;
+      persistTimers();
       updateWoTimerUI();
       return alert('Thời gian tập cần tối thiểu 1 phút để lưu!');
     }
@@ -2014,7 +2241,10 @@ const DOW_LIST = [
       timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
     });
 
+    woTimerState.baseElapsedSec = 0;
+    woTimerState.startedAt = null;
     woTimerState.elapsedSec = 0;
+    persistTimers();
     saveAndSync();
     renderAll();
     alert(`Đã lưu ${workedMinutes} phút tập luyện (${planName})!`);
@@ -2398,7 +2628,72 @@ const DOW_LIST = [
     if (btn) btn.classList.add('active');
     renderAll();
   }
+function restoreActiveTimers() {
+    try {
+      const raw = localStorage.getItem(TIMER_PERSIST_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
 
+      if (saved.main) {
+        const m = saved.main;
+        timerState.mode = m.mode || 'pomodoro';
+        timerState.category = m.category || 'Học tập';
+        timerState.energy = m.energy || 'high';
+        timerState.presetMinutes = m.presetMinutes || 45;
+        timerState.baseElapsedSec = m.baseElapsedSec || 0;
+        timerState.startedAt = m.startedAt || null;
+        timerState.running = !!m.running;
+        selectedQuickTag = m.quickTag || '';
+
+        document.getElementById('modePomoBtn').classList.toggle('active', timerState.mode === 'pomodoro');
+        document.getElementById('modeStopBtn').classList.toggle('active', timerState.mode === 'stopwatch');
+        document.getElementById('presetRow').style.display = timerState.mode === 'pomodoro' ? 'flex' : 'none';
+        document.getElementById('ringModeText').textContent = timerState.mode === 'pomodoro' ? 'CÒN LẠI' : 'ĐÃ TRÔI QUA';
+        document.querySelectorAll('.p-chip').forEach(c => {
+          c.classList.toggle('active', c.textContent.startsWith(timerState.presetMinutes + ' '));
+        });
+        document.querySelectorAll('.cat-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.cat === timerState.category);
+        });
+        if (document.getElementById('sessionNote')) {
+          document.getElementById('sessionNote').value = m.note || '';
+        }
+        document.getElementById('ringCatBadge').textContent = selectedQuickTag
+          ? `${timerState.category} • ${selectedQuickTag}`
+          : timerState.category;
+
+        const btn = document.getElementById('startPauseBtn');
+        if (timerState.running) {
+          btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
+          btn.classList.add('running');
+          syncMainTimerClock();
+          startMainTickLoop();
+        } else if (timerState.baseElapsedSec > 0) {
+          btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC</span>`;
+          syncMainTimerClock();
+        }
+      }
+
+      if (saved.wo) {
+        woTimerState.baseElapsedSec = saved.wo.baseElapsedSec || 0;
+        woTimerState.startedAt = saved.wo.startedAt || null;
+        woTimerState.running = !!saved.wo.running;
+        if (woTimerState.running) {
+          syncWoTimerClock();
+          woTimerState.intervalId = setInterval(syncWoTimerClock, 500);
+        } else if (woTimerState.baseElapsedSec > 0) {
+          syncWoTimerClock();
+        }
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      if (timerState.running) syncMainTimerClock();
+      if (woTimerState.running) syncWoTimerClock();
+    }
+  });
   (function init() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -2415,6 +2710,7 @@ const DOW_LIST = [
 
     loadSettingsUI();
     updateTimerDisplay();
+    restoreActiveTimers();
     renderAll();
     if (appData.settings.firebaseUrl) {
       pullFromFirebase();
