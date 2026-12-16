@@ -727,7 +727,7 @@
 
       <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">
         <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        <span>BẮT ĐẦU PHIÊN</span>
+        <span>BẮT ĐẦU</span>
       </button>
       <button class="btn-secondary" id="finishBtn" onclick="finishSession(false)">
         <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
@@ -1263,7 +1263,31 @@
     document.getElementById('ringCatBadge').textContent = timerState.category;
     renderTimerQuickTags();
   }
-
+function toggleTimer() {
+    const btn = document.getElementById('startPauseBtn');
+    if (timerState.running) {
+      clearInterval(timerState.intervalId);
+      timerState.running = false;
+      btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC</span>`;
+      btn.classList.remove('running');
+    } else {
+      timerState.running = true;
+      btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
+      btn.classList.add('running');
+      timerState.intervalId = setInterval(() => {
+        timerState.elapsedSec++;
+        if (timerState.mode === 'pomodoro') {
+          timerState.remainingSec--;
+          if (timerState.remainingSec <= 0) {
+            playChime();
+            finishSession(true);
+            return;
+          }
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+  }
   function updateTimerDisplay() {
     const sec = timerState.mode === 'pomodoro' ? Math.max(0, timerState.remainingSec) : timerState.elapsedSec;
     const h = Math.floor(sec / 3600);
@@ -1290,7 +1314,7 @@
     clearInterval(timerState.intervalId);
     timerState.running = false;
     const btn = document.getElementById('startPauseBtn');
-    btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU PHIÊN</span>`;
+    btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU</span>`;
     btn.classList.remove('running');
 
     const workedMinutes = Math.round((timerState.elapsedSec / 60) * 10) / 10;
