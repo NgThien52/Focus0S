@@ -688,13 +688,12 @@
     </div>
   </div>
 
-<!-- TAB TẬP LUYỆN: LỊCH THEO THỨ & KỶ LỤC TẠ/REPS -->
 <!-- TAB TẬP LUYỆN: ĐỒNG HỒ TẬP, LỊCH THEO THỨ & KỶ LỤC -->
   <div id="tab-workout" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div>
         <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.6px;">Lịch Tập & Kỷ Lục</div>
-        <div style="font-size:0.72rem; color:var(--muted);">Tự tạo giáo án & lưu kỷ lục tạ/reps từng buổi</div>
+        <div style="font-size:0.72rem; color:var(--muted);">Tự thêm bài tập & lưu kỷ lục tạ/reps từng buổi</div>
       </div>
       <button class="filter-chip active" style="padding:7px 12px;" onclick="commitWorkoutSession()">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -721,20 +720,9 @@
     <!-- Thanh chọn Thứ 2 -> Chủ Nhật -->
     <div class="wo-week-bar" id="woWeekBar"></div>
 
-    <!-- Thanh gán giáo án cho Thứ đang chọn -->
-   <!-- Thêm trực tiếp bài tập cho Thứ đang chọn -->
+    <!-- Thêm trực tiếp bài tập cho Thứ đang chọn -->
     <div class="forge-card" style="padding:11px 12px; margin-bottom:10px;">
       <div style="display:grid; grid-template-columns: 0.9fr 1.4fr auto; gap:6px;">
-        <input type="text" class="forge-input" style="margin-bottom:0; padding:8px 10px; font-size:0.78rem;" id="woGroupInput" placeholder="Nhóm cơ (CHEST)"/>
-        <input type="text" class="forge-input" style="margin-bottom:0; padding:8px 10px; font-size:0.78rem;" id="woExInput" placeholder="Tên bài tập mới..." onkeypress="if(event.key==='Enter') addWorkoutExercise()"/>
-        <button class="filter-chip active" style="border-radius:10px; padding:0 12px;" onclick="addWorkoutExercise()" title="Thêm bài tập">
-          <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </button>
-      </div>
-    </div>
-
-      <!-- Thêm bài tập vào giáo án đang chọn -->
-      <div id="woAddExerciseRow" style="display:grid; grid-template-columns: 0.9fr 1.4fr auto; gap:6px;">
         <input type="text" class="forge-input" style="margin-bottom:0; padding:8px 10px; font-size:0.78rem;" id="woGroupInput" placeholder="Nhóm cơ (CHEST)"/>
         <input type="text" class="forge-input" style="margin-bottom:0; padding:8px 10px; font-size:0.78rem;" id="woExInput" placeholder="Tên bài tập mới..." onkeypress="if(event.key==='Enter') addWorkoutExercise()"/>
         <button class="filter-chip active" style="border-radius:10px; padding:0 12px;" onclick="addWorkoutExercise()" title="Thêm bài tập">
