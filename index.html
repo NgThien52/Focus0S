@@ -426,45 +426,54 @@
     .wo-dow-btn.active .dow-lbl { color: var(--fire-bright); }
     .wo-dow-btn.has-plan .dow-tag { color: var(--green); font-weight: 700; }
 
-    .wo-sheet-card {
+  .wo-sheet-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 12px;
     }
-    .wo-table-wrap { overflow-x: auto; }
+    .wo-muscle-banner {
+      background: rgba(59, 65, 80, 0.85);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 900; font-size: 0.82rem; letter-spacing: 0.8px;
+      color: var(--fire-bright); text-transform: uppercase;
+    }
     .wo-sheet-table {
-      width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.78rem;
+      width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.78rem;
     }
     .wo-sheet-table th {
       background: #232730; color: var(--text-dim);
-      font-weight: 800; font-size: 0.68rem; text-transform: uppercase;
-      padding: 8px 5px; border: 1px solid var(--border); text-align: center;
+      font-weight: 800; font-size: 0.65rem; text-transform: uppercase;
+      padding: 7px 2px; border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border); text-align: center;
     }
+    .wo-sheet-table th:first-child { text-align: left; padding-left: 10px; width: 36%; }
+    .wo-sheet-table th:last-child { border-right: none; width: 26px; }
     .wo-sheet-table td {
-      border: 1px solid var(--border); padding: 5px 4px;
-      vertical-align: middle; text-align: center;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 6px 2px; vertical-align: middle; text-align: center;
     }
-    .wo-muscle-cell {
-      background: rgba(59, 65, 80, 0.75);
-      font-weight: 900; font-size: 0.82rem; letter-spacing: 0.6px;
-      color: var(--fire-bright); text-transform: uppercase;
-      min-width: 82px; padding: 8px 6px !important;
-    }
+    .wo-sheet-table tr:last-child td { border-bottom: none; }
+    .wo-sheet-table td:last-child { border-right: none; }
     .wo-ex-cell {
-      text-align: left !important; padding-left: 10px !important;
-      font-weight: 700; color: var(--text); min-width: 155px;
+      text-align: left !important; padding: 7px 6px 7px 10px !important;
+      word-break: break-word;
     }
-    .wo-prev-cell {
-      background: rgba(16, 185, 129, 0.08);
-      color: #6ee7b7; font-size: 0.72rem; font-weight: 700;
-      min-width: 96px; line-height: 1.3;
+    .wo-ex-title { font-weight: 700; color: var(--text); font-size: 0.78rem; line-height: 1.25; }
+    .wo-prev-badge {
+      display: inline-block; margin-top: 3px;
+      font-size: 0.67rem; font-weight: 700; color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 1px 6px; border-radius: 5px;
     }
     .wo-cell-input {
-      width: 42px; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 6px; padding: 5px 2px;
-      text-align: center; font-size: 0.75rem; font-weight: 700; outline: none;
+      width: 92%; max-width: 44px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 6px; padding: 5px 1px;
+      text-align: center; font-size: 0.74rem; font-weight: 700; outline: none;
     }
     .wo-cell-input:focus { border-color: var(--fire-bright); background: var(--bg); }
-    .wo-cell-input.weight { color: var(--fire-bright); width: 44px; }
+    .wo-cell-input.weight { color: var(--fire-bright); }
     .wo-cell-input.blocked {
       background: #111318; border-color: #111318; color: transparent; cursor: pointer;
     }
@@ -2280,54 +2289,50 @@ const DOW_LIST = [
     if (groups.length === 0) {
       bodyEl.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">${dowLabel} chưa có bài tập nào. Nhập nhóm cơ & tên bài ở trên để thêm!</div>`;
     } else {
-      let rowsHtml = '';
-      groups.forEach((grp, gIdx) => {
-        const span = grp.exercises.length;
-        grp.exercises.forEach((ex, eIdx) => {
-          const prevDisplay = (ex.prevW || ex.prevReps)
-            ? `${ex.prevW ? ex.prevW + 'kg' : ''}${ex.prevW && ex.prevReps ? '<br>' : ''}${ex.prevReps || ''}`
-            : '—';
-          rowsHtml += `
-            <tr>
-              ${eIdx === 0 ? `<td class="wo-muscle-cell" rowspan="${span}">${grp.muscle}</td>` : ''}
-              <td class="wo-ex-cell">${ex.name}</td>
-              <td class="wo-prev-cell">${prevDisplay}</td>
-              <td><input class="wo-cell-input weight" value="${ex.curW || ''}" placeholder="${ex.prevW || '-'}" onchange="updateWorkoutCell(${gIdx},${eIdx},'curW',this.value)"/></td>
-              <td><input class="wo-cell-input" value="${ex.s1 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s1',this.value)"/></td>
-              <td><input class="wo-cell-input" value="${ex.s2 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s2',this.value)"/></td>
-              <td><input class="wo-cell-input" value="${ex.s3 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s3',this.value)"/></td>
-              <td><input class="wo-cell-input" value="${ex.s4 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s4',this.value)"/></td>
-              <td>
-                <button class="filter-chip" style="padding:3px 5px;" onclick="deleteWorkoutExercise(${gIdx},${eIdx})">${ICON_X}</button>
-              </td>
-            </tr>
-          `;
-        });
-      });
-
-      bodyEl.innerHTML = `
+     bodyEl.innerHTML = groups.map((grp, gIdx) => `
         <div class="wo-sheet-card">
-          <div class="wo-table-wrap">
-            <table class="wo-sheet-table">
-              <thead>
-                <tr>
-                  <th>Nhóm cơ</th>
-                  <th>Exercises</th>
-                  <th style="color:#6ee7b7;">Kỷ lục trước</th>
-                  <th style="color:var(--fire-bright);">Weight</th>
-                  <th>Set 1</th>
-                  <th>Set 2</th>
-                  <th>Set 3</th>
-                  <th>Set 4</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
+          <div class="wo-muscle-banner">
+            <span>${grp.muscle}</span>
+            <span style="font-size:0.68rem; color:var(--muted); font-weight:700;">${grp.exercises.length} bài</span>
           </div>
+          <table class="wo-sheet-table">
+            <thead>
+              <tr>
+                <th>Bài tập & Kỷ lục</th>
+                <th style="color:var(--fire-bright);">Tạ</th>
+                <th>S1</th>
+                <th>S2</th>
+                <th>S3</th>
+                <th>S4</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${grp.exercises.map((ex, eIdx) => {
+                const prevText = (ex.prevW || ex.prevReps)
+                  ? `PR: ${ex.prevW ? ex.prevW + 'kg' : ''}${ex.prevW && ex.prevReps ? ' • ' : ''}${ex.prevReps || ''}`
+                  : '';
+                return `
+                  <tr>
+                    <td class="wo-ex-cell">
+                      <div class="wo-ex-title">${ex.name}</div>
+                      ${prevText ? `<span class="wo-prev-badge">${prevText}</span>` : ''}
+                    </td>
+                    <td><input class="wo-cell-input weight" value="${ex.curW || ''}" placeholder="${ex.prevW || '-'}" onchange="updateWorkoutCell(${gIdx},${eIdx},'curW',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${ex.s1 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s1',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${ex.s2 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s2',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${ex.s3 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s3',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${ex.s4 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s4',this.value)"/></td>
+                    <td>
+                      <button style="background:none; border:none; color:var(--muted); cursor:pointer; padding:2px;" onclick="deleteWorkoutExercise(${gIdx},${eIdx})">${ICON_X}</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
         </div>
-      `;
-    }
+      `).join('');
 
     // 3. Lịch sử kỷ lục đã chốt
     document.getElementById('woHistoryCount').textContent = `${wo.history.length} buổi`;
