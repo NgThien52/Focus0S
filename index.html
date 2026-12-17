@@ -1166,7 +1166,7 @@ async function sendFiveMinReminder(elapsedSec, label) {
       new Notification(title, options);
     } catch (e) {}
   }
-  async function testNotifyFiveSec() {
+ async function testNotifyFiveSec() {
     const statusEl = document.getElementById('notifyDebugStatus');
     if (!('Notification' in window)) {
       if (statusEl) statusEl.textContent = 'Lỗi: Trình duyệt không hỗ trợ Notification.';
@@ -1174,10 +1174,20 @@ async function sendFiveMinReminder(elapsedSec, label) {
     }
 
     const perm = await Notification.requestPermission();
-    const reg = ('serviceWorker' in navigator) ? await navigator.serviceWorker.getRegistration() : null;
+    let swStatus = 'Chưa có';
+
+    if ('serviceWorker' in navigator) {
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js');
+        await navigator.serviceWorker.ready;
+        swStatus = 'Đã bật (OK)';
+      } catch (err) {
+        swStatus = 'Lỗi sw.js: ' + err.message;
+      }
+    }
 
     if (statusEl) {
-      statusEl.textContent = `Quyền: ${perm} | Service Worker: ${reg ? 'Đã bật' : 'Chưa có'} — Đợi 5 giây...`;
+      statusEl.textContent = `Quyền: ${perm} | Service Worker: ${swStatus} — Đợi 5 giây...`;
     }
 
     if (perm !== 'granted') {
