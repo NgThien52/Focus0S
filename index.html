@@ -2348,6 +2348,7 @@ const DOW_LIST = [
     }
     persistTimers();
     updateWoTimerUI();
+    updateLiveTimerNotification(false);
   }
 
   function saveWoTimerSession() {
@@ -2389,6 +2390,7 @@ const DOW_LIST = [
     persistTimers();
     saveAndSync();
     renderAll();
+    updateLiveTimerNotification(false);
     alert(`Đã lưu ${workedMinutes} phút tập luyện (${planName})!`);
   }
 
