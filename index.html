@@ -635,9 +635,10 @@
 
   <!-- TAB 2: BẤM GIỜ TẬP TRUNG -->
  <!-- TAB 2: BẤM GIỜ TẬP TRUNG -->
+ <!-- TAB 2: PHIÊN TẬP TRUNG (ĐẾM XUÔI) -->
   <div id="tab-timer" class="tab-pane">
     <div class="timer-header">
-      <h2>Đồng hồ tập trung</h2>
+      <h2>Phiên tập trung</h2>
       <p id="timerRuleHint">Hôm nay đã tích lũy: 0p / 90p chỉ tiêu thăng cấp</p>
     </div>
 
@@ -686,7 +687,6 @@
       </button>
     </div>
 
-    <!-- Dải thẻ chọn nhanh môn học / kỹ năng (tự ẩn khi chọn Làm việc / Sổ sách / Thư giãn) -->
     <div class="quick-tags-box" id="timerQuickTagsBox">
       <div class="quick-tags-list" id="timerQuickTagsList"></div>
       <div style="display:flex; gap:6px;">
@@ -698,28 +698,16 @@
     </div>
 
     <div class="forge-card" style="text-align:center;">
-      <div class="mode-toggle">
-        <button class="active" id="modePomoBtn" onclick="setTimerMode('pomodoro')">Đếm ngược</button>
-        <button id="modeStopBtn" onclick="setTimerMode('stopwatch')">Đếm xuôi</button>
-      </div>
-
       <div class="ring-wrap">
         <svg viewBox="0 0 220 220">
           <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
           <circle class="ring-prog" id="ringProgress" cx="110" cy="110" r="100"></circle>
         </svg>
         <div class="ring-center">
-          <div class="ring-sub" id="ringModeText">CÒN LẠI</div>
-          <div class="ring-time" id="timerDisplay">45:00</div>
+          <div class="ring-sub">THỜI GIAN ĐÃ CHẠY</div>
+          <div class="ring-time" id="timerDisplay">00:00</div>
           <div class="ring-tag" id="ringCatBadge">Học tập</div>
         </div>
-      </div>
-
-      <div class="preset-pills" id="presetRow">
-        <button class="p-chip" onclick="setPreset(25)">25 phút</button>
-        <button class="p-chip active" onclick="setPreset(45)">45 phút</button>
-        <button class="p-chip" onclick="setPreset(60)">60 phút</button>
-        <button class="p-chip" onclick="setPreset(90)">90 phút</button>
       </div>
 
       <input type="text" class="forge-input" id="sessionNote" placeholder="Chi tiết nội dung (tự điền khi bấm thẻ ở trên)..."/>
@@ -1007,7 +995,7 @@
     <span class="nav-icon">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
     </span>
-    <span>Bấm giờ</span>
+    <span>Tập trung</span>
   </button>
   <button class="nav-btn" onclick="switchTab('workout', this)">
     <span class="nav-icon">
