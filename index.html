@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#262a33" />
-  <title>Lock In - Kỷ Luật & Hiệu Suất</title>
+  <title>Lock In - Phát Triển Bản Thân</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
@@ -156,9 +156,7 @@
       opacity: 1;
     }
     .m-cell.selected .m-num { color: #000000; font-weight: 900; }
-    .m-cell.selected .m-dot {
-      background: #000000;
-    }
+    .m-cell.selected .m-dot { background: #000000; }
 
     .filter-chip {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
@@ -191,7 +189,7 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
 
-    /* Core & Extra Task Items */
+    /* Core Task Items (Rule of 3) */
     .goal-item {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 13px 14px 13px 18px;
@@ -202,7 +200,6 @@
       content: ""; position: absolute; left: 0; top: 10px; bottom: 10px;
       width: 4px; border-radius: 0 4px 4px 0; background: var(--fire);
     }
-    .goal-item.extra-item::before { background: var(--muted); }
     .goal-item.done { opacity: 0.62; }
     .goal-item.done::before { background: var(--green); }
     .goal-item.done .goal-text { text-decoration: line-through; }
@@ -212,7 +209,6 @@
       border: 2px solid var(--fire); display: flex; align-items: center; justify-content: center;
       color: #000; flex-shrink: 0;
     }
-    .goal-item.extra-item .goal-ring { border-color: var(--muted); border-radius: 7px; }
     .goal-item.done .goal-ring { background: var(--green); border-color: var(--green); color: #000; }
 
     /* Time Blocks */
@@ -222,8 +218,8 @@
       border: 1px solid var(--border); border-radius: var(--radius-md);
       margin-bottom: 8px; border-left: 4px solid var(--fire);
     }
+    .tb-row.cat-skill { border-left-color: var(--blue); }
     .tb-row.cat-workout { border-left-color: var(--green); }
-    .tb-row.cat-work { border-left-color: var(--blue); }
     .tb-row.cat-rest { border-left-color: var(--muted); }
     .tb-time {
       font-size: 0.78rem; font-weight: 900; color: var(--fire-bright);
@@ -231,11 +227,10 @@
       background: var(--bg); padding: 4px 8px; border-radius: 8px;
       border: 1px solid var(--border);
     }
+    .tb-row.cat-skill .tb-time { color: #93c5fd; }
     .tb-row.cat-workout .tb-time { color: #6ee7b7; }
-    .tb-row.cat-work .tb-time { color: #93c5fd; }
     .tb-row.cat-rest .tb-time { color: var(--text-dim); }
     .tb-title { font-size: 0.86rem; font-weight: 800; color: var(--text); }
-    .tb-sub { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
 
     /* Milestones */
     .ms-card {
@@ -433,10 +428,10 @@
     <span>Lock <span style="color:var(--fire);">In</span></span>
   </div>
   <div class="header-right">
-    <div class="total-pill" title="Tiến độ đầu việc cốt lõi hôm nay">
+    <div class="total-pill" title="Tiến độ 3 mục tiêu rèn luyện hôm nay">
       <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       <span>Hôm nay:</span>
-      <span id="headerCoreBadge">0/3 việc</span>
+      <span id="headerCoreBadge">0/3 xong</span>
     </div>
     <span class="sync-dot" id="syncDot" title="Trạng thái đồng bộ Firebase"></span>
   </div>
@@ -444,7 +439,7 @@
 
 <div class="container">
 
-  <!-- TAB 1: HÔM NAY (3 ĐẦU VIỆC CỐT LÕI + KHUNG GIỜ + LỊCH TẬP) -->
+  <!-- TAB 1: HÔM NAY (3 MỤC TIÊU RÈN LUYỆN CỐT LÕI + KHUNG GIỜ + LỊCH TẬP) -->
   <div id="tab-home" class="tab-pane active">
     <div class="month-cal-card">
       <div class="cal-header">
@@ -475,25 +470,25 @@
       <div class="month-grid" id="monthGrid"></div>
     </div>
 
-    <!-- 3 ĐẦU VIỆC CỐT LÕI (RULE OF 3 - QUẢN LÝ ĐẦU RA) -->
+    <!-- 3 MỤC TIÊU RÈN LUYỆN CỐT LÕI TRONG NGÀY -->
     <div class="sec-title">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span id="coreSectionTitle">3 Đầu việc bắt buộc hôm nay</span>
+        <span id="coreSectionTitle">3 Mục tiêu phát triển hôm nay</span>
       </span>
       <span class="sub" id="coreCountBadge">0 / 3 Xong</span>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newCoreInput" placeholder="Thêm đầu việc cốt lõi (VD: Giải 1 đề Reading IELTS)..." onkeypress="if(event.key==='Enter') addCoreGoal()"/>
-      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addCoreGoal()" aria-label="Thêm việc cốt lõi">
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newCoreInput" placeholder="VD: Giải 1 đề Reading IELTS, 2 bài lab MOS, Tập Ngực..." onkeypress="if(event.key==='Enter') addCoreGoal()"/>
+      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addCoreGoal()" aria-label="Thêm mục tiêu">
         <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
 
     <div id="coreGoalList"></div>
 
-    <!-- LỊCH TẬP & KHUNG GIỜ CỐ ĐỊNH CỦA NGÀY ĐANG XEM -->
+    <!-- LỊCH TẬP & KHUNG GIỜ RÈN LUYỆN CỦA NGÀY ĐANG XEM -->
     <div class="sec-title" style="margin-top:18px;">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -506,41 +501,21 @@
       <div id="todayWorkoutBanner" style="margin-bottom:10px;"></div>
       <div id="todayScheduleList"></div>
     </div>
-
-    <!-- VIỆC PHÁT SINH / ĐƠN HÀNG TRONG NGÀY -->
-    <div class="sec-title" style="margin-top:18px;">
-      <span class="sec-title-left">
-        <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span>Việc phát sinh / Đơn hàng</span>
-      </span>
-      <span class="sub" id="extraCountBadge" style="color:var(--muted);">0 việc</span>
-    </div>
-
-    <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newExtraInput" placeholder="Ghi nhanh việc phụ, đơn hàng NTT Store..." onkeypress="if(event.key==='Enter') addExtraGoal()"/>
-      <button class="filter-chip" style="border-radius:14px; padding:0 16px;" onclick="addExtraGoal()" aria-label="Thêm việc phụ">
-        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </button>
-    </div>
-
-    <div id="extraGoalList"></div>
   </div>
 
-  <!-- TAB 2: KHUNG GIỜ CỐ ĐỊNH (TIME-BLOCKING) -->
+  <!-- TAB 2: KHUNG GIỜ RÈN LUYỆN (TIME-BLOCKING) -->
   <div id="tab-schedule" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div>
-        <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.6px;">Khung Giờ Cố Định</div>
-        <div style="font-size:0.72rem; color:var(--muted);">Chia sẵn nhịp sinh hoạt từng ngày để tự động đổ vào Hôm nay</div>
+        <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.6px;">Khung Giờ Rèn Luyện</div>
+        <div style="font-size:0.72rem; color:var(--muted);">Cố định khung giờ học tập, kỹ năng & tập luyện từng ngày</div>
       </div>
     </div>
 
-    <!-- Thanh chọn Thứ 2 -> Chủ Nhật -->
     <div class="wo-week-bar" id="tbWeekBar"></div>
 
-    <!-- Form thêm khung giờ mới -->
     <div class="forge-card" style="padding:12px;">
-      <div style="display:grid; grid-template-columns: 1fr 1fr 1.1fr; gap:6px; margin-bottom:8px;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1.15fr; gap:6px; margin-bottom:8px;">
         <div>
           <label style="font-size:0.68rem; color:var(--muted); font-weight:700; display:block; margin-bottom:3px;">Bắt đầu</label>
           <input type="time" class="forge-input" style="margin-bottom:0; padding:7px 8px; font-size:0.8rem;" id="tbStartInput" value="20:00"/>
@@ -550,12 +525,12 @@
           <input type="time" class="forge-input" style="margin-bottom:0; padding:7px 8px; font-size:0.8rem;" id="tbEndInput" value="22:00"/>
         </div>
         <div>
-          <label style="font-size:0.68rem; color:var(--muted); font-weight:700; display:block; margin-bottom:3px;">Nhóm việc</label>
+          <label style="font-size:0.68rem; color:var(--muted); font-weight:700; display:block; margin-bottom:3px;">Trụ cột</label>
           <select class="forge-input" style="margin-bottom:0; padding:7px 8px; font-size:0.8rem;" id="tbCatInput">
-            <option value="study">Học tập / Kỹ năng</option>
-            <option value="workout">Tập luyện</option>
-            <option value="work">Làm việc / Đơn hàng</option>
-            <option value="rest">Nghỉ ngơi / Cá nhân</option>
+            <option value="study">Học tập & Bằng cấp</option>
+            <option value="skill">Kỹ năng & Thực hành</option>
+            <option value="workout">Tập luyện thể chất</option>
+            <option value="rest">Nghỉ ngơi & Phục hồi</option>
           </select>
         </div>
       </div>
@@ -565,10 +540,8 @@
       </div>
     </div>
 
-    <!-- Danh sách khung giờ của thứ đang chọn -->
     <div id="tbListContainer"></div>
 
-    <!-- Sao chép nhanh lịch sang các ngày khác -->
     <div class="forge-card" style="padding:12px; margin-top:12px;">
       <div style="font-size:0.74rem; color:var(--muted); font-weight:800; text-transform:uppercase; margin-bottom:8px;">
         Áp dụng nhanh khung giờ ngày này cho:
@@ -580,7 +553,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: TẬP LUYỆN (GIỮ ĐỒNG HỒ THEO DÕI BUỔI TẬP + GIÁO ÁN & KỶ LỤC) -->
+  <!-- TAB 3: TẬP LUYỆN (ĐỒNG HỒ THEO DÕI BUỔI TẬP + GIÁO ÁN & KỶ LỤC) -->
   <div id="tab-workout" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div>
@@ -609,10 +582,8 @@
       </div>
     </div>
 
-    <!-- Thanh chọn Thứ 2 -> Chủ Nhật -->
     <div class="wo-week-bar" id="woWeekBar"></div>
 
-    <!-- Thêm trực tiếp bài tập cho Thứ đang chọn -->
     <div class="forge-card" style="padding:11px 12px; margin-bottom:10px;">
       <div style="display:grid; grid-template-columns: 0.9fr 1.4fr auto; gap:6px;">
         <input type="text" class="forge-input" style="margin-bottom:0; padding:8px 10px; font-size:0.78rem;" id="woGroupInput" placeholder="Nhóm cơ (CHEST)"/>
@@ -623,10 +594,8 @@
       </div>
     </div>
 
-    <!-- Bảng kẻ ô bài tập -->
     <div id="workoutScheduleBody"></div>
 
-    <!-- Lịch sử & So sánh tiến độ dài hạn -->
     <div class="sec-title" style="margin-top:16px;">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -667,13 +636,12 @@
     </div>
   </div>
 
-  <!-- TAB 4: MỤC TIÊU LỚN & THỐNG KÊ KỶ LUẬT -->
+  <!-- TAB 4: MỤC TIÊU PHÁT TRIỂN & THỐNG KÊ KỶ LUẬT -->
   <div id="tab-stats" class="tab-pane">
-    <!-- Bảng thống kê trung thực (Không huy hiệu/rank ảo) -->
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
         <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span>Thống kê kỷ luật thực tế</span>
+        <span>Chỉ số rèn luyện thực tế</span>
       </div>
 
       <div class="stat-3">
@@ -687,25 +655,24 @@
         </div>
         <div class="stat-tile">
           <div class="val" id="statMonthWo" style="color:#60a5fa;">0 buổi</div>
-          <div class="lbl">Tập luyện tháng này</div>
+          <div class="lbl">Buổi tập tháng này</div>
         </div>
       </div>
 
       <div style="font-size:0.74rem; color:var(--muted); text-align:center; margin-top:4px;">
-        Ngày đạt chuẩn = Hoàn thành đủ các đầu việc cốt lõi trong ngày (tối đa 3 việc/ngày).
+        Ngày đạt chuẩn = Hoàn thành trọn vẹn các mục tiêu phát triển cốt lõi của ngày đó.
       </div>
     </div>
 
-    <!-- Theo dõi Cột mốc Mục tiêu lớn (Milestones) -->
     <div class="sec-title">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Cột mốc mục tiêu lớn</span>
+        <span>Lộ trình mục tiêu nâng cấp bản thân</span>
       </span>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newMilestoneTitle" placeholder="Tạo mục tiêu lớn mới (VD: IELTS 7.0, Bằng MOS)..." onkeypress="if(event.key==='Enter') addMilestone()"/>
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newMilestoneTitle" placeholder="Thêm mục tiêu mới (VD: IELTS 7.0, Bằng MOS, Đồ án)..." onkeypress="if(event.key==='Enter') addMilestone()"/>
       <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addMilestone()">Thêm</button>
     </div>
 
@@ -871,16 +838,13 @@
 
   function ensureDayRecord(bioKey) {
     if (!appData.days[bioKey]) {
-      appData.days[bioKey] = { goals: [], extraGoals: [], sessions: [] };
+      appData.days[bioKey] = { goals: [], sessions: [] };
     }
     const day = appData.days[bioKey];
     if (!Array.isArray(day.goals)) day.goals = [];
-    if (!Array.isArray(day.extraGoals)) day.extraGoals = [];
     if (!Array.isArray(day.sessions)) day.sessions = [];
-    // Tự tách nếu dữ liệu cũ có hơn 3 việc trong goals
     if (day.goals.length > 3) {
-      const overflow = day.goals.splice(3);
-      day.extraGoals = [...overflow, ...day.extraGoals];
+      day.goals = day.goals.slice(0, 3);
     }
     return day;
   }
@@ -899,7 +863,7 @@
       appData.milestones = [
         {
           id: 1,
-          title: 'IELTS 7.0 (Điều kiện ra trường)',
+          title: 'IELTS 7.0 (Mục tiêu ra trường)',
           steps: [
             { id: 101, text: 'Hoàn thiện nền tảng từ vựng & ngữ pháp', done: false },
             { id: 102, text: 'Luyện trọn bộ Cambridge 16 - 17', done: false },
@@ -957,7 +921,7 @@
     selectDate(getBioDateKey());
   }
 
-  /* ==================== CORE & EXTRA GOALS (RULE OF 3) ==================== */
+  /* ==================== 3 MỤC TIÊU RÈN LUYỆN CỐT LÕI ==================== */
   function addCoreGoal() {
     const input = document.getElementById('newCoreInput');
     const text = input.value.trim();
@@ -965,7 +929,7 @@
     const activeKey = selectedBioKey || getBioDateKey();
     const day = ensureDayRecord(activeKey);
     if (day.goals.length >= 3) {
-      return alert('Chỉ giữ tối đa 3 đầu việc cốt lõi mỗi ngày để tập trung đầu ra! Việc phụ bạn nhập ở danh sách bên dưới nhé.');
+      return alert('Chỉ giữ tối đa 3 mục tiêu phát triển cốt lõi mỗi ngày để tập trung sâu vào đầu ra!');
     }
     day.goals.push({ id: Date.now(), text, done: false });
     input.value = '';
@@ -990,35 +954,6 @@
     renderAll();
   }
 
-  function addExtraGoal() {
-    const input = document.getElementById('newExtraInput');
-    const text = input.value.trim();
-    if (!text) return;
-    const activeKey = selectedBioKey || getBioDateKey();
-    const day = ensureDayRecord(activeKey);
-    day.extraGoals.push({ id: Date.now(), text, done: false });
-    input.value = '';
-    saveAndSync();
-    renderAll();
-  }
-
-  function toggleExtraGoal(id) {
-    const activeKey = selectedBioKey || getBioDateKey();
-    const day = ensureDayRecord(activeKey);
-    const g = day.extraGoals.find(x => x.id === id);
-    if (g) g.done = !g.done;
-    saveAndSync();
-    renderAll();
-  }
-
-  function deleteExtraGoal(id) {
-    const activeKey = selectedBioKey || getBioDateKey();
-    const day = ensureDayRecord(activeKey);
-    day.extraGoals = day.extraGoals.filter(x => x.id !== id);
-    saveAndSync();
-    renderAll();
-  }
-
   /* ==================== TIME-BLOCKING (TAB KHUNG GIỜ) ==================== */
   function selectTbDow(dowKey) {
     selectedTbDow = dowKey;
@@ -1032,7 +967,7 @@
     const cat = document.getElementById('tbCatInput').value || 'study';
     const titleInput = document.getElementById('tbTitleInput');
     const title = titleInput.value.trim();
-    if (!title) return alert('Hãy nhập nội dung khung giờ!');
+    if (!title) return alert('Hãy nhập nội dung khung giờ rèn luyện!');
 
     appData.timeBlocks[selectedTbDow].push({
       id: Date.now(),
@@ -1101,7 +1036,7 @@
     const dowLabel = DOW_LIST.find(d => d.key === selectedTbDow)?.label || '';
 
     if (blocks.length === 0) {
-      listEl.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">${dowLabel} chưa có khung giờ cố định nào. Thêm ở phía trên để định hình lịch sinh hoạt!</div>`;
+      listEl.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">${dowLabel} chưa có khung giờ cố định nào. Thêm ở phía trên để định hình lịch rèn luyện!</div>`;
     } else {
       listEl.innerHTML = blocks.map(b => `
         <div class="tb-row cat-${b.cat}">
@@ -1132,7 +1067,7 @@
   }
 
   function deleteMilestone(msId) {
-    if (!confirm('Xóa mục tiêu lớn này?')) return;
+    if (!confirm('Xóa mục tiêu này?')) return;
     appData.milestones = appData.milestones.filter(m => m.id !== msId);
     saveAndSync();
     renderMilestonesAndStats();
@@ -1282,7 +1217,7 @@
 
       const key = formatKey(cellYear, cellMonth, cellDay);
       const rec = appData.days[key];
-      const hasItem = rec && ((rec.goals && rec.goals.length > 0) || (rec.extraGoals && rec.extraGoals.length > 0));
+      const hasItem = rec && rec.goals && rec.goals.length > 0;
       const hitStd = isDayHitStandard(key);
       const isSelected = key === selectedBioKey;
       const isRealToday = key === todayKey;
@@ -1309,31 +1244,28 @@
     const todayRec = ensureDayRecord(todayKey);
     const [selY, selM, selD] = selectedBioKey.split('-');
 
-    // Header badge: tiến độ 3 việc cốt lõi hôm nay
     const todayCoreDone = todayRec.goals.filter(g => g.done).length;
     const todayCoreTotal = todayRec.goals.length;
-    document.getElementById('headerCoreBadge').textContent = `${todayCoreDone}/${todayCoreTotal || 3} việc`;
+    document.getElementById('headerCoreBadge').textContent = `${todayCoreDone}/${todayCoreTotal || 3} xong`;
 
-    // Core Goals (Rule of 3)
     document.getElementById('coreSectionTitle').textContent = isToday
-      ? '3 Đầu việc bắt buộc hôm nay'
-      : `Đầu việc cốt lõi (${selD}/${selM})`;
+      ? '3 Mục tiêu phát triển hôm nay'
+      : `Mục tiêu ngày ${selD}/${selM}`;
     const coreDone = viewDay.goals.filter(g => g.done).length;
     document.getElementById('coreCountBadge').textContent = `${coreDone} / ${viewDay.goals.length} Xong`;
 
     document.getElementById('coreGoalList').innerHTML = viewDay.goals.length === 0
-      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa chốt đầu việc cốt lõi cho ngày ${selD}/${selM}. Nhập tối đa 3 việc quan trọng nhất ở trên!</div>`
+      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa chốt mục tiêu rèn luyện cho ngày ${selD}/${selM}. Nhập tối đa 3 đầu ra quan trọng nhất ở trên!</div>`
       : viewDay.goals.map(g => `
         <div class="goal-item ${g.done ? 'done' : ''}">
           <div class="goal-left" onclick="toggleCoreGoal(${g.id})">
             <div class="goal-ring">${g.done ? ICON_CHECK : ''}</div>
             <span class="goal-text" style="font-weight:800; font-size:0.9rem;">${g.text}</span>
           </div>
-          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteCoreGoal(${g.id})" aria-label="Xóa việc">${ICON_X}</button>
+          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteCoreGoal(${g.id})" aria-label="Xóa mục tiêu">${ICON_X}</button>
         </div>
       `).join('');
 
-    // Khung giờ & Lịch tập tự động theo Thứ của ngày đang xem
     const dowKey = getDowFromBioKey(selectedBioKey);
     const dowObj = DOW_LIST.find(d => d.key === dowKey);
     document.getElementById('todayScheduleTitle').textContent = `Khung giờ & Lịch tập (${dowObj ? dowObj.label : ''})`;
@@ -1364,27 +1296,13 @@
     const dayBlocks = appData.timeBlocks[dowKey] || [];
     const schedListEl = document.getElementById('todayScheduleList');
     schedListEl.innerHTML = dayBlocks.length === 0
-      ? `<div style="font-size:0.78rem; color:var(--muted); text-align:center; padding-top:4px;">Chưa thiết lập khung giờ cố định cho ${dowObj ? dowObj.label : 'ngày này'}.</div>`
+      ? `<div style="font-size:0.78rem; color:var(--muted); text-align:center; padding-top:4px;">Chưa thiết lập khung giờ rèn luyện cho ${dowObj ? dowObj.label : 'ngày này'}.</div>`
       : dayBlocks.map(b => `
         <div class="tb-row cat-${b.cat}" style="margin-bottom:6px; padding:9px 10px;">
           <div style="display:flex; align-items:center; gap:9px;">
             <span class="tb-time">${b.start} - ${b.end}</span>
             <span class="tb-title" style="font-size:0.83rem;">${b.title}</span>
           </div>
-        </div>
-      `).join('');
-
-    // Extra Goals (Việc phát sinh / Đơn hàng)
-    document.getElementById('extraCountBadge').textContent = `${viewDay.extraGoals.filter(g => g.done).length}/${viewDay.extraGoals.length} xong`;
-    document.getElementById('extraGoalList').innerHTML = viewDay.extraGoals.length === 0
-      ? `<div style="font-size:0.78rem; color:var(--muted); text-align:center; padding:8px;">Không có việc phát sinh thêm.</div>`
-      : viewDay.extraGoals.map(g => `
-        <div class="goal-item extra-item ${g.done ? 'done' : ''}">
-          <div class="goal-left" onclick="toggleExtraGoal(${g.id})">
-            <div class="goal-ring">${g.done ? ICON_CHECK : ''}</div>
-            <span class="goal-text" style="font-weight:600; font-size:0.86rem;">${g.text}</span>
-          </div>
-          <button class="filter-chip" style="padding:5px 7px;" onclick="deleteExtraGoal(${g.id})">${ICON_X}</button>
         </div>
       `).join('');
 
