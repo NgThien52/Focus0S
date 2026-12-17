@@ -1133,22 +1133,30 @@ function requestNotifyPermission() {
     }
   }
 
-  function sendFiveMinReminder(elapsedSec, label) {
+async function sendFiveMinReminder(elapsedSec, label) {
     const mins = Math.floor(elapsedSec / 60);
     const title = `Lock In • Đã chạy ${mins} phút`;
-    const body = `Đang đếm: ${label}. Vẫn đang làm hay đã xong việc?`;
+    const options = {
+      body: `Đang đếm: ${label}. Vẫn đang làm hay đã xong việc?`,
+      icon: './logo.png',
+      badge: './logo.png',
+      tag: 'lockin-timer-reminder',
+      renotify: true,
+      vibrate: [250, 100, 250]
+    };
 
-    if ('Notification' in window && Notification.permission === 'granted') {
-      try {
-        new Notification(title, {
-          body,
-          icon: './logo.png',
-          tag: 'lockin-timer-reminder',
-          renotify: true,
-          vibrate: [200, 100, 200]
-        });
-      } catch (e) {}
-    }
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, options);
+          return;
+        }
+      }
+      new Notification(title, options);
+    } catch (e) {}
   }
  const TIMER_PERSIST_KEY = 'lockin_active_timers_v1';
 
@@ -2760,9 +2768,7 @@ function restoreActiveTimers() {
       pullFromFirebase();
     }
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => {
-        regs.forEach(r => r.unregister());
-      });
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   })();
 </script>
