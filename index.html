@@ -23,6 +23,8 @@
       --fire-glow: rgba(255, 107, 0, 0.28);
       --fire-dim: rgba(255, 107, 0, 0.18);
       --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.16);
+      --blue: #3b82f6;
       --red: #ef4444;
       --radius-lg: 20px;
       --radius-md: 14px;
@@ -78,7 +80,7 @@
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-    /* Full Monthly Calendar Card */
+    /* Monthly Calendar */
     .month-cal-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -134,8 +136,15 @@
       background: transparent; margin-top: 3px;
     }
     .m-cell.has-item .m-dot {
-      background: var(--red);
-      box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
+      background: var(--fire-bright);
+    }
+    .m-cell.hit-standard {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .m-cell.hit-standard .m-dot {
+      background: var(--green);
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.85);
     }
     .m-cell.is-today { border-color: var(--fire-bright); }
     .m-cell.is-today .m-num { color: var(--fire-bright); }
@@ -147,9 +156,8 @@
       opacity: 1;
     }
     .m-cell.selected .m-num { color: #000000; font-weight: 900; }
-    .m-cell.selected.has-item .m-dot {
-      background: #dc2626;
-      box-shadow: 0 0 0 1.5px #ffffff;
+    .m-cell.selected .m-dot {
+      background: #000000;
     }
 
     .filter-chip {
@@ -183,17 +191,19 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
 
+    /* Core & Extra Task Items */
     .goal-item {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 13px 14px 13px 18px;
-      margin-bottom: 10px; position: relative;
+      margin-bottom: 9px; position: relative;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .goal-item::before {
-      content: ""; position: absolute; left: 0; top: 12px; bottom: 12px;
+      content: ""; position: absolute; left: 0; top: 10px; bottom: 10px;
       width: 4px; border-radius: 0 4px 4px 0; background: var(--fire);
     }
-    .goal-item.done { opacity: 0.6; }
+    .goal-item.extra-item::before { background: var(--muted); }
+    .goal-item.done { opacity: 0.62; }
     .goal-item.done::before { background: var(--green); }
     .goal-item.done .goal-text { text-decoration: line-through; }
     .goal-left { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
@@ -202,201 +212,84 @@
       border: 2px solid var(--fire); display: flex; align-items: center; justify-content: center;
       color: #000; flex-shrink: 0;
     }
+    .goal-item.extra-item .goal-ring { border-color: var(--muted); border-radius: 7px; }
     .goal-item.done .goal-ring { background: var(--green); border-color: var(--green); color: #000; }
 
-    .timer-header { text-align: center; margin-bottom: 12px; }
-    .timer-header h2 { font-size: 1.1rem; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase; }
-    .timer-header p { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    /* Time Blocks */
+    .tb-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      margin-bottom: 8px; border-left: 4px solid var(--fire);
+    }
+    .tb-row.cat-workout { border-left-color: var(--green); }
+    .tb-row.cat-work { border-left-color: var(--blue); }
+    .tb-row.cat-rest { border-left-color: var(--muted); }
+    .tb-time {
+      font-size: 0.78rem; font-weight: 900; color: var(--fire-bright);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+      background: var(--bg); padding: 4px 8px; border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .tb-row.cat-workout .tb-time { color: #6ee7b7; }
+    .tb-row.cat-work .tb-time { color: #93c5fd; }
+    .tb-row.cat-rest .tb-time { color: var(--text-dim); }
+    .tb-title { font-size: 0.86rem; font-weight: 800; color: var(--text); }
+    .tb-sub { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
 
-    .cat-pills {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
-    }
-   .cat-pill {
+    /* Milestones */
+    .ms-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 13px 12px;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text-dim); cursor: pointer; transition: 0.15s;
+      border-radius: var(--radius-lg); padding: 14px; margin-bottom: 12px;
     }
-    .cat-pill-head {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      font-size: 0.84rem; font-weight: 800; color: var(--text);
+    .ms-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px;
     }
-    .cat-pill-head .ico { color: var(--muted); }
-    .cat-pill.active { border-color: var(--fire); background: var(--surface-2); }
-    .cat-pill.active .cat-pill-head,
-    .cat-pill.active .cat-pill-head .ico { color: var(--fire-bright); }
-    .timer-group-lbl {
-      font-size: 0.68rem; font-weight: 800; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.6px;
-      margin: 4px 0 6px; display: flex; justify-content: space-between; align-items: center;
+    .ms-title { font-size: 0.94rem; font-weight: 900; color: var(--text); }
+    .ms-pct {
+      font-size: 0.74rem; font-weight: 900; color: var(--fire-bright);
+      background: var(--fire-dim); padding: 3px 9px; border-radius: 99px;
     }
-    .quick-tags-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 12px;
+    .ms-track {
+      height: 7px; background: var(--surface-3); border-radius: 99px;
+      overflow: hidden; margin-bottom: 12px;
     }
-    .quick-tags-list {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+    .ms-fill {
+      height: 100%; background: linear-gradient(90deg, var(--fire), var(--green));
+      border-radius: 99px; transition: width 0.25s ease;
     }
-    .q-tag {
+    .ms-steps { display: flex; flex-direction: column; gap: 6px; }
+    .ms-step {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text-dim); padding: 5px 10px; border-radius: 99px;
-      font-size: 0.74rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+      border-radius: 10px; padding: 8px 10px; font-size: 0.82rem;
     }
-    .q-tag.active {
-      background: var(--fire-dim); border-color: var(--fire);
-      color: var(--fire-bright);
+    .ms-step.done { opacity: 0.58; }
+    .ms-step.done span { text-decoration: line-through; }
+    .ms-step-left { display: flex; align-items: center; gap: 9px; flex: 1; cursor: pointer; }
+    .ms-box {
+      width: 18px; height: 18px; border-radius: 5px;
+      border: 2px solid var(--fire-bright); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: #000;
     }
-    .q-tag-del {
-      opacity: 0.6; font-size: 0.78rem; line-height: 1; padding-left: 2px;
-    }
-    .q-tag-del:hover { opacity: 1; color: var(--red); }
-
-    .mode-toggle {
-      display: inline-flex; background: var(--surface-2); padding: 4px;
-      border-radius: 99px; border: 1px solid var(--border); margin-bottom: 14px;
-    }
-    .mode-toggle button {
-      border: none; background: transparent; color: var(--text-dim);
-      padding: 6px 16px; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
-      cursor: pointer;
-    }
-    .mode-toggle button.active { background: #ffffff; color: #16181d; }
-
-    .ring-wrap {
-      position: relative; width: 230px; height: 230px; margin: 4px auto 16px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .ring-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-    .ring-bg { fill: none; stroke: var(--surface-3); stroke-width: 12; }
-    .ring-prog {
-      fill: none; stroke: var(--fire); stroke-width: 12; stroke-linecap: round;
-      stroke-dasharray: 628; stroke-dashoffset: 0;
-      filter: drop-shadow(0 0 8px rgba(255, 107, 0, 0.5));
-      transition: stroke-dashoffset 0.5s linear;
-    }
-    .ring-center { text-align: center; z-index: 2; }
-    .ring-sub { font-size: 0.68rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .ring-time {
-      font-size: 2.55rem; font-weight: 900; font-variant-numeric: tabular-nums;
-      letter-spacing: 1px; margin: 2px 0;
-    }
-    .ring-tag {
-      display: inline-block; font-size: 0.7rem; font-weight: 800;
-      color: var(--fire-bright); background: var(--fire-dim);
-      padding: 3px 10px; border-radius: 99px;
-    }
-
-    .preset-pills { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-    .p-chip {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
-      padding: 5px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
-    }
-    .p-chip.active { border-color: var(--fire); color: var(--fire-bright); background: var(--fire-dim); }
+    .ms-step.done .ms-box { background: var(--green); border-color: var(--green); }
 
     .btn-primary-cta {
       width: 100%; background: #ffffff; color: #1e222a; border: none;
-      border-radius: var(--radius-md); padding: 15px;
-      font-size: 0.92rem; font-weight: 900; letter-spacing: 0.8px;
+      border-radius: var(--radius-md); padding: 14px;
+      font-size: 0.9rem; font-weight: 900; letter-spacing: 0.6px;
       text-transform: uppercase; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 8px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
       transition: transform 0.12s;
     }
     .btn-primary-cta:active { transform: scale(0.98); }
-    .btn-primary-cta.running { background: var(--fire); color: #000; box-shadow: 0 6px 20px var(--fire-glow); }
-
-    .btn-secondary {
-      width: 100%; background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 12px; font-size: 0.82rem; font-weight: 800;
-      cursor: pointer; margin-top: 8px;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-
-    .rank-showcase {
-      text-align: center; padding: 20px 16px;
-      background: var(--surface);
-    }
-    .shield-emblem {
-      width: 132px; height: 144px; margin: 6px auto 10px;
-      cursor: pointer; transition: transform 0.15s ease;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .shield-emblem:active { transform: scale(0.95); }
-    .rank-badge-pill {
-      display: inline-block; font-size: 0.68rem; font-weight: 800;
-      padding: 3px 10px; border-radius: 99px; letter-spacing: 0.8px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text-dim); margin-bottom: 6px;
-    }
-    .rank-title {
-      font-size: 1.42rem; font-weight: 900; letter-spacing: 1.6px;
-      text-transform: uppercase;
-    }
-    .streak-line {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      font-size: 0.8rem; color: var(--fire-bright); font-weight: 800; margin-top: 6px;
-    }
-    .rank-prog-box {
-      margin-top: 14px; padding-top: 12px;
-      border-top: 1px solid var(--border); text-align: left;
-    }
-    .rank-prog-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.74rem; font-weight: 700; color: var(--text-dim); margin-bottom: 6px;
-    }
-    .rank-prog-track {
-      height: 7px; background: var(--surface-3); border-radius: 99px; overflow: hidden;
-    }
-    .rank-prog-fill {
-      height: 100%; width: 0%; border-radius: 99px;
-      background: linear-gradient(90deg, var(--fire), var(--fire-bright));
-      transition: width 0.3s ease;
-    }
-    .rank-season-note {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 10px; font-size: 0.72rem; color: var(--muted);
-    }
-
-    /* Modal 15 Bậc Kỷ Luật */
-    .rank-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 18, 24, 0.84);
-      backdrop-filter: blur(6px); z-index: 120;
-      display: none; align-items: center; justify-content: center; padding: 14px;
-    }
-    .rank-modal-backdrop.open { display: flex; }
-    .rank-modal {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); width: 100%; max-width: 500px;
-      max-height: 84vh; display: flex; flex-direction: column; overflow: hidden;
-    }
-    .rank-modal-head {
-      padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .rank-modal-body {
-      padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
-    }
-    .rank-row {
-      display: flex; align-items: center; gap: 12px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px 12px;
-    }
-    .rank-row.current {
-      border-color: var(--fire-bright);
-      box-shadow: 0 0 12px var(--fire-glow);
-    }
-    .rank-row.locked { opacity: 0.52; }
-    .rank-row-svg {
-      width: 44px; height: 50px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-    }
 
     .forge-input {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); padding: 11px 14px; border-radius: var(--radius-md);
-      font-size: 0.88rem; outline: none; margin-bottom: 10px;
+      color: var(--text); padding: 10px 12px; border-radius: var(--radius-md);
+      font-size: 0.86rem; outline: none; margin-bottom: 10px;
     }
     .forge-input::placeholder { color: var(--muted); }
     .forge-input:focus { border-color: var(--fire); }
@@ -406,13 +299,13 @@
       font-weight: 700; margin-bottom: 5px;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .stat-tile {
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 12px 8px; text-align: center;
     }
     .stat-tile .val { font-size: 1.12rem; font-weight: 900; color: var(--fire-bright); }
-    .stat-tile .lbl { font-size: 0.7rem; color: var(--text-dim); margin-top: 2px; }
+    .stat-tile .lbl { font-size: 0.69rem; color: var(--text-dim); margin-top: 2px; }
 
     .card-heading {
       display: flex; align-items: center; gap: 7px;
@@ -421,7 +314,7 @@
     }
     .card-heading .ico { color: var(--fire-bright); }
 
-   .nav-bar {
+    .nav-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(41, 45, 56, 0.97);
       backdrop-filter: blur(12px);
@@ -429,8 +322,29 @@
       display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 0 8px; z-index: 60;
     }
+    .nav-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 0.68rem; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 4px 2px; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--fire-bright); }
+    .nav-icon {
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .nav-icon svg {
+      width: 20px; height: 20px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .nav-btn.active .nav-icon {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 6px var(--fire-glow));
+    }
 
-   /* Workout Schedule & Progressive Overload */
+    /* Workout Schedule & Progressive Overload */
     .wo-week-bar {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
       margin-bottom: 10px;
@@ -452,7 +366,7 @@
     .wo-dow-btn.active .dow-lbl { color: var(--fire-bright); }
     .wo-dow-btn.has-plan .dow-tag { color: var(--green); font-weight: 700; }
 
-  .wo-sheet-card {
+    .wo-sheet-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 12px;
     }
@@ -500,30 +414,6 @@
     }
     .wo-cell-input:focus { border-color: var(--fire-bright); background: var(--bg); }
     .wo-cell-input.weight { color: var(--fire-bright); }
-    .wo-cell-input.blocked {
-      background: #111318; border-color: #111318; color: transparent; cursor: pointer;
-    }
-    .nav-btn {
-      background: transparent; border: none; color: var(--muted);
-      font-size: 0.7rem; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      padding: 4px; cursor: pointer;
-    }
-    .nav-btn.active { color: var(--fire-bright); }
-    .nav-icon {
-      width: 22px; height: 22px;
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.15s ease;
-    }
-    .nav-icon svg {
-      width: 20px; height: 20px;
-      stroke: currentColor; fill: none;
-      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .nav-btn.active .nav-icon {
-      transform: translateY(-2px);
-      filter: drop-shadow(0 0 6px var(--fire-glow));
-    }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
@@ -543,10 +433,10 @@
     <span>Lock <span style="color:var(--fire);">In</span></span>
   </div>
   <div class="header-right">
-    <div class="total-pill" title="Tổng thời gian làm việc hôm nay">
-      <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <div class="total-pill" title="Tiến độ đầu việc cốt lõi hôm nay">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       <span>Hôm nay:</span>
-      <span id="headerTotalTime">0h 00p</span>
+      <span id="headerCoreBadge">0/3 việc</span>
     </div>
     <span class="sync-dot" id="syncDot" title="Trạng thái đồng bộ Firebase"></span>
   </div>
@@ -554,7 +444,7 @@
 
 <div class="container">
 
-  <!-- TAB 1: TỔNG QUAN & LỊCH THÁNG VIỆC CẦN LÀM -->
+  <!-- TAB 1: HÔM NAY (3 ĐẦU VIỆC CỐT LÕI + KHUNG GIỜ + LỊCH TẬP) -->
   <div id="tab-home" class="tab-pane active">
     <div class="month-cal-card">
       <div class="cal-header">
@@ -585,146 +475,117 @@
       <div class="month-grid" id="monthGrid"></div>
     </div>
 
-    <div class="forge-card" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-size:0.72rem; color:var(--muted); font-weight:700; text-transform:uppercase;" id="bioDateLabel">
-            Ngày đang xem: --/--
-          </div>
-          <div style="font-size:1.35rem; font-weight:900; margin-top:2px;">
-            <span style="color:var(--fire-bright);" id="todayHighLabel">0p</span> <span style="font-size:0.85rem; color:var(--text-dim); font-weight:600;">/ <span id="targetGoalLabel">90p</span> chỉ tiêu học</span>
-          </div>
-        </div>
-        <button class="filter-chip active" style="padding:10px 16px; font-size:0.82rem;" onclick="switchTab('timer', document.querySelectorAll('.nav-btn')[1])">
-          <svg class="ico ico-sm" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          <span>Vào phiên</span>
-        </button>
-      </div>
-      <div style="height:6px; background:var(--surface-3); border-radius:99px; margin-top:12px; overflow:hidden;">
-        <div id="todayProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, var(--fire), var(--fire-bright)); transition:width 0.3s;"></div>
-      </div>
-    </div>
-
+    <!-- 3 ĐẦU VIỆC CỐT LÕI (RULE OF 3 - QUẢN LÝ ĐẦU RA) -->
     <div class="sec-title">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span id="goalSectionTitle">Việc cần làm hôm nay</span>
+        <span id="coreSectionTitle">3 Đầu việc bắt buộc hôm nay</span>
       </span>
-      <span class="sub" id="goalCount">0 / 0 Xong</span>
+      <span class="sub" id="coreCountBadge">0 / 3 Xong</span>
     </div>
 
-    <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newGoalInput" placeholder="Thêm việc cần làm hoặc sự kiện cho ngày này..." onkeypress="if(event.key==='Enter') addGoal()"/>
-      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addGoal()" aria-label="Thêm việc cần làm">
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newCoreInput" placeholder="Thêm đầu việc cốt lõi (VD: Giải 1 đề Reading IELTS)..." onkeypress="if(event.key==='Enter') addCoreGoal()"/>
+      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addCoreGoal()" aria-label="Thêm việc cốt lõi">
         <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
 
-    <div id="goalList"></div>
+    <div id="coreGoalList"></div>
 
-    <div class="sec-title" style="margin-top:20px;">
+    <!-- LỊCH TẬP & KHUNG GIỜ CỐ ĐỊNH CỦA NGÀY ĐANG XEM -->
+    <div class="sec-title" style="margin-top:18px;">
       <span class="sec-title-left">
-        <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span id="logSectionTitle">Nhật ký phiên làm việc</span>
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="todayScheduleTitle">Khung giờ & Lịch tập hôm nay</span>
       </span>
+      <button class="filter-chip" style="padding:4px 10px; font-size:0.7rem;" onclick="switchTab('schedule', document.querySelectorAll('.nav-btn')[1])">Sửa khung giờ</button>
     </div>
-    <div class="forge-card">
-      <div id="sessionLogs"></div>
+
+    <div class="forge-card" style="padding:12px;">
+      <div id="todayWorkoutBanner" style="margin-bottom:10px;"></div>
+      <div id="todayScheduleList"></div>
     </div>
+
+    <!-- VIỆC PHÁT SINH / ĐƠN HÀNG TRONG NGÀY -->
+    <div class="sec-title" style="margin-top:18px;">
+      <span class="sec-title-left">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Việc phát sinh / Đơn hàng</span>
+      </span>
+      <span class="sub" id="extraCountBadge" style="color:var(--muted);">0 việc</span>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newExtraInput" placeholder="Ghi nhanh việc phụ, đơn hàng NTT Store..." onkeypress="if(event.key==='Enter') addExtraGoal()"/>
+      <button class="filter-chip" style="border-radius:14px; padding:0 16px;" onclick="addExtraGoal()" aria-label="Thêm việc phụ">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+
+    <div id="extraGoalList"></div>
   </div>
 
-  <!-- TAB 2: BẤM GIỜ TẬP TRUNG -->
- <!-- TAB 2: BẤM GIỜ TẬP TRUNG -->
- <!-- TAB 2: PHIÊN TẬP TRUNG (ĐẾM XUÔI) -->
-  <div id="tab-timer" class="tab-pane">
-    <div class="timer-header">
-      <h2>Phiên tập trung</h2>
-      <p id="timerRuleHint">Hôm nay đã tích lũy: 0p / 90p chỉ tiêu thăng cấp</p>
+  <!-- TAB 2: KHUNG GIỜ CỐ ĐỊNH (TIME-BLOCKING) -->
+  <div id="tab-schedule" class="tab-pane">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div>
+        <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.6px;">Khung Giờ Cố Định</div>
+        <div style="font-size:0.72rem; color:var(--muted);">Chia sẵn nhịp sinh hoạt từng ngày để tự động đổ vào Hôm nay</div>
+      </div>
     </div>
 
-    <div class="timer-group-lbl">
-      <span>Phát triển & Thăng cấp (Tính chuỗi 90p/ngày)</span>
-    </div>
-    <div class="cat-pills" style="margin-bottom:10px;">
-      <button class="cat-pill active" data-cat="Học tập" data-energy="high" onclick="selectCategory(this)">
-        <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          <strong>Học tập</strong>
-        </div>
-      </button>
+    <!-- Thanh chọn Thứ 2 -> Chủ Nhật -->
+    <div class="wo-week-bar" id="tbWeekBar"></div>
 
-      <button class="cat-pill" data-cat="Kỹ năng & Sáng tạo" data-energy="high" onclick="selectCategory(this)">
-        <div class="cat-pill-head">
-          <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <strong>Kỹ năng & Sáng tạo</strong>
+    <!-- Form thêm khung giờ mới -->
+    <div class="forge-card" style="padding:12px;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1.1fr; gap:6px; margin-bottom:8px;">
+        <div>
+          <label style="font-size:0.68rem; color:var(--muted); font-weight:700; display:block; margin-bottom:3px;">Bắt đầu</label>
+          <input type="time" class="forge-input" style="margin-bottom:0; padding:7px 8px; font-size:0.8rem;" id="tbStartInput" value="20:00"/>
         </div>
-      </button>
-    </div>
-
-    <div class="timer-group-lbl">
-      <span>Công việc & Phục hồi (Chỉ ghi nhận giờ)</span>
-    </div>
-    <div class="cat-pills" style="grid-template-columns: repeat(3, 1fr); margin-bottom:12px;">
-      <button class="cat-pill" style="padding:11px 6px;" data-cat="Làm việc" data-energy="craft" onclick="selectCategory(this)">
-        <div class="cat-pill-head" style="font-size:0.78rem; gap:5px;">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          <strong>Làm việc</strong>
+        <div>
+          <label style="font-size:0.68rem; color:var(--muted); font-weight:700; display:block; margin-bottom:3px;">Kết thúc</label>
+          <input type="time" class="forge-input" style="margin-bottom:0; padding:7px 8px; font-size:0.8rem;" id="tbEndInput" value="22:00"/>
         </div>
-      </button>
-
-      <button class="cat-pill" style="padding:11px 6px;" data-cat="Sổ sách & Vận hành" data-energy="low" onclick="selectCategory(this)">
-        <div class="cat-pill-head" style="font-size:0.78rem; gap:5px;">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          <strong>Sổ sách</strong>
+        <div>
+          <label style="font-size:0.68rem; color:var(--muted); font-weight:700; display:block; margin-bottom:3px;">Nhóm việc</label>
+          <select class="forge-input" style="margin-bottom:0; padding:7px 8px; font-size:0.8rem;" id="tbCatInput">
+            <option value="study">Học tập / Kỹ năng</option>
+            <option value="workout">Tập luyện</option>
+            <option value="work">Làm việc / Đơn hàng</option>
+            <option value="rest">Nghỉ ngơi / Cá nhân</option>
+          </select>
         </div>
-      </button>
-
-      <button class="cat-pill" style="padding:11px 6px;" data-cat="Thư giãn & Phục hồi" data-energy="low" onclick="selectCategory(this)">
-        <div class="cat-pill-head" style="font-size:0.78rem; gap:5px;">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
-          <strong>Thư giãn</strong>
-        </div>
-      </button>
-    </div>
-
-    <div class="quick-tags-box" id="timerQuickTagsBox">
-      <div class="quick-tags-list" id="timerQuickTagsList"></div>
+      </div>
       <div style="display:flex; gap:6px;">
-        <input type="text" class="forge-input" style="margin-bottom:0; padding:7px 10px; font-size:0.78rem;" id="newQuickTagInput" placeholder="Thêm môn học / kỹ năng mới..." onkeypress="if(event.key==='Enter') addTimerQuickTag()"/>
-        <button class="filter-chip active" style="border-radius:10px; padding:0 12px;" onclick="addTimerQuickTag()" title="Thêm thẻ">
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </button>
+        <input type="text" class="forge-input" style="margin-bottom:0; padding:9px 11px; font-size:0.82rem;" id="tbTitleInput" placeholder="Nội dung khung giờ (VD: Cày IELTS 7.0 & MOS)..." onkeypress="if(event.key==='Enter') addTimeBlock()"/>
+        <button class="filter-chip active" style="border-radius:12px; padding:0 14px;" onclick="addTimeBlock()">Thêm</button>
       </div>
     </div>
 
-    <div class="forge-card" style="text-align:center;">
-     <div style="padding: 14px 0 18px;">
-        <div class="ring-sub" style="margin-bottom:4px;">THỜI GIAN ĐÃ CHẠY</div>
-        <div id="timerDisplay" style="font-size:3.35rem; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:1.5px; line-height:1.1; color:var(--text);">00:00</div>
-        <div class="ring-tag" id="ringCatBadge" style="margin-top:8px;">Học tập</div>
-      </div>
-   
-      <input type="text" class="forge-input" id="sessionNote" placeholder="Chi tiết nội dung (tự điền khi bấm thẻ ở trên)..."/>
+    <!-- Danh sách khung giờ của thứ đang chọn -->
+    <div id="tbListContainer"></div>
 
-   <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">
-        <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        <span>BẮT ĐẦU</span>
-      </button>
-      <button class="btn-secondary" id="finishBtn" onclick="finishSession(false)">
-        <svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-        <span>LƯU & KẾT THÚC</span>
-      </button>
-      <button class="btn-secondary" style="color:var(--muted); background:transparent;" onclick="resetTimerOnly()">
-        <span>Đặt lại đồng hồ (Không lưu)</span>
-      </button>
+    <!-- Sao chép nhanh lịch sang các ngày khác -->
+    <div class="forge-card" style="padding:12px; margin-top:12px;">
+      <div style="font-size:0.74rem; color:var(--muted); font-weight:800; text-transform:uppercase; margin-bottom:8px;">
+        Áp dụng nhanh khung giờ ngày này cho:
+      </div>
+      <div class="grid-2">
+        <button class="filter-chip" style="padding:10px; border-radius:12px;" onclick="copyTimeBlocksToWeekdays()">Tất cả T2 – T6</button>
+        <button class="filter-chip" style="padding:10px; border-radius:12px;" onclick="copyTimeBlocksToAllWeek()">Cả tuần (T2 – CN)</button>
+      </div>
     </div>
   </div>
-<!-- TAB TẬP LUYỆN: ĐỒNG HỒ TẬP, LỊCH THEO THỨ & KỶ LỤC -->
+
+  <!-- TAB 3: TẬP LUYỆN (GIỮ ĐỒNG HỒ THEO DÕI BUỔI TẬP + GIÁO ÁN & KỶ LỤC) -->
   <div id="tab-workout" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div>
         <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.6px;">Lịch Tập & Kỷ Lục</div>
-        <div style="font-size:0.72rem; color:var(--muted);">Tự thêm bài tập & lưu kỷ lục tạ/reps từng buổi</div>
+        <div style="font-size:0.72rem; color:var(--muted);">Theo dõi thời gian buổi tập & lưu kỷ lục tạ/reps</div>
       </div>
       <button class="filter-chip active" style="padding:7px 12px;" onclick="commitWorkoutSession()">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -732,7 +593,7 @@
       </button>
     </div>
 
-    <!-- Đồng hồ đếm thời gian tập mỗi ngày -->
+    <!-- Đồng hồ đếm xuôi theo dõi thời lượng buổi tập hôm nay -->
     <div class="forge-card" style="padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
       <div>
         <div style="font-size:0.68rem; color:var(--muted); font-weight:800; text-transform:uppercase;">
@@ -762,10 +623,10 @@
       </div>
     </div>
 
-    <!-- Bảng kẻ ô chuẩn Google Sheets -->
+    <!-- Bảng kẻ ô bài tập -->
     <div id="workoutScheduleBody"></div>
 
-   <!-- Lịch sử & So sánh tiến độ dài hạn (1 - 10 năm) -->
+    <!-- Lịch sử & So sánh tiến độ dài hạn -->
     <div class="sec-title" style="margin-top:16px;">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -775,7 +636,6 @@
     </div>
 
     <div class="forge-card" style="padding:12px;">
-      <!-- Chọn bài tập & Năm để tra cứu -->
       <div style="display:grid; grid-template-columns: 1.5fr 0.8fr; gap:6px; margin-bottom:10px;">
         <select class="forge-input" style="margin-bottom:0; padding:8px 10px; font-size:0.78rem;" id="woCompareExSelect" onchange="renderWorkoutCompare()">
           <option value="">-- Chọn bài tập để so sánh --</option>
@@ -785,7 +645,6 @@
         </select>
       </div>
 
-      <!-- Khung đối chiếu Buổi đầu tiên vs Ngày tùy chọn -->
       <div id="woCompareBox" style="display:none; background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:10px 12px; margin-bottom:10px;">
         <div style="display:grid; grid-template-columns: 1fr auto 1fr; gap:8px; align-items:center; text-align:center;">
           <div style="background:var(--bg); padding:8px 6px; border-radius:10px; border:1px solid var(--border);">
@@ -804,134 +663,72 @@
         <div id="woDiffSummary" style="text-align:center; font-size:0.72rem; color:var(--fire-bright); font-weight:800; margin-top:8px;"></div>
       </div>
 
-      <!-- Danh sách các buổi đã tập (bấm vào từng ngày để bung lại nguyên bảng hôm đó) -->
       <div id="workoutHistoryList"></div>
     </div>
-    </div>
-  
-  <!-- TAB 3: THỐNG KÊ, 15 BẬC KỶ LUẬT & GIẤC NGỦ -->
+  </div>
+
+  <!-- TAB 4: MỤC TIÊU LỚN & THỐNG KÊ KỶ LUẬT -->
   <div id="tab-stats" class="tab-pane">
-    <div class="forge-card rank-showcase">
-      <div style="font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; font-weight:700; margin-bottom:4px;">
-        Cấp độ kỷ luật mùa giải <span id="rankSeasonYear">2026</span>
-      </div>
- <div id="rankEmblemBox" onclick="openRankModal()" title="Bấm để xem toàn bộ 15 bậc kỷ luật" style="width:156px; height:156px; margin:6px auto 10px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
-        <svg id="heroShieldSvg" viewBox="0 0 200 200" width="156" height="156" style="width:156px; height:156px; display:block; overflow:visible;">
-          <polyline points="42,72 42,42 72,42" fill="none" stroke="#cbd5e1" stroke-width="10"/>
-          <polyline points="128,42 158,42 158,72" fill="none" stroke="#cbd5e1" stroke-width="10"/>
-          <polyline points="158,128 158,158 128,158" fill="none" stroke="#cbd5e1" stroke-width="10"/>
-          <polyline points="72,158 42,158 42,128" fill="none" stroke="#cbd5e1" stroke-width="10"/>
-          <rect x="64" y="64" width="72" height="72" fill="none" stroke="#64748b" stroke-width="4"/>
-          <text x="100" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#cbd5e1" font-family="sans-serif">β</text>
-        </svg>
-      </div>
-      <div class="rank-badge-pill" id="rankTierPill">BẬC 1 / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH</div>
-      <div class="rank-title" id="rankName">BETA</div>
-      <div class="streak-line">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-        <span id="streakText">Chuỗi hiện tại: 0 ngày • Tháng này: 0/21 ngày đạt</span>
-      </div>
-
-      <div class="rank-prog-box">
-        <div class="rank-prog-meta">
-          <span id="nextRankLabel">Mục tiêu lên NEWBIE (trong 3 ngày)</span>
-          <span id="nextRankNumbers" style="color:var(--fire-bright);">0.0h / 10h</span>
-        </div>
-        <div class="rank-prog-track">
-          <div class="rank-prog-fill" id="nextRankBar"></div>
-        </div>
-        <div class="rank-season-note">
-          <span id="monthSafeStatus">Tháng này cần 21 ngày đạt để giữ hạng</span>
-          <span id="peakRankNote">Đỉnh năm: BETA</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="rank-modal-backdrop" id="rankModalBackdrop" onclick="if(event.target===this) closeRankModal()">
-      <div class="rank-modal">
-        <div class="rank-modal-head">
-          <div>
-            <div style="font-size:0.9rem; font-weight:900; text-transform:uppercase;">Hệ thống 15 Bậc Kỷ Luật</div>
-            <div style="font-size:0.72rem; color:var(--muted);">Rớt 1 bậc nếu tháng &lt; 21 ngày đạt • Reset về BETA đầu năm</div>
-          </div>
-          <button class="filter-chip" style="padding:6px 10px;" onclick="closeRankModal()">Đóng</button>
-        </div>
-        <div class="rank-modal-body" id="rankModalList"></div>
-      </div>
-    </div>
-
-   <div class="forge-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-        <span style="font-size:0.8rem; font-weight:800; text-transform:uppercase;">Thống kê thời gian</span>
-        <div class="mode-toggle" style="margin-bottom:0; padding:3px;">
-          <button class="active" id="statRangeToday" style="padding:4px 10px; font-size:0.7rem;" onclick="setStatRange('today')">Hôm nay</button>
-          <button id="statRangeMonth" style="padding:4px 10px; font-size:0.7rem;" onclick="setStatRange('month')">Tháng này</button>
-          <button id="statRangeYear" style="padding:4px 10px; font-size:0.7rem;" onclick="setStatRange('year')">Năm nay</button>
-        </div>
+    <!-- Bảng thống kê trung thực (Không huy hiệu/rank ảo) -->
+    <div class="forge-card">
+      <div class="card-heading" style="color:var(--fire-bright);">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Thống kê kỷ luật thực tế</span>
       </div>
 
       <div class="stat-3">
         <div class="stat-tile">
-          <div class="val" id="statStudySkill" style="color:var(--fire-bright);">0h 00p</div>
-          <div class="lbl">Học & Kỹ năng</div>
+          <div class="val" id="statStreakDays" style="color:var(--fire-bright);">0 ngày</div>
+          <div class="lbl">Chuỗi đạt chuẩn</div>
         </div>
         <div class="stat-tile">
-          <div class="val" id="statWorkout" style="color:#6ee7b7;">0h 00p</div>
-          <div class="lbl">Tập luyện</div>
+          <div class="val" id="statMonthHit" style="color:#6ee7b7;">0/30</div>
+          <div class="lbl">Ngày đạt tháng này</div>
         </div>
         <div class="stat-tile">
-          <div class="val" id="statWork" style="color:#60a5fa;">0h 00p</div>
-          <div class="lbl">Làm việc</div>
+          <div class="val" id="statMonthWo" style="color:#60a5fa;">0 buổi</div>
+          <div class="lbl">Tập luyện tháng này</div>
         </div>
       </div>
 
-      <!-- Thanh tỷ trọng 3 trụ cột -->
-      <div style="margin-top:4px;">
-        <div style="height:8px; background:var(--surface-3); border-radius:99px; overflow:hidden; display:flex;">
-          <div id="barStudyPct" style="height:100%; width:0%; background:var(--fire-bright); transition:width 0.3s;"></div>
-          <div id="barWorkoutPct" style="height:100%; width:0%; background:#10b981; transition:width 0.3s;"></div>
-          <div id="barWorkPct" style="height:100%; width:0%; background:#3b82f6; transition:width 0.3s;"></div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:0.69rem; color:var(--muted); font-weight:700; margin-top:6px;">
-          <span id="lblStudyPct" style="color:var(--fire-bright);">Học: 0%</span>
-          <span id="lblWorkoutPct" style="color:#6ee7b7;">Tập: 0%</span>
-          <span id="lblWorkPct" style="color:#60a5fa;">Việc: 0%</span>
-        </div>
+      <div style="font-size:0.74rem; color:var(--muted); text-align:center; margin-top:4px;">
+        Ngày đạt chuẩn = Hoàn thành đủ các đầu việc cốt lõi trong ngày (tối đa 3 việc/ngày).
       </div>
     </div>
+
+    <!-- Theo dõi Cột mốc Mục tiêu lớn (Milestones) -->
+    <div class="sec-title">
+      <span class="sec-title-left">
+        <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Cột mốc mục tiêu lớn</span>
+      </span>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newMilestoneTitle" placeholder="Tạo mục tiêu lớn mới (VD: IELTS 7.0, Bằng MOS)..." onkeypress="if(event.key==='Enter') addMilestone()"/>
+      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addMilestone()">Thêm</button>
+    </div>
+
+    <div id="milestonesContainer"></div>
   </div>
 
-  <!-- TAB 4: CÀI ĐẶT & ĐỒNG BỘ -->
+  <!-- TAB 5: CÀI ĐẶT & ĐỒNG BỘ -->
   <div id="tab-settings" class="tab-pane">
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
-        <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        <span>Tùy chỉnh mục tiêu & Ngày sinh học</span>
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Cài đặt ngày sinh học</span>
       </div>
-      <div class="grid-2 form-group">
-        <div>
-          <label>Thời gian ngày mới</label>
-          <input type="number" class="forge-input" id="cfgResetHour" min="0" max="12" value="5"/>
-        </div>
-        <div>
-          <label>Chỉ tiêu học/ngày (Phút)</label>
-          <input type="number" class="forge-input" id="cfgStreakTarget" min="15" max="600" value="90"/>
-        </div>
+      <div class="form-group">
+        <label>Giờ bắt đầu ngày mới (Mặc định 5h sáng)</label>
+        <input type="number" class="forge-input" id="cfgResetHour" min="0" max="12" value="5"/>
       </div>
       <button class="btn-primary-cta" onclick="saveSettings()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         <span>LƯU CÀI ĐẶT</span>
       </button>
     </div>
-<div class="forge-card">
-      <div class="card-heading" style="color:var(--fire-bright);">
-        <span>Kiểm tra thông báo nhắc giờ</span>
-      </div>
-      <button class="filter-chip active" style="width:100%; padding:12px; border-radius:14px;" onclick="testNotifyFiveSec()">
-        Test thông báo sau 5 giây (Tắt màn hình thử)
-      </button>
-      <div id="notifyDebugStatus" style="font-size:0.74rem; color:var(--muted); margin-top:8px; text-align:center;"></div>
-    </div>
+
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
         <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
@@ -985,11 +782,11 @@
     </span>
     <span>Hôm nay</span>
   </button>
-  <button class="nav-btn" onclick="switchTab('timer', this)">
+  <button class="nav-btn" onclick="switchTab('schedule', this)">
     <span class="nav-icon">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
     </span>
-    <span>Tập trung</span>
+    <span>Khung giờ</span>
   </button>
   <button class="nav-btn" onclick="switchTab('workout', this)">
     <span class="nav-icon">
@@ -999,9 +796,9 @@
   </button>
   <button class="nav-btn" onclick="switchTab('stats', this)">
     <span class="nav-icon">
-      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
     </span>
-    <span>Thống kê</span>
+    <span>Mục tiêu</span>
   </button>
   <button class="nav-btn" onclick="switchTab('settings', this)">
     <span class="nav-icon">
@@ -1013,37 +810,42 @@
 
 <script>
   const STORAGE_KEY = 'focus_os_v1_data';
-  const RING_CIRCUMFERENCE = 2 * Math.PI * 100;
+  const WO_TIMER_PERSIST_KEY = 'lockin_wo_timer_v1';
 
-  const ICON_PLAY = '<svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
-  const ICON_PAUSE = '<svg class="ico" viewBox="0 0 24 24" style="fill:currentColor;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
   const ICON_CHECK = '<svg class="ico ico-sm" viewBox="0 0 24 24" style="stroke-width:3;"><polyline points="20 6 9 17 4 12"/></svg>';
   const ICON_X = '<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+  const DOW_LIST = [
+    { key: '1', label: 'T2' },
+    { key: '2', label: 'T3' },
+    { key: '3', label: 'T4' },
+    { key: '4', label: 'T5' },
+    { key: '5', label: 'T6' },
+    { key: '6', label: 'T7' },
+    { key: '0', label: 'CN' }
+  ];
 
   let appData = {
     settings: {
       resetHour: 5,
-      streakTarget: 90,
       firebaseUrl: '',
       userKey: 'ngthien52'
     },
     days: {},
+    timeBlocks: { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [], '0': [] },
+    milestones: [],
+    workoutV2: {
+      days: { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [], '0': [] },
+      history: []
+    },
     lastUpdated: 0
   };
 
   let selectedBioKey = null;
   let viewYear = null;
   let viewMonth = null;
-
- let timerState = {
-  category: 'Học tập',
-  energy: 'high',
-  baseElapsedSec: 0,
-  startedAt: null,
-  elapsedSec: 0,
-  running: false,
-  intervalId: null
-};
+  let selectedTbDow = String(new Date().getDay());
+  let selectedWoDow = String(new Date().getDay());
 
   function getBioDateKey(dateObj = new Date()) {
     const resetH = Number(appData.settings.resetHour) || 5;
@@ -1062,16 +864,78 @@
     return formatKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
   }
 
-function ensureDayRecord(bioKey) {
+  function getDowFromBioKey(bioKey) {
+    const [y, m, d] = bioKey.split('-').map(Number);
+    return String(new Date(y, m - 1, d).getDay());
+  }
+
+  function ensureDayRecord(bioKey) {
     if (!appData.days[bioKey]) {
-      appData.days[bioKey] = {
-        goals: [],
-        sessions: []
-      };
+      appData.days[bioKey] = { goals: [], extraGoals: [], sessions: [] };
     }
-    if (!Array.isArray(appData.days[bioKey].goals)) appData.days[bioKey].goals = [];
-    if (!Array.isArray(appData.days[bioKey].sessions)) appData.days[bioKey].sessions = [];
-    return appData.days[bioKey];
+    const day = appData.days[bioKey];
+    if (!Array.isArray(day.goals)) day.goals = [];
+    if (!Array.isArray(day.extraGoals)) day.extraGoals = [];
+    if (!Array.isArray(day.sessions)) day.sessions = [];
+    // Tự tách nếu dữ liệu cũ có hơn 3 việc trong goals
+    if (day.goals.length > 3) {
+      const overflow = day.goals.splice(3);
+      day.extraGoals = [...overflow, ...day.extraGoals];
+    }
+    return day;
+  }
+
+  function ensureTimeBlocks() {
+    if (!appData.timeBlocks) {
+      appData.timeBlocks = { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [], '0': [] };
+    }
+    DOW_LIST.forEach(d => {
+      if (!Array.isArray(appData.timeBlocks[d.key])) appData.timeBlocks[d.key] = [];
+    });
+  }
+
+  function ensureMilestones() {
+    if (!Array.isArray(appData.milestones) || appData.milestones.length === 0) {
+      appData.milestones = [
+        {
+          id: 1,
+          title: 'IELTS 7.0 (Điều kiện ra trường)',
+          steps: [
+            { id: 101, text: 'Hoàn thiện nền tảng từ vựng & ngữ pháp', done: false },
+            { id: 102, text: 'Luyện trọn bộ Cambridge 16 - 17', done: false },
+            { id: 103, text: 'Luyện trọn bộ Cambridge 18 - 19 (đạt 7.0+)', done: false },
+            { id: 104, text: 'Thi chính thức đạt IELTS 7.0', done: false }
+          ]
+        },
+        {
+          id: 2,
+          title: 'Chứng chỉ MOS',
+          steps: [
+            { id: 201, text: 'Hoàn thành bài tập thực hành MOS Word', done: false },
+            { id: 202, text: 'Hoàn thành bài tập thực hành MOS Excel', done: false },
+            { id: 203, text: 'Thi thử đạt trên 850 điểm & thi lấy bằng', done: false }
+          ]
+        }
+      ];
+    }
+  }
+
+  function isDayHitStandard(bioKey) {
+    const rec = appData.days[bioKey];
+    if (!rec || !Array.isArray(rec.goals) || rec.goals.length === 0) return false;
+    return rec.goals.every(g => g.done);
+  }
+
+  function calculateCoreStreak() {
+    let streak = 0;
+    let checkKey = getBioDateKey();
+    if (isDayHitStandard(checkKey)) streak++;
+    checkKey = shiftBioKey(checkKey, -1);
+    while (isDayHitStandard(checkKey)) {
+      streak++;
+      checkKey = shiftBioKey(checkKey, -1);
+    }
+    return streak;
   }
 
   function selectDate(bioKey) {
@@ -1084,400 +948,24 @@ function ensureDayRecord(bioKey) {
 
   function changeMonth(delta) {
     viewMonth += delta;
-    if (viewMonth > 11) {
-      viewMonth = 0;
-      viewYear++;
-    } else if (viewMonth < 0) {
-      viewMonth = 11;
-      viewYear--;
-    }
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    else if (viewMonth < 0) { viewMonth = 11; viewYear--; }
     renderAll();
   }
 
   function jumpToToday() {
-    const todayKey = getBioDateKey();
-    selectDate(todayKey);
+    selectDate(getBioDateKey());
   }
 
-  function playChime() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(440, ctx.currentTime);
-      osc.frequency.setValueAtTime(660, ctx.currentTime + 0.15);
-      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.3);
-      gain.gain.setValueAtTime(0.25, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.75);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.75);
-    } catch (e) {}
-  }
-function requestNotifyPermission() {
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission().catch(() => {});
-    }
-  }
-
-const timerActionChannel = ('BroadcastChannel' in window)
-    ? new BroadcastChannel('lockin_timer_actions')
-    : null;
-
-  if (timerActionChannel) {
-    timerActionChannel.onmessage = (e) => {
-      const act = e.data?.action;
-      if (act === 'toggle_pause') {
-        if (timerState.running || (timerState.baseElapsedSec || 0) > 0) {
-          toggleTimer();
-        } else if (woTimerState.running || (woTimerState.baseElapsedSec || 0) > 0) {
-          toggleWoTimer();
-        }
-      } else if (act === 'finish_save') {
-        if (timerState.running || (timerState.baseElapsedSec || 0) > 0) {
-          finishSession(false);
-        } else if (woTimerState.running || (woTimerState.baseElapsedSec || 0) > 0) {
-          saveWoTimerSession();
-        }
-      }
-    };
-  }
-
-  async function updateLiveTimerNotification(isAlertMilestone = false) {
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    if (!('serviceWorker' in navigator)) return;
-
-    const reg = await navigator.serviceWorker.getRegistration();
-    if (!reg || !reg.showNotification) return;
-
-    const isMainActive = timerState.running || (timerState.baseElapsedSec || 0) > 0;
-    const isWoActive = woTimerState.running || (woTimerState.baseElapsedSec || 0) > 0;
-
-    // Nếu cả 2 đồng hồ đều đã dừng hẳn và reset về 0 thì đóng thông báo
-    if (!isMainActive && !isWoActive) {
-      const oldNotes = await reg.getNotifications({ tag: 'lockin-live-timer' });
-      oldNotes.forEach(n => n.close());
-      return;
-    }
-
-    const activeObj = isMainActive ? timerState : woTimerState;
-    const mins = Math.floor((activeObj.elapsedSec || 0) / 60);
-    const label = isMainActive
-      ? (selectedQuickTag ? `${timerState.category} • ${selectedQuickTag}` : timerState.category)
-      : 'Tập luyện';
-
-    const statusPrefix = activeObj.running ? 'Đang chạy' : 'Đang tạm dừng';
-    const title = isMainActive && timerState.mode === 'pomodoro'
-      ? `${statusPrefix}: ${mins}p / ${timerState.presetMinutes}p (${label})`
-      : `${statusPrefix}: ${mins} phút (${label})`;
-
-    try {
-      await reg.showNotification(title, {
-        body: isAlertMilestone
-          ? `Đã trôi qua ${mins} phút. Bấm nút bên dưới để tạm dừng hoặc lưu phiên!`
-          : 'Vuốt xuống để xem phút hiện tại hoặc điều khiển nhanh.',
-        icon: './logo.png',
-        badge: './logo.png',
-        tag: 'lockin-live-timer',
-        ongoing: true,
-        requireInteraction: true,
-        silent: !isAlertMilestone,
-        renotify: isAlertMilestone,
-        vibrate: isAlertMilestone ? [250, 100, 250] : undefined,
-        actions: [
-          { action: 'toggle_pause', title: activeObj.running ? '⏸ Tạm dừng' : '▶ Tiếp tục' },
-          { action: 'finish_save', title: '💾 Lưu & Kết thúc' }
-        ]
-      });
-    } catch (e) {}
-  }
- async function testNotifyFiveSec() {
-    const statusEl = document.getElementById('notifyDebugStatus');
-    if (!('Notification' in window)) {
-      if (statusEl) statusEl.textContent = 'Lỗi: Trình duyệt không hỗ trợ Notification.';
-      return;
-    }
-
-    const perm = await Notification.requestPermission();
-    let swStatus = 'Chưa có';
-
-    if ('serviceWorker' in navigator) {
-      try {
-        const reg = await navigator.serviceWorker.register('./sw.js');
-        await navigator.serviceWorker.ready;
-        swStatus = 'Đã bật (OK)';
-      } catch (err) {
-        swStatus = 'Lỗi sw.js: ' + err.message;
-      }
-    }
-
-    if (statusEl) {
-      statusEl.textContent = `Quyền: ${perm} | Service Worker: ${swStatus} — Đợi 5 giây...`;
-    }
-
-    if (perm !== 'granted') {
-      return alert('Bạn chưa cấp quyền Thông báo! Hãy vào Cài đặt trang web -> Thông báo -> Cho phép.');
-    }
-
-    setTimeout(() => {
-     updateLiveTimerNotification(true);
-    }, 5000);
-  }
- const TIMER_PERSIST_KEY = 'lockin_active_timers_v1';
-
-  function persistTimers() {
-    localStorage.setItem(TIMER_PERSIST_KEY, JSON.stringify({
-      main: {
-        mode: timerState.mode,
-        category: timerState.category,
-        energy: timerState.energy,
-        presetMinutes: timerState.presetMinutes,
-        baseElapsedSec: timerState.baseElapsedSec || 0,
-        startedAt: timerState.startedAt || null,
-        running: timerState.running,
-        note: document.getElementById('sessionNote')?.value || '',
-        quickTag: selectedQuickTag || ''
-      },
-      wo: {
-        baseElapsedSec: woTimerState.baseElapsedSec || 0,
-        startedAt: woTimerState.startedAt || null,
-        running: woTimerState.running
-      }
-    }));
-  }
-
- function syncMainTimerClock() {
-  const extraSec = (timerState.running && timerState.startedAt)
-    ? Math.max(0, Math.floor((Date.now() - timerState.startedAt) / 1000))
-    : 0;
-  timerState.elapsedSec = (timerState.baseElapsedSec || 0) + extraSec;
-
-  if (timerState.running) {
-    const step1 = Math.floor(timerState.elapsedSec / 60);
-    if (step1 !== timerState.lastMinuteNotified) {
-      timerState.lastMinuteNotified = step1;
-      const isFiveMin = step1 > 0 && (step1 % 5 === 0);
-      updateLiveTimerNotification(isFiveMin);
-    }
-  }
-
-  updateTimerDisplay();
-}
-  function startMainTickLoop() {
-    clearInterval(timerState.intervalId);
-    timerState.intervalId = setInterval(syncMainTimerClock, 500);
-  }
-
-  let selectedQuickTag = '';
-
-  function ensureTimerTags() {
-    if (!appData.timerTags) {
-      appData.timerTags = {
-        'Học tập': ['IELTS', 'MOS', 'PLC / Tự động hóa', 'Vi điều khiển', 'AI'],
-        'Kỹ năng & Sáng tạo': ['Code Web / App', 'Thiết kế 3D', 'Edit Video', 'Lắp ráp pin']
-      };
-    }
-  }
-
-  function renderTimerQuickTags() {
-    const box = document.getElementById('timerQuickTagsBox');
-    const listEl = document.getElementById('timerQuickTagsList');
-    const noteInput = document.getElementById('sessionNote');
-    const hintEl = document.getElementById('timerRuleHint');
-    if (!box || !listEl) return;
-
-    const todayRec = ensureDayRecord(getBioDateKey());
-    const highMin = Math.round((todayRec.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0));
-    const target = Number(appData.settings.streakTarget) || 90;
-    if (hintEl) {
-      hintEl.innerHTML = timerState.energy === 'high'
-        ? `Hôm nay đã tích lũy: <strong style="color:var(--fire-bright);">${highMin}p / ${target}p</strong> chỉ tiêu thăng cấp`
-        : `Chế độ ghi nhận giờ công & phục hồi (không tính vào chuỗi ${target}p/ngày)`;
-    }
-
-    const cat = timerState.category;
-    if (cat === 'Học tập' || cat === 'Kỹ năng & Sáng tạo') {
-      box.style.display = 'block';
-      if (noteInput) noteInput.style.display = 'block';
-      ensureTimerTags();
-      const tags = appData.timerTags[cat] || [];
-      listEl.innerHTML = tags.length === 0
-        ? `<span style="font-size:0.74rem; color:var(--muted);">Chưa có thẻ nào. Nhập tên môn/kỹ năng ở dưới để thêm!</span>`
-        : tags.map((tag, idx) => `
-          <div class="q-tag ${selectedQuickTag === tag ? 'active' : ''}" onclick="pickTimerQuickTag('${tag.replace(/'/g, "\\'")}')">
-            <span>${tag}</span>
-            <span class="q-tag-del" onclick="event.stopPropagation(); deleteTimerQuickTag(${idx})" title="Xóa thẻ">×</span>
-          </div>
-        `).join('');
-      const inp = document.getElementById('newQuickTagInput');
-      if (inp) inp.placeholder = cat === 'Học tập' ? 'Thêm môn học mới (VD: Giải tích)...' : 'Thêm kỹ năng mới...';
-    } else {
-      box.style.display = 'none';
-      if (noteInput) {
-        noteInput.style.display = 'none';
-        noteInput.value = '';
-      }
-      selectedQuickTag = '';
-    }
-  }
-
-  function pickTimerQuickTag(tag) {
-    if (selectedQuickTag === tag) {
-      selectedQuickTag = '';
-      document.getElementById('sessionNote').value = '';
-    } else {
-      selectedQuickTag = tag;
-      document.getElementById('sessionNote').value = tag;
-    }
-    document.getElementById('ringCatBadge').textContent = selectedQuickTag
-      ? `${timerState.category} • ${selectedQuickTag}`
-      : timerState.category;
-    persistTimers();
-    renderTimerQuickTags();
-  }
-
-  function addTimerQuickTag() {
-    const inp = document.getElementById('newQuickTagInput');
-    const val = inp.value.trim();
-    if (!val) return;
-    ensureTimerTags();
-    const cat = timerState.category;
-    if (!appData.timerTags[cat]) appData.timerTags[cat] = [];
-    if (!appData.timerTags[cat].includes(val)) {
-      appData.timerTags[cat].push(val);
-    }
-    inp.value = '';
-    pickTimerQuickTag(val);
-    saveAndSync();
-  }
-
-  function deleteTimerQuickTag(idx) {
-    ensureTimerTags();
-    const cat = timerState.category;
-    const removed = appData.timerTags[cat][idx];
-    appData.timerTags[cat].splice(idx, 1);
-    if (selectedQuickTag === removed) {
-      selectedQuickTag = '';
-      document.getElementById('sessionNote').value = '';
-      document.getElementById('ringCatBadge').textContent = cat;
-    }
-    saveAndSync();
-    renderTimerQuickTags();
-  }
-
-  function selectCategory(btn) {
-    if (timerState.running) return alert('Đang chạy giờ, hãy lưu phiên trước khi đổi đầu việc!');
-    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    timerState.category = btn.dataset.cat;
-    timerState.energy = btn.dataset.energy;
-    selectedQuickTag = '';
-    document.getElementById('sessionNote').value = '';
-    document.getElementById('ringCatBadge').textContent = timerState.category;
-    persistTimers();
-    renderTimerQuickTags();
-  }
-
-  function toggleTimer() {
-    const btn = document.getElementById('startPauseBtn');
-    if (timerState.running) {
-      syncMainTimerClock();
-      clearInterval(timerState.intervalId);
-      timerState.baseElapsedSec = timerState.elapsedSec;
-      timerState.startedAt = null;
-      timerState.running = false;
-      btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC</span>`;
-      btn.classList.remove('running');
-    } else {
-     requestNotifyPermission();
-      timerState.baseElapsedSec = timerState.elapsedSec || 0;
-      timerState.startedAt = Date.now();
-      timerState.lastNotifiedStep = Math.floor(timerState.baseElapsedSec / 300);
-      timerState.running = true;
-      btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
-      btn.classList.add('running');
-      startMainTickLoop();
-    }
-    persistTimers();
-    updateLiveTimerNotification(false);
-  }
-
- function updateTimerDisplay() {
-  const sec = timerState.elapsedSec || 0;
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  const str = h > 0
-    ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-    : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  document.getElementById('timerDisplay').textContent = str;
-  document.title = timerState.running ? `(${str}) ${timerState.category}` : 'Lock In - Kỷ Luật & Hiệu Suất';
-}
-
- function finishSession() {
-  if (timerState.running && timerState.startedAt) {
-    const extra = Math.max(0, Math.floor((Date.now() - timerState.startedAt) / 1000));
-    timerState.elapsedSec = (timerState.baseElapsedSec || 0) + extra;
-  }
-  clearInterval(timerState.intervalId);
-  timerState.running = false;
-  timerState.baseElapsedSec = 0;
-  timerState.startedAt = null;
-
-  const btn = document.getElementById('startPauseBtn');
-  btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU</span>`;
-  btn.classList.remove('running');
-
-  const workedMinutes = Math.round((timerState.elapsedSec / 60) * 10) / 10;
-  if (workedMinutes >= 1) {
-    const bioKey = getBioDateKey();
-    const day = ensureDayRecord(bioKey);
-    const note = document.getElementById('sessionNote').value.trim();
-
-    day.sessions.unshift({
-      id: Date.now(),
-      category: timerState.category,
-      energy: timerState.energy,
-      minutes: workedMinutes,
-      note: note,
-      timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
-    });
-
-    selectDate(bioKey);
-    document.getElementById('sessionNote').value = '';
-    saveAndSync();
-  }
-
-  timerState.elapsedSec = 0;
-  persistTimers();
-  updateTimerDisplay();
-  renderAll();
-  updateLiveTimerNotification(false);
-}
-
-function resetTimerOnly() {
-  clearInterval(timerState.intervalId);
-  timerState.running = false;
-  timerState.baseElapsedSec = 0;
-  timerState.startedAt = null;
-  timerState.elapsedSec = 0;
-  const btn = document.getElementById('startPauseBtn');
-  btn.innerHTML = `${ICON_PLAY}<span>BẮT ĐẦU</span>`;
-  btn.classList.remove('running');
-  persistTimers();
-  updateTimerDisplay();
-  updateLiveTimerNotification(false);
-}
-  function addGoal() {
-    const input = document.getElementById('newGoalInput');
+  /* ==================== CORE & EXTRA GOALS (RULE OF 3) ==================== */
+  function addCoreGoal() {
+    const input = document.getElementById('newCoreInput');
     const text = input.value.trim();
     if (!text) return;
     const activeKey = selectedBioKey || getBioDateKey();
     const day = ensureDayRecord(activeKey);
-    if (day.goals.length >= 8) {
-      return alert('Tối đa 8 đầu việc cho một ngày để giữ danh sách gọn gàng!');
+    if (day.goals.length >= 3) {
+      return alert('Chỉ giữ tối đa 3 đầu việc cốt lõi mỗi ngày để tập trung đầu ra! Việc phụ bạn nhập ở danh sách bên dưới nhé.');
     }
     day.goals.push({ id: Date.now(), text, done: false });
     input.value = '';
@@ -1485,7 +973,7 @@ function resetTimerOnly() {
     renderAll();
   }
 
-  function toggleGoal(id) {
+  function toggleCoreGoal(id) {
     const activeKey = selectedBioKey || getBioDateKey();
     const day = ensureDayRecord(activeKey);
     const g = day.goals.find(x => x.id === id);
@@ -1494,384 +982,265 @@ function resetTimerOnly() {
     renderAll();
   }
 
-  function deleteGoal(id) {
+  function deleteCoreGoal(id) {
     const activeKey = selectedBioKey || getBioDateKey();
     const day = ensureDayRecord(activeKey);
     day.goals = day.goals.filter(x => x.id !== id);
     saveAndSync();
     renderAll();
   }
-function deleteSession(id) {
-    if (!confirm('Xóa phiên làm việc này? Tổng giờ & thống kê sẽ tự trừ lại.')) return;
+
+  function addExtraGoal() {
+    const input = document.getElementById('newExtraInput');
+    const text = input.value.trim();
+    if (!text) return;
     const activeKey = selectedBioKey || getBioDateKey();
     const day = ensureDayRecord(activeKey);
-    day.sessions = (day.sessions || []).filter(x => x.id !== id);
+    day.extraGoals.push({ id: Date.now(), text, done: false });
+    input.value = '';
     saveAndSync();
     renderAll();
   }
-  function calculateStreak() {
-    let streak = 0;
-    let checkKey = getBioDateKey();
-    const target = Number(appData.settings.streakTarget) || 90;
 
-    const todayRec = appData.days[checkKey];
-    const todayHigh = todayRec ? todayRec.sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0) : 0;
-    if (todayHigh >= target) streak++;
-
-    checkKey = shiftBioKey(checkKey, -1);
-    while (appData.days[checkKey]) {
-      const highMin = appData.days[checkKey].sessions.filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
-      if (highMin >= target) {
-        streak++;
-        checkKey = shiftBioKey(checkKey, -1);
-      } else {
-        break;
-      }
-    }
-    return streak;
+  function toggleExtraGoal(id) {
+    const activeKey = selectedBioKey || getBioDateKey();
+    const day = ensureDayRecord(activeKey);
+    const g = day.extraGoals.find(x => x.id === id);
+    if (g) g.done = !g.done;
+    saveAndSync();
+    renderAll();
   }
 
-const RANK_TIERS = [
-    { tier: 1,  name: 'BETA',        hours: 0,    cLight: '#cbd5e1', cMain: '#64748b' },
-    { tier: 2,  name: 'NEWBIE',      hours: 20,   cLight: '#e2e8f0', cMain: '#788496' },
-    { tier: 3,  name: 'BRONZE',      hours: 50,   cLight: '#e2e8f0', cMain: '#9c8259' },
-    { tier: 4,  name: 'SILVER',      hours: 100,  cLight: '#f8fafc', cMain: '#94a3b8' },
-    { tier: 5,  name: 'GOLD',        hours: 180,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 6,  name: 'DIAMOND',     hours: 280,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 7,  name: 'WARRIOR',     hours: 400,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 8,  name: 'ELITE',       hours: 550,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 9,  name: 'MASTER',      hours: 750,  cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 10, name: 'CONQUEROR',   hours: 1000, cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 11, name: 'SOVEREIGN',   hours: 1300, cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 12, name: 'LEGEND',      hours: 1650, cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 13, name: 'SUPREME',     hours: 2050, cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 14, name: 'OBSESSED',    hours: 2500, cLight: '#f8fafc', cMain: '#c8a96e' },
-    { tier: 15, name: 'WAR GOD',     hours: 3000, cLight: '#f8fafc', cMain: '#c8a96e' }
-  ];
-
-  function buildRankSVGString(t, isModal = false) {
-    const w = isModal ? 52 : 156;
-    const h = isModal ? 52 : 156;
-    // Bảng màu Tactical Stencil thống nhất (Trắng thép + Vàng cát quân sự)
-    const wht = t.tier <= 2 ? '#cbd5e1' : '#f1f5f9';
-    const tan = t.tier <= 2 ? '#64748b' : '#c8a96e';
-    const bg  = '#252932';
-    let icon = '';
-
-    switch (t.tier) {
-      case 1: // BETA: Khung nhắm thử nghiệm cắt 4 góc + Chữ Beta Stencil
-        icon = `
-          <polyline points="42,72 42,42 72,42" fill="none" stroke="${wht}" stroke-width="10"/>
-          <polyline points="128,42 158,42 158,72" fill="none" stroke="${wht}" stroke-width="10"/>
-          <polyline points="158,128 158,158 128,158" fill="none" stroke="${wht}" stroke-width="10"/>
-          <polyline points="72,158 42,158 42,128" fill="none" stroke="${wht}" stroke-width="10"/>
-          <rect x="64" y="64" width="72" height="72" fill="none" stroke="${tan}" stroke-width="4"/>
-          <text x="100" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="${wht}" font-family="sans-serif">β</text>
-        `;
-        break;
-
-      case 2: // NEWBIE: Mũi tên tiên phong xuyên khung khiên đơn
-        icon = `
-          <path d="M48,34 H152 V112 C152,146 100,174 100,174 C100,174 48,146 48,112 Z" fill="none" stroke="${tan}" stroke-width="9"/>
-          <polygon points="100,52 132,90 116,90 116,136 84,136 84,90 68,90" fill="${wht}"/>
-        `;
-        break;
-
-      case 3: // BRONZE: Đe rèn kỷ luật & Búa thép Stencil
-        icon = `
-          <path d="M44,30 H156 V112 C156,148 100,178 100,178 C100,178 44,148 44,112 Z" fill="none" stroke="${wht}" stroke-width="9"/>
-          <rect x="74" y="52" width="52" height="22" fill="${tan}"/>
-          <rect x="94" y="74" width="12" height="22" fill="${wht}"/>
-          <polygon points="60,100 144,100 128,118 72,118" fill="${wht}"/>
-          <polygon points="82,118 118,118 126,144 74,144" fill="${tan}"/>
-        `;
-        break;
-
-      case 4: // SILVER: Song đoản đao quân sự chém chéo
-        icon = `
-          <polygon points="100,24 162,60 150,138 100,178 50,138 38,60" fill="none" stroke="${tan}" stroke-width="8"/>
-          <g transform="rotate(42 100 100)">
-            <polygon points="100,16 110,42 108,120 92,120 90,42" fill="${wht}"/>
-            <rect x="76" y="120" width="48" height="8" fill="${tan}"/>
-            <rect x="93" y="128" width="14" height="36" fill="${wht}"/>
-          </g>
-          <g transform="rotate(-42 100 100)">
-            <polygon points="100,16 110,42 108,120 92,120 90,42" fill="${wht}" stroke="${bg}" stroke-width="4"/>
-            <rect x="76" y="120" width="48" height="8" fill="${tan}"/>
-            <rect x="93" y="128" width="14" height="36" fill="${wht}"/>
-          </g>
-        `;
-        break;
-
-      case 5: // GOLD: Ngôi sao Không Quân & Cánh gạt chiến thuật
-        icon = `
-          <polygon points="10,74 68,74 62,88 18,88" fill="${wht}"/>
-          <polygon points="22,96 66,96 60,110 30,110" fill="${tan}"/>
-          <polygon points="190,74 132,74 138,88 182,88" fill="${wht}"/>
-          <polygon points="178,96 134,96 140,110 170,110" fill="${tan}"/>
-          <polygon points="100,26 156,56 146,132 100,174 54,132 44,56" fill="${bg}" stroke="${wht}" stroke-width="8"/>
-          <polygon points="100,56 111,84 140,84 117,102 125,130 100,113 75,130 83,102 60,84 89,84" fill="${tan}"/>
-        `;
-        break;
-
-      case 6: // DIAMOND: Khối tinh thể Kim Cương cắt góc âm bản
-        icon = `
-          <polygon points="100,18 182,100 100,182 18,100" fill="none" stroke="${tan}" stroke-width="8" stroke-dasharray="90 26" stroke-dashoffset="45"/>
-          <polygon points="66,62 134,62 158,92 100,158 42,92" fill="${wht}"/>
-          <polygon points="66,62 134,62 118,92 82,92" fill="${tan}"/>
-          <line x1="42" y1="92" x2="158" y2="92" stroke="${bg}" stroke-width="5"/>
-          <polyline points="82,92 100,158 118,92" fill="none" stroke="${bg}" stroke-width="5"/>
-          <polyline points="66,62 82,92 100,62 118,92 134,62" fill="none" stroke="${bg}" stroke-width="4.5"/>
-        `;
-        break;
-
-      case 7: // WARRIOR: Mũ giáp Chiến Binh Spartan Stencil
-        icon = `
-          <path d="M74,46 C74,18 126,18 126,46 L120,58 H80 Z" fill="${tan}"/>
-          <path d="M54,64 H146 L142,138 L112,176 V124 H88 V176 L58,138 Z" fill="${wht}"/>
-          <polygon points="64,90 136,90 136,104 106,104 106,156 94,156 94,104 64,104" fill="${bg}"/>
-          <polygon points="68,74 96,82 96,86 68,80" fill="${tan}"/>
-          <polygon points="132,74 104,82 104,86 132,80" fill="${tan}"/>
-        `;
-        break;
-
-      case 8: // ELITE: Đầu Chim Cắt Săn Mồi trong vòng ngắm
-        icon = `
-          <circle cx="100" cy="100" r="70" fill="none" stroke="${tan}" stroke-width="10" stroke-dasharray="130 22" transform="rotate(-35 100 100)"/>
-          <path d="M54,134 L72,62 L126,54 L154,78 L124,84 L138,98 L104,102 L96,134 Z" fill="${wht}"/>
-          <polygon points="96,72 118,70 112,80 94,78" fill="${bg}"/>
-          <polygon points="62,116 90,110 88,120 58,126" fill="${tan}"/>
-        `;
-        break;
-
-      case 9: // MASTER: Đồng Hồ Cát Vĩnh Cửu (Làm chủ tuyệt đối thời gian)
-        icon = `
-          <polygon points="100,18 166,58 166,142 100,182 34,142 34,58" fill="none" stroke="${tan}" stroke-width="8"/>
-          <rect x="60" y="44" width="80" height="10" fill="${wht}"/>
-          <rect x="60" y="146" width="80" height="10" fill="${wht}"/>
-          <polygon points="66,54 134,54 104,100 134,146 66,146 96,100" fill="none" stroke="${wht}" stroke-width="8"/>
-          <polygon points="82,66 118,66 100,92" fill="${tan}"/>
-          <polygon points="100,108 122,138 78,138" fill="${wht}"/>
-        `;
-        break;
-
-      case 10: // CONQUEROR: Thanh Đại Kiếm cắm xuyên Vương Miện Vỡ
-        icon = `
-          <polygon points="14,84 64,72 60,86 20,98" fill="${tan}"/>
-          <polygon points="24,106 64,94 60,108 30,120" fill="${wht}"/>
-          <polygon points="186,84 136,72 140,86 180,98" fill="${tan}"/>
-          <polygon points="176,106 136,94 140,108 170,120" fill="${wht}"/>
-          <polygon points="54,138 50,92 72,110 88,88 92,138" fill="${tan}"/>
-          <polygon points="146,138 150,92 128,110 112,88 108,138" fill="${tan}"/>
-          <polygon points="100,12 110,44 107,164 100,190 93,164 90,44" fill="${wht}" stroke="${bg}" stroke-width="4"/>
-          <rect x="72" y="44" width="56" height="10" fill="${wht}"/>
-        `;
-        break;
-
-      case 11: // SOVEREIGN: Vương Miện Sắt 5 Đỉnh & Khiên Đế Vương
-        icon = `
-          <polygon points="48,74 44,32 70,56 86,28 100,52 114,28 130,56 156,32 152,74" fill="${tan}"/>
-          <polygon points="100,14 108,32 100,44 92,32" fill="${wht}"/>
-          <path d="M50,82 H150 V126 C150,158 100,184 100,184 C100,184 50,158 50,126 Z" fill="none" stroke="${wht}" stroke-width="9"/>
-          <polygon points="100,96 124,122 100,156 76,122" fill="${tan}"/>
-          <polygon points="100,110 110,122 100,138 90,122" fill="${wht}"/>
-        `;
-        break;
-
-      case 12: // LEGEND: Đại Bàng / Phượng Hoàng Tung Cánh Stencil
-        icon = `
-          <polygon points="88,76 8,36 22,64 82,92" fill="${wht}"/>
-          <polygon points="82,98 18,70 32,96 80,114" fill="${tan}"/>
-          <polygon points="80,120 34,104 48,126 84,136" fill="${wht}"/>
-          <polygon points="112,76 192,36 178,64 118,92" fill="${wht}"/>
-          <polygon points="118,98 182,70 168,96 120,114" fill="${tan}"/>
-          <polygon points="120,120 166,104 152,126 116,136" fill="${wht}"/>
-          <polygon points="100,24 114,52 106,62 112,138 100,182 88,138 94,62 86,52" fill="${wht}"/>
-          <polygon points="100,136 126,164 100,186 74,164" fill="${tan}"/>
-        `;
-        break;
-
-      case 13: // SUPREME: Thánh Ấn Mặt Trời & Đôi Cánh Tối Thượng
-        icon = `
-          <polygon points="62,68 6,24 18,76 62,92" fill="${wht}"/>
-          <polygon points="58,96 14,88 32,128 66,124" fill="${tan}"/>
-          <polygon points="138,68 194,24 182,76 138,92" fill="${wht}"/>
-          <polygon points="142,96 186,88 168,128 134,124" fill="${tan}"/>
-          <polygon points="100,26 112,74 154,54 126,92 174,104 126,116 154,154 112,134 100,182 88,134 46,154 74,116 26,104 74,92 46,54 88,74" fill="${wht}"/>
-          <circle cx="100" cy="104" r="22" fill="${bg}" stroke="${tan}" stroke-width="6"/>
-          <circle cx="100" cy="104" r="9" fill="${wht}"/>
-        `;
-        break;
-
-      case 14: // OBSESSED: Ngọn Lửa Bất Diệt Khóa Trong Vòng Gai Sắt
-        icon = `
-          <circle cx="100" cy="104" r="66" fill="none" stroke="${tan}" stroke-width="10" stroke-dasharray="26 10"/>
-          <polygon points="100,14 110,34 90,34" fill="${wht}"/>
-          <polygon points="100,194 110,174 90,174" fill="${wht}"/>
-          <polygon points="14,104 34,94 34,114" fill="${wht}"/>
-          <polygon points="186,104 166,94 166,114" fill="${wht}"/>
-          <path d="M100,44 C128,76 142,102 136,128 C132,148 116,158 100,158 C84,158 68,148 64,128 C58,104 70,84 84,72 C82,88 90,96 96,96 C88,76 92,58 100,44 Z" fill="${wht}"/>
-          <path d="M100,92 C112,108 116,122 112,136 C108,146 104,150 100,150 C96,150 92,146 88,136 C84,122 88,108 100,92 Z" fill="${bg}"/>
-        `;
-        break;
-
-      case 15: // WAR GOD: Ấn Ký Chiến Thần (Mũ Giáp Sừng + Thần Kiếm + Đôi Cánh)
-        icon = `
-          <polygon points="56,64 4,20 18,76 58,92" fill="${wht}"/>
-          <polygon points="54,96 12,88 30,132 64,128" fill="${tan}"/>
-          <polygon points="144,64 196,20 182,76 142,92" fill="${wht}"/>
-          <polygon points="146,96 188,88 170,132 136,128" fill="${tan}"/>
-          <polygon points="100,8 109,38 107,172 100,196 93,172 91,38" fill="${tan}"/>
-          <path d="M62,74 C44,54 44,28 64,16 C58,34 64,48 78,56 Z" fill="${wht}"/>
-          <path d="M138,74 C156,54 156,28 136,16 C142,34 136,48 122,56 Z" fill="${wht}"/>
-          <path d="M64,66 H136 L132,134 L112,166 V122 H88 V166 L68,134 Z" fill="${wht}" stroke="${bg}" stroke-width="4"/>
-          <polygon points="70,92 130,92 130,104 105,104 105,148 95,148 95,104 70,104" fill="${bg}"/>
-          <polygon points="74,80 96,88 74,88" fill="${tan}"/>
-          <polygon points="126,80 104,88 126,88" fill="${tan}"/>
-        `;
-        break;
-    }
-
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${w}" height="${h}" style="width:${w}px; height:${h}px; display:block; margin:0 auto; overflow:visible;">
-      ${icon}
-    </svg>`;
-  }
-  function renderSVGIntoElement(containerEl, svgString) {
-    if (!containerEl) return;
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(svgString, 'image/svg+xml');
-    const svgNode = doc.documentElement;
-    containerEl.innerHTML = '';
-    containerEl.appendChild(document.importNode(svgNode, true));
-  }
-function getProductiveMinutesOnDay(bioKey) {
-    const rec = appData.days[bioKey];
-    if (!rec || !rec.sessions) return 0;
-    return rec.sessions
-      .filter(s => s.energy === 'high')
-      .reduce((sum, s) => sum + s.minutes, 0);
+  function deleteExtraGoal(id) {
+    const activeKey = selectedBioKey || getBioDateKey();
+    const day = ensureDayRecord(activeKey);
+    day.extraGoals = day.extraGoals.filter(x => x.id !== id);
+    saveAndSync();
+    renderAll();
   }
 
-function evaluateSeasonalRank(todayKey) {
-    const currentYear = todayKey.slice(0, 4);
-    const currentMonth = todayKey.slice(0, 7);
-    const targetMin = Number(appData.settings.streakTarget) || 90;
+  /* ==================== TIME-BLOCKING (TAB KHUNG GIỜ) ==================== */
+  function selectTbDow(dowKey) {
+    selectedTbDow = dowKey;
+    renderScheduleTab();
+  }
 
-    if (!appData.rankMeta || appData.rankMeta.year !== currentYear) {
-      appData.rankMeta = {
-        year: currentYear,
-        tier: 1,
-        peakTier: 1,
-        penaltyTiers: 0,
-        lastCheckedMonth: currentMonth
-      };
-    }
+  function addTimeBlock() {
+    ensureTimeBlocks();
+    const start = document.getElementById('tbStartInput').value || '08:00';
+    const end = document.getElementById('tbEndInput').value || '09:00';
+    const cat = document.getElementById('tbCatInput').value || 'study';
+    const titleInput = document.getElementById('tbTitleInput');
+    const title = titleInput.value.trim();
+    if (!title) return alert('Hãy nhập nội dung khung giờ!');
 
-    const meta = appData.rankMeta;
-    if (typeof meta.penaltyTiers !== 'number') meta.penaltyTiers = 0;
-
-    // Qua tháng mới: kiểm tra tháng trước nếu < 21 ngày đạt thì cộng dồn 1 bậc phạt (tuột 1 bậc)
-    if (meta.lastCheckedMonth && meta.lastCheckedMonth !== currentMonth && meta.lastCheckedMonth.startsWith(currentYear)) {
-      const prevMonthPrefix = meta.lastCheckedMonth;
-      let hitDaysInPrevMonth = 0;
-      Object.keys(appData.days).filter(k => k.startsWith(prevMonthPrefix)).forEach(k => {
-        const hMin = (appData.days[k].sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
-        if (hMin >= targetMin) hitDaysInPrevMonth++;
-      });
-
-      if (hitDaysInPrevMonth < 21 && meta.tier > 1) {
-        meta.penaltyTiers++;
-      }
-      meta.lastCheckedMonth = currentMonth;
-    }
-
-    // Tính tổng giờ tích lũy trong năm hiện tại (chỉ dựa vào giờ, không phụ thuộc chuỗi)
-    let seasonTotalMin = 0;
-    Object.keys(appData.days).filter(k => k.startsWith(currentYear)).forEach(k => {
-      seasonTotalMin += getProductiveMinutesOnDay(k);
+    appData.timeBlocks[selectedTbDow].push({
+      id: Date.now(),
+      start,
+      end,
+      cat,
+      title
     });
-    const seasonTotalHours = seasonTotalMin / 60;
-
-    // Xác định bậc đạt được theo tổng giờ tích lũy
-    let earnedTier = 1;
-    for (let i = 0; i < RANK_TIERS.length; i++) {
-      if (seasonTotalHours >= RANK_TIERS[i].hours) {
-        earnedTier = RANK_TIERS[i].tier;
-      } else {
-        break;
-      }
-    }
-
-    // Hạng thực tế sau khi trừ số bậc bị phạt do tháng không đủ 21 ngày (tối thiểu là 1)
-    meta.tier = Math.max(1, earnedTier - meta.penaltyTiers);
-    if (meta.tier > (meta.peakTier || 1)) meta.peakTier = meta.tier;
-
-    // Đếm số ngày đạt chỉ tiêu trong tháng hiện tại (tự động về 0 khi sang tháng mới)
-    let currentMonthHitDays = 0;
-    Object.keys(appData.days).filter(k => k.startsWith(currentMonth)).forEach(k => {
-      const hMin = (appData.days[k].sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
-      if (hMin >= targetMin) currentMonthHitDays++;
-    });
-
-    const curObj = RANK_TIERS[meta.tier - 1];
-    const nextObj = meta.tier < RANK_TIERS.length ? RANK_TIERS[meta.tier] : null;
-
-    return {
-      currentYear,
-      curObj,
-      nextObj,
-      seasonTotalHours,
-      currentMonthHitDays,
-      peakObj: RANK_TIERS[(meta.peakTier || meta.tier) - 1]
-    };
+    appData.timeBlocks[selectedTbDow].sort((a, b) => a.start.localeCompare(b.start));
+    titleInput.value = '';
+    saveAndSync();
+    renderAll();
   }
 
-  function openRankModal() {
-    const todayKey = getBioDateKey();
-    const info = evaluateSeasonalRank(todayKey);
-    const curTier = info.curObj.tier;
-    const listEl = document.getElementById('rankModalList');
+  function deleteTimeBlock(id) {
+    ensureTimeBlocks();
+    appData.timeBlocks[selectedTbDow] = appData.timeBlocks[selectedTbDow].filter(x => x.id !== id);
+    saveAndSync();
+    renderAll();
+  }
 
-    listEl.innerHTML = RANK_TIERS.map(t => {
-      const isCur = t.tier === curTier;
-      const isLocked = t.tier > curTier;
-      const condText = t.tier === 1
-        ? 'Bậc khởi đầu mặc định'
-        : `Tích lũy đủ ${t.hours.toLocaleString('vi-VN')} giờ`;
+  function copyTimeBlocksToWeekdays() {
+    ensureTimeBlocks();
+    const source = appData.timeBlocks[selectedTbDow] || [];
+    ['1', '2', '3', '4', '5'].forEach(k => {
+      if (k !== selectedTbDow) {
+        appData.timeBlocks[k] = source.map((b, i) => ({ ...b, id: Date.now() + Number(k) * 100 + i }));
+      }
+    });
+    saveAndSync();
+    renderAll();
+    alert('Đã áp dụng khung giờ này cho toàn bộ Thứ 2 – Thứ 6!');
+  }
+
+  function copyTimeBlocksToAllWeek() {
+    ensureTimeBlocks();
+    const source = appData.timeBlocks[selectedTbDow] || [];
+    DOW_LIST.forEach(d => {
+      if (d.key !== selectedTbDow) {
+        appData.timeBlocks[d.key] = source.map((b, i) => ({ ...b, id: Date.now() + Number(d.key) * 100 + i }));
+      }
+    });
+    saveAndSync();
+    renderAll();
+    alert('Đã áp dụng khung giờ này cho cả tuần (T2 – CN)!');
+  }
+
+  function renderScheduleTab() {
+    const barEl = document.getElementById('tbWeekBar');
+    if (!barEl) return;
+    ensureTimeBlocks();
+
+    barEl.innerHTML = DOW_LIST.map(d => {
+      const cnt = (appData.timeBlocks[d.key] || []).length;
+      const isAct = d.key === selectedTbDow;
       return `
-        <div class="rank-row ${isCur ? 'current' : ''} ${isLocked ? 'locked' : ''}">
-          <div class="rank-row-svg" data-tier="${t.tier}"></div>
-          <div style="flex:1;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="color:${t.cLight}; font-size:0.88rem; letter-spacing:0.6px;">${t.tier}. ${t.name}</strong>
-              <span style="font-size:0.68rem; font-weight:800; color:${isCur ? 'var(--fire-bright)' : 'var(--muted)'};">
-                ${isCur ? 'HIỆN TẠI' : (isLocked ? 'CHƯA MỞ' : 'ĐÃ ĐẠT')}
-              </span>
-            </div>
-            <div style="font-size:0.74rem; color:var(--text-dim); margin-top:2px;">${condText}</div>
-          </div>
+        <div class="wo-dow-btn ${isAct ? 'active' : ''} ${cnt > 0 ? 'has-plan' : ''}" onclick="selectTbDow('${d.key}')">
+          <span class="dow-lbl">${d.label}</span>
+          <span class="dow-tag">${cnt > 0 ? cnt + ' khung' : 'Trống'}</span>
         </div>
       `;
     }).join('');
 
-    listEl.querySelectorAll('.rank-row-svg').forEach(box => {
-      const tierNum = Number(box.dataset.tier);
-      const tObj = RANK_TIERS[tierNum - 1];
-      renderSVGIntoElement(box, buildRankSVGString(tObj, true));
+    const listEl = document.getElementById('tbListContainer');
+    const blocks = appData.timeBlocks[selectedTbDow] || [];
+    const dowLabel = DOW_LIST.find(d => d.key === selectedTbDow)?.label || '';
+
+    if (blocks.length === 0) {
+      listEl.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">${dowLabel} chưa có khung giờ cố định nào. Thêm ở phía trên để định hình lịch sinh hoạt!</div>`;
+    } else {
+      listEl.innerHTML = blocks.map(b => `
+        <div class="tb-row cat-${b.cat}">
+          <div style="display:flex; align-items:center; gap:10px; flex:1;">
+            <span class="tb-time">${b.start} - ${b.end}</span>
+            <div class="tb-title">${b.title}</div>
+          </div>
+          <button class="filter-chip" style="padding:5px 8px;" onclick="deleteTimeBlock(${b.id})">${ICON_X}</button>
+        </div>
+      `).join('');
+    }
+  }
+
+  /* ==================== MILESTONES (TAB MỤC TIÊU) ==================== */
+  function addMilestone() {
+    ensureMilestones();
+    const input = document.getElementById('newMilestoneTitle');
+    const title = input.value.trim();
+    if (!title) return;
+    appData.milestones.unshift({
+      id: Date.now(),
+      title,
+      steps: []
+    });
+    input.value = '';
+    saveAndSync();
+    renderMilestonesAndStats();
+  }
+
+  function deleteMilestone(msId) {
+    if (!confirm('Xóa mục tiêu lớn này?')) return;
+    appData.milestones = appData.milestones.filter(m => m.id !== msId);
+    saveAndSync();
+    renderMilestonesAndStats();
+  }
+
+  function addMilestoneStep(msId) {
+    const inp = document.getElementById(`msStepInput_${msId}`);
+    if (!inp) return;
+    const text = inp.value.trim();
+    if (!text) return;
+    const ms = appData.milestones.find(m => m.id === msId);
+    if (ms) {
+      ms.steps.push({ id: Date.now(), text, done: false });
+      inp.value = '';
+      saveAndSync();
+      renderMilestonesAndStats();
+    }
+  }
+
+  function toggleMilestoneStep(msId, stepId) {
+    const ms = appData.milestones.find(m => m.id === msId);
+    const st = ms?.steps.find(s => s.id === stepId);
+    if (st) {
+      st.done = !st.done;
+      saveAndSync();
+      renderMilestonesAndStats();
+    }
+  }
+
+  function deleteMilestoneStep(msId, stepId) {
+    const ms = appData.milestones.find(m => m.id === msId);
+    if (ms) {
+      ms.steps = ms.steps.filter(s => s.id !== stepId);
+      saveAndSync();
+      renderMilestonesAndStats();
+    }
+  }
+
+  function renderMilestonesAndStats() {
+    const todayKey = getBioDateKey();
+    const monthPrefix = todayKey.slice(0, 7);
+    const [y, m] = todayKey.split('-').map(Number);
+    const daysInMonth = new Date(y, m, 0).getDate();
+
+    let monthHitDays = 0;
+    let monthWoCount = 0;
+
+    Object.keys(appData.days || {}).forEach(k => {
+      if (k.startsWith(monthPrefix) && isDayHitStandard(k)) {
+        monthHitDays++;
+      }
     });
 
-    document.getElementById('rankModalBackdrop').classList.add('open');
-  }
-  function closeRankModal() {
-    document.getElementById('rankModalBackdrop').classList.remove('open');
+    (appData.workoutV2?.history || []).forEach(h => {
+      if ((h.dateKey && h.dateKey.startsWith(monthPrefix)) || h.header.includes(`/${String(m).padStart(2, '0')}/${y}`)) {
+        monthWoCount++;
+      }
+    });
+
+    const streakEl = document.getElementById('statStreakDays');
+    if (streakEl) {
+      streakEl.textContent = `${calculateCoreStreak()} ngày`;
+      document.getElementById('statMonthHit').textContent = `${monthHitDays}/${daysInMonth}`;
+      document.getElementById('statMonthWo').textContent = `${monthWoCount} buổi`;
+    }
+
+    const container = document.getElementById('milestonesContainer');
+    if (!container) return;
+    ensureMilestones();
+
+    container.innerHTML = appData.milestones.map(ms => {
+      const total = ms.steps.length;
+      const doneCnt = ms.steps.filter(s => s.done).length;
+      const pct = total > 0 ? Math.round((doneCnt / total) * 100) : 0;
+
+      return `
+        <div class="ms-card">
+          <div class="ms-header">
+            <div class="ms-title">${ms.title}</div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="ms-pct">${doneCnt}/${total} (${pct}%)</span>
+              <button class="filter-chip" style="padding:4px 7px;" onclick="deleteMilestone(${ms.id})" title="Xóa mục tiêu">${ICON_X}</button>
+            </div>
+          </div>
+          <div class="ms-track">
+            <div class="ms-fill" style="width:${pct}%;"></div>
+          </div>
+          <div class="ms-steps">
+            ${ms.steps.map(st => `
+              <div class="ms-step ${st.done ? 'done' : ''}">
+                <div class="ms-step-left" onclick="toggleMilestoneStep(${ms.id}, ${st.id})">
+                  <div class="ms-box">${st.done ? ICON_CHECK : ''}</div>
+                  <span>${st.text}</span>
+                </div>
+                <button style="background:none; border:none; color:var(--muted); cursor:pointer; padding:2px;" onclick="deleteMilestoneStep(${ms.id}, ${st.id})">${ICON_X}</button>
+              </div>
+            `).join('')}
+          </div>
+          <div style="display:flex; gap:6px; margin-top:10px;">
+            <input type="text" class="forge-input" style="margin-bottom:0; padding:7px 10px; font-size:0.78rem;" id="msStepInput_${ms.id}" placeholder="Thêm chặng nhỏ tiếp theo..." onkeypress="if(event.key==='Enter') addMilestoneStep(${ms.id})"/>
+            <button class="filter-chip active" style="border-radius:10px; padding:0 12px;" onclick="addMilestoneStep(${ms.id})">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
-  function formatMinToHr(min) {
-    const h = Math.floor(min / 60);
-    const m = Math.round(min % 60);
-    return `${h}h ${String(m).padStart(2, '0')}p`;
-  }
-
+  /* ==================== CALENDAR & HOME RENDER ==================== */
   function renderMonthCalendar(todayKey) {
     const [tY, tM] = todayKey.split('-').map(Number);
     if (viewYear === null || viewMonth === null) {
@@ -1880,8 +1249,8 @@ function evaluateSeasonalRank(todayKey) {
     }
 
     document.getElementById('calMonthLabel').textContent = `Tháng ${viewMonth + 1} / ${viewYear}`;
-    const isViewingTodayMonthAndDay = (selectedBioKey === todayKey && viewYear === tY && viewMonth === tM - 1);
-    document.getElementById('backTodayBtn').style.display = isViewingTodayMonthAndDay ? 'none' : 'inline-flex';
+    const isViewingToday = (selectedBioKey === todayKey && viewYear === tY && viewMonth === tM - 1);
+    document.getElementById('backTodayBtn').style.display = isViewingToday ? 'none' : 'inline-flex';
 
     const firstDayJS = new Date(viewYear, viewMonth, 1).getDay();
     const startOffset = (firstDayJS + 6) % 7;
@@ -1913,12 +1282,13 @@ function evaluateSeasonalRank(todayKey) {
 
       const key = formatKey(cellYear, cellMonth, cellDay);
       const rec = appData.days[key];
-      const hasItem = rec && ((rec.goals && rec.goals.length > 0) || (rec.sessions && rec.sessions.filter(s => s.energy !== 'leisure').length > 0));
+      const hasItem = rec && ((rec.goals && rec.goals.length > 0) || (rec.extraGoals && rec.extraGoals.length > 0));
+      const hitStd = isDayHitStandard(key);
       const isSelected = key === selectedBioKey;
       const isRealToday = key === todayKey;
 
       html += `
-        <div class="m-cell ${isOtherMonth ? 'other-month' : ''} ${isSelected ? 'selected' : ''} ${isRealToday ? 'is-today' : ''} ${hasItem ? 'has-item' : ''}" onclick="selectDate('${key}')">
+        <div class="m-cell ${isOtherMonth ? 'other-month' : ''} ${isSelected ? 'selected' : ''} ${isRealToday ? 'is-today' : ''} ${hitStd ? 'hit-standard' : (hasItem ? 'has-item' : '')}" onclick="selectDate('${key}')">
           <span class="m-num">${cellDay}</span>
           <span class="m-dot"></span>
         </div>
@@ -1928,57 +1298,6 @@ function evaluateSeasonalRank(todayKey) {
     document.getElementById('monthGrid').innerHTML = html;
   }
 
-let currentStatRange = 'today';
-
-  function setStatRange(range) {
-    currentStatRange = range;
-    document.getElementById('statRangeToday')?.classList.toggle('active', range === 'today');
-    document.getElementById('statRangeMonth')?.classList.toggle('active', range === 'month');
-    document.getElementById('statRangeYear')?.classList.toggle('active', range === 'year');
-    renderTimeStats(getBioDateKey());
-  }
-
-  function renderTimeStats(todayKey) {
-    if (!document.getElementById('statStudySkill')) return;
-
-    const prefix = currentStatRange === 'today'
-      ? todayKey
-      : (currentStatRange === 'month' ? todayKey.slice(0, 7) : todayKey.slice(0, 4));
-
-    let studySkillMin = 0;
-    let workoutMin = 0;
-    let workMin = 0;
-
-    Object.entries(appData.days || {}).forEach(([dayKey, rec]) => {
-      if (!dayKey.startsWith(prefix)) return;
-      (rec.sessions || []).forEach(s => {
-        if (s.category === 'Tập luyện') {
-          workoutMin += s.minutes;
-        } else if (s.energy === 'high') {
-          studySkillMin += s.minutes;
-        } else if (s.category === 'Làm việc' || s.category === 'Sổ sách & Vận hành') {
-          workMin += s.minutes;
-        }
-      });
-    });
-
-    document.getElementById('statStudySkill').textContent = formatMinToHr(studySkillMin);
-    document.getElementById('statWorkout').textContent = formatMinToHr(workoutMin);
-    document.getElementById('statWork').textContent = formatMinToHr(workMin);
-
-    const total = studySkillMin + workoutMin + workMin;
-    const pStudy = total > 0 ? Math.round((studySkillMin / total) * 100) : 0;
-    const pWorkout = total > 0 ? Math.round((workoutMin / total) * 100) : 0;
-    const pWork = total > 0 ? Math.max(0, 100 - pStudy - pWorkout) : 0;
-
-    document.getElementById('barStudyPct').style.width = `${pStudy}%`;
-    document.getElementById('barWorkoutPct').style.width = `${pWorkout}%`;
-    document.getElementById('barWorkPct').style.width = `${pWork}%`;
-
-    document.getElementById('lblStudyPct').textContent = `Học & Kỹ năng: ${pStudy}%`;
-    document.getElementById('lblWorkoutPct').textContent = `Tập luyện: ${pWorkout}%`;
-    document.getElementById('lblWorkPct').textContent = `Làm việc: ${pWork}%`;
-  }
   function renderAll() {
     const todayKey = getBioDateKey();
     if (!selectedBioKey) selectedBioKey = todayKey;
@@ -1988,258 +1307,121 @@ let currentStatRange = 'today';
 
     const viewDay = ensureDayRecord(selectedBioKey);
     const todayRec = ensureDayRecord(todayKey);
-    const target = Number(appData.settings.streakTarget) || 90;
-
     const [selY, selM, selD] = selectedBioKey.split('-');
-    const formattedViewDate = `${selD}/${selM}/${selY}`;
 
-    document.getElementById('bioDateLabel').textContent = isToday
-      ? `Hôm nay (${formattedViewDate})`
-      : `Ngày đang xem: ${formattedViewDate}`;
+    // Header badge: tiến độ 3 việc cốt lõi hôm nay
+    const todayCoreDone = todayRec.goals.filter(g => g.done).length;
+    const todayCoreTotal = todayRec.goals.length;
+    document.getElementById('headerCoreBadge').textContent = `${todayCoreDone}/${todayCoreTotal || 3} việc`;
 
-    document.getElementById('goalSectionTitle').textContent = isToday
-      ? 'Việc cần làm hôm nay'
-      : `Kế hoạch ngày ${selD}/${selM}`;
-   document.getElementById('logSectionTitle').textContent = isToday
-      ? 'Nhật ký làm việc hôm nay'
-      : `Nhật ký ngày ${selD}/${selM}`;
+    // Core Goals (Rule of 3)
+    document.getElementById('coreSectionTitle').textContent = isToday
+      ? '3 Đầu việc bắt buộc hôm nay'
+      : `Đầu việc cốt lõi (${selD}/${selM})`;
+    const coreDone = viewDay.goals.filter(g => g.done).length;
+    document.getElementById('coreCountBadge').textContent = `${coreDone} / ${viewDay.goals.length} Xong`;
 
-    const realTodayTotalMin = (todayRec.sessions || []).filter(s => s.energy !== 'leisure').reduce((a, b) => a + b.minutes, 0);
-    document.getElementById('headerTotalTime').textContent = formatMinToHr(realTodayTotalMin);
-
-    const highMin = (viewDay.sessions || []).filter(s => s.energy === 'high').reduce((a, b) => a + b.minutes, 0);
-    document.getElementById('todayHighLabel').textContent = `${Math.round(highMin)}p`;
-    document.getElementById('targetGoalLabel').textContent = `${target}p`;
-    document.getElementById('todayProgressBar').style.width = `${Math.min(100, Math.round((highMin / target) * 100))}%`;
-
-    document.getElementById('goalCount').textContent = `${viewDay.goals.filter(g => g.done).length} / ${viewDay.goals.length} Xong`;
-    document.getElementById('goalList').innerHTML = viewDay.goals.length === 0
-      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có việc cần làm hay lịch hẹn nào cho ngày ${selD}/${selM}.</div>`
+    document.getElementById('coreGoalList').innerHTML = viewDay.goals.length === 0
+      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa chốt đầu việc cốt lõi cho ngày ${selD}/${selM}. Nhập tối đa 3 việc quan trọng nhất ở trên!</div>`
       : viewDay.goals.map(g => `
         <div class="goal-item ${g.done ? 'done' : ''}">
-          <div class="goal-left" onclick="toggleGoal(${g.id})">
+          <div class="goal-left" onclick="toggleCoreGoal(${g.id})">
             <div class="goal-ring">${g.done ? ICON_CHECK : ''}</div>
-            <span class="goal-text" style="font-weight:700; font-size:0.9rem;">${g.text}</span>
+            <span class="goal-text" style="font-weight:800; font-size:0.9rem;">${g.text}</span>
           </div>
-          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteGoal(${g.id})" aria-label="Xóa việc">${ICON_X}</button>
+          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteCoreGoal(${g.id})" aria-label="Xóa việc">${ICON_X}</button>
         </div>
       `).join('');
 
- const workSessions = (viewDay.sessions || []).filter(s => s.energy !== 'leisure');
-    document.getElementById('sessionLogs').innerHTML = workSessions.length === 0
-      ? `<div style="font-size:0.8rem; color:var(--muted); text-align:center;">Chưa có phiên nào được ghi nhận trong ngày này.</div>`
-      : workSessions.map(s => `
-        <div class="log-row">
-          <div style="flex:1;">
-            <strong>${s.category}</strong> <span style="color:var(--muted); font-size:0.74rem;">• ${s.timestamp}</span>
-            ${s.note ? `<div style="color:var(--text-dim); font-size:0.78rem;">${s.note}</div>` : ''}
+    // Khung giờ & Lịch tập tự động theo Thứ của ngày đang xem
+    const dowKey = getDowFromBioKey(selectedBioKey);
+    const dowObj = DOW_LIST.find(d => d.key === dowKey);
+    document.getElementById('todayScheduleTitle').textContent = `Khung giờ & Lịch tập (${dowObj ? dowObj.label : ''})`;
+
+    ensureWorkoutData();
+    const woGroups = appData.workoutV2.days[dowKey] || [];
+    const woBannerEl = document.getElementById('todayWorkoutBanner');
+    if (woGroups.length > 0) {
+      const muscleText = woGroups.map(g => `${g.muscle} (${g.exercises.length} bài)`).join(' • ');
+      woBannerEl.innerHTML = `
+        <div class="tb-row cat-workout" style="margin-bottom:0; cursor:pointer;" onclick="selectedWoDow='${dowKey}'; switchTab('workout', document.querySelectorAll('.nav-btn')[2])">
+          <div>
+            <div style="font-size:0.68rem; font-weight:800; color:#6ee7b7; text-transform:uppercase;">Lịch tập ${dowObj.label}</div>
+            <div class="tb-title">${muscleText}</div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-weight:900; color:var(--fire-bright);">+${s.minutes}p</span>
-            <button class="filter-chip" style="padding:5px 7px;" onclick="deleteSession(${s.id})" title="Xóa phiên này">${ICON_X}</button>
-          </div>
+          <span class="filter-chip" style="border-color:var(--green); color:#6ee7b7; font-size:0.7rem;">Mở giáo án →</span>
         </div>
-      `).join('');
-
-    const streak = calculateStreak();
-    const rankInfo = evaluateSeasonalRank(todayKey);
-    document.getElementById('rankSeasonYear').textContent = rankInfo.currentYear;
-
-    // Vẽ huy hiệu SVG bằng DOMParser trực tiếp để hiển thị sắc nét 100%
-const t = rankInfo.curObj;
-    const emblemBox = document.getElementById('rankEmblemBox');
-    if (emblemBox) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(buildRankSVGString(t, false), 'image/svg+xml');
-      emblemBox.innerHTML = '';
-      emblemBox.appendChild(document.importNode(doc.documentElement, true));
-    }
-    document.getElementById('rankTierPill').textContent = `BẬC ${rankInfo.curObj.tier} / 15 • BẤM HUY HIỆU ĐỂ XEM LỘ TRÌNH`;
-    const rankNameEl = document.getElementById('rankName');
-    rankNameEl.textContent = rankInfo.curObj.name;
-    rankNameEl.style.color = rankInfo.curObj.cLight;
-    document.getElementById('streakText').textContent = `Chuỗi hiện tại: ${streak} ngày • Tháng này: ${rankInfo.currentMonthHitDays}/21 ngày đạt`;
-
-  if (rankInfo.nextObj) {
-      const prevHours = rankInfo.curObj.hours;
-      const targetHours = rankInfo.nextObj.hours;
-      const span = Math.max(1, targetHours - prevHours);
-      const pct = Math.min(100, Math.max(0, Math.round(((rankInfo.seasonTotalHours - prevHours) / span) * 100)));
-      document.getElementById('nextRankLabel').textContent = `Mục tiêu lên ${rankInfo.nextObj.name}`;
-      document.getElementById('nextRankNumbers').textContent = `${rankInfo.seasonTotalHours.toFixed(1)}h / ${targetHours}h`;
-      document.getElementById('nextRankBar').style.width = `${pct}%`;
+      `;
     } else {
-      document.getElementById('nextRankLabel').textContent = 'ĐÃ CHẠM ĐỈNH CHIẾN THẦN MÙA GIẢI';
-      document.getElementById('nextRankNumbers').textContent = `${rankInfo.seasonTotalHours.toFixed(1)}h • MAX`;
-      document.getElementById('nextRankBar').style.width = '100%';
+      woBannerEl.innerHTML = `
+        <div style="font-size:0.76rem; color:var(--muted); padding:6px 10px; background:var(--surface-2); border-radius:10px;">
+          ${dowObj ? dowObj.label : 'Hôm nay'}: Ngày nghỉ tập tạ / Phục hồi
+        </div>
+      `;
     }
 
-    const remainSafeDays = Math.max(0, 21 - rankInfo.currentMonthHitDays);
-    document.getElementById('monthSafeStatus').textContent = remainSafeDays === 0
-      ? 'Đã đủ 21 ngày giữ hạng tháng này'
-      : `Cần thêm ${remainSafeDays} ngày đạt để giữ hạng`;
-    document.getElementById('peakRankNote').textContent = `Đỉnh năm: ${rankInfo.peakObj.name}`;
+    ensureTimeBlocks();
+    const dayBlocks = appData.timeBlocks[dowKey] || [];
+    const schedListEl = document.getElementById('todayScheduleList');
+    schedListEl.innerHTML = dayBlocks.length === 0
+      ? `<div style="font-size:0.78rem; color:var(--muted); text-align:center; padding-top:4px;">Chưa thiết lập khung giờ cố định cho ${dowObj ? dowObj.label : 'ngày này'}.</div>`
+      : dayBlocks.map(b => `
+        <div class="tb-row cat-${b.cat}" style="margin-bottom:6px; padding:9px 10px;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <span class="tb-time">${b.start} - ${b.end}</span>
+            <span class="tb-title" style="font-size:0.83rem;">${b.title}</span>
+          </div>
+        </div>
+      `).join('');
 
-   renderTimeStats(todayKey);
+    // Extra Goals (Việc phát sinh / Đơn hàng)
+    document.getElementById('extraCountBadge').textContent = `${viewDay.extraGoals.filter(g => g.done).length}/${viewDay.extraGoals.length} xong`;
+    document.getElementById('extraGoalList').innerHTML = viewDay.extraGoals.length === 0
+      ? `<div style="font-size:0.78rem; color:var(--muted); text-align:center; padding:8px;">Không có việc phát sinh thêm.</div>`
+      : viewDay.extraGoals.map(g => `
+        <div class="goal-item extra-item ${g.done ? 'done' : ''}">
+          <div class="goal-left" onclick="toggleExtraGoal(${g.id})">
+            <div class="goal-ring">${g.done ? ICON_CHECK : ''}</div>
+            <span class="goal-text" style="font-weight:600; font-size:0.86rem;">${g.text}</span>
+          </div>
+          <button class="filter-chip" style="padding:5px 7px;" onclick="deleteExtraGoal(${g.id})">${ICON_X}</button>
+        </div>
+      `).join('');
+
+    renderScheduleTab();
     renderWorkoutTab();
-    renderTimerQuickTags();
+    renderMilestonesAndStats();
   }
 
-  function loadSettingsUI() {
-    const s = appData.settings;
-    document.getElementById('cfgResetHour').value = s.resetHour;
-    document.getElementById('cfgStreakTarget').value = s.streakTarget;
-    document.getElementById('cfgFirebaseUrl').value = s.firebaseUrl || '';
-    document.getElementById('cfgUserKey').value = s.userKey || 'ngthien52';
-  }
-
-  function saveSettings() {
-    appData.settings.resetHour = Number(document.getElementById('cfgResetHour').value);
-    appData.settings.streakTarget = Number(document.getElementById('cfgStreakTarget').value);
-    saveAndSync();
-    renderAll();
-    alert('Đã lưu cài đặt thành công!');
-  }
-
-  function saveFirebaseConfig() {
-    let url = document.getElementById('cfgFirebaseUrl').value.trim();
-    if (url.endsWith('/')) url = url.slice(0, -1);
-    appData.settings.firebaseUrl = url;
-    appData.settings.userKey = document.getElementById('cfgUserKey').value.trim() || 'ngthien52';
-    saveAndSync();
-  }
-
-  function saveLocal() {
-    appData.lastUpdated = Date.now();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-  }
-
-  async function saveAndSync() {
-    saveLocal();
-    const url = appData.settings.firebaseUrl;
-    const key = appData.settings.userKey || 'ngthien52';
-    if (!url) return;
-
-    const dot = document.getElementById('syncDot');
-    try {
-      const res = await fetch(`${url}/discipline_tracker/${key}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(appData)
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      dot.className = 'sync-dot ok';
-    } catch (e) {
-      dot.className = 'sync-dot err';
-    }
-  }
-
-  async function pullFromFirebase() {
-    const url = appData.settings.firebaseUrl;
-    const key = appData.settings.userKey || 'ngthien52';
-    if (!url) return;
-
-    const dot = document.getElementById('syncDot');
-    try {
-      const res = await fetch(`${url}/discipline_tracker/${key}.json`);
-      const remote = await res.json();
-      if (remote && remote.days) {
-        appData = remote;
-        saveLocal();
-        loadSettingsUI();
-        renderAll();
-        dot.className = 'sync-dot ok';
-      } else {
-        saveAndSync();
-      }
-    } catch (e) {
-      dot.className = 'sync-dot err';
-    }
-  }
-
-  function exportCSV() {
-    let csv = '\uFEFFNgay_Sinh_Hoc,Danh_Muc,Nhom_Nang_Luong,So_Phut,Gio_Ghi_Nhan,Ghi_Chu\n';
-    Object.entries(appData.days).sort().reverse().forEach(([dayKey, d]) => {
-      (d.sessions || []).filter(s => s.energy !== 'leisure').forEach(s => {
-        csv += `${dayKey},"${s.category}",${s.energy},${s.minutes},${s.timestamp},"${(s.note || '').replace(/"/g, '""')}"\n`;
-      });
-    });
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `LockIn_BaoCao_${getBioDateKey()}.csv`;
-    a.click();
-  }
-
-  function backupJSON() {
-    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `LockIn_Backup_${getBioDateKey()}.json`;
-    a.click();
-  }
-
-  function restoreJSON(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      try {
-        const parsed = JSON.parse(ev.target.result);
-        if (parsed.days && parsed.settings) {
-          appData = parsed;
-          saveAndSync();
-          loadSettingsUI();
-          renderAll();
-          alert('Khôi phục dữ liệu thành công!');
-        }
-      } catch (err) {
-        alert('File backup không hợp lệ!');
-      }
-    };
-    reader.readAsText(file);
-  }
-
-const DOW_LIST = [
-    { key: '1', label: 'T2' },
-    { key: '2', label: 'T3' },
-    { key: '3', label: 'T4' },
-    { key: '4', label: 'T5' },
-    { key: '5', label: 'T6' },
-    { key: '6', label: 'T7' },
-    { key: '0', label: 'CN' }
-  ];
-
-  let selectedWoDow = String(new Date().getDay());
-
+  /* ==================== WORKOUT TAB & TIMER ==================== */
   let woTimerState = {
+    baseElapsedSec: 0,
+    startedAt: null,
     elapsedSec: 0,
     running: false,
     intervalId: null
   };
+
+  function persistWoTimer() {
+    localStorage.setItem(WO_TIMER_PERSIST_KEY, JSON.stringify({
+      baseElapsedSec: woTimerState.baseElapsedSec || 0,
+      startedAt: woTimerState.startedAt || null,
+      running: woTimerState.running
+    }));
+  }
 
   function syncWoTimerClock() {
     const extra = (woTimerState.running && woTimerState.startedAt)
       ? Math.max(0, Math.floor((Date.now() - woTimerState.startedAt) / 1000))
       : 0;
     woTimerState.elapsedSec = (woTimerState.baseElapsedSec || 0) + extra;
-
-    if (woTimerState.running) {
-      const step1 = Math.floor(woTimerState.elapsedSec / 60);
-      if (step1 !== woTimerState.lastMinuteNotified) {
-        woTimerState.lastMinuteNotified = step1;
-        const isFiveMin = step1 > 0 && (step1 % 5 === 0);
-        updateLiveTimerNotification(isFiveMin);
-      }
-    }
-
     updateWoTimerUI();
   }
 
   function updateWoTimerUI() {
     const disp = document.getElementById('woTimerDisplay');
     if (!disp) return;
-    const sec = woTimerState.elapsedSec;
+    const sec = woTimerState.elapsedSec || 0;
     const h = Math.floor(sec / 3600);
     const m = Math.floor((sec % 3600) / 60);
     const s = sec % 60;
@@ -2266,16 +1448,13 @@ const DOW_LIST = [
       woTimerState.startedAt = null;
       woTimerState.running = false;
     } else {
-      requestNotifyPermission();
       woTimerState.baseElapsedSec = woTimerState.elapsedSec || 0;
       woTimerState.startedAt = Date.now();
-      woTimerState.lastNotifiedStep = Math.floor(woTimerState.baseElapsedSec / 300);
       woTimerState.running = true;
       woTimerState.intervalId = setInterval(syncWoTimerClock, 500);
     }
-    persistTimers();
+    persistWoTimer();
     updateWoTimerUI();
-    updateLiveTimerNotification(false);
   }
 
   function saveWoTimerSession() {
@@ -2290,7 +1469,7 @@ const DOW_LIST = [
       woTimerState.baseElapsedSec = 0;
       woTimerState.startedAt = null;
       woTimerState.elapsedSec = 0;
-      persistTimers();
+      persistWoTimer();
       updateWoTimerUI();
       return alert('Thời gian tập cần tối thiểu 1 phút để lưu!');
     }
@@ -2305,7 +1484,6 @@ const DOW_LIST = [
     day.sessions.unshift({
       id: Date.now(),
       category: 'Tập luyện',
-      energy: 'high',
       minutes: workedMinutes,
       note: planName,
       timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
@@ -2314,10 +1492,9 @@ const DOW_LIST = [
     woTimerState.baseElapsedSec = 0;
     woTimerState.startedAt = null;
     woTimerState.elapsedSec = 0;
-    persistTimers();
+    persistWoTimer();
     saveAndSync();
-    renderAll();
-    updateLiveTimerNotification(false);
+    updateWoTimerUI();
     alert(`Đã lưu ${workedMinutes} phút tập luyện (${planName})!`);
   }
 
@@ -2380,9 +1557,7 @@ const DOW_LIST = [
     const groups = appData.workoutV2.days[selectedWoDow];
     if (!groups) return;
     groups[gIdx].exercises.splice(eIdx, 1);
-    if (groups[gIdx].exercises.length === 0) {
-      groups.splice(gIdx, 1);
-    }
+    if (groups[gIdx].exercises.length === 0) groups.splice(gIdx, 1);
     saveAndSync();
     renderWorkoutTab();
   }
@@ -2415,16 +1590,10 @@ const DOW_LIST = [
 
           if (wNow) ex.prevW = wNow;
           if (finalReps) ex.prevReps = finalReps;
-          ex.curW = '';
-          ex.s1 = '';
-          ex.s2 = '';
-          ex.s3 = '';
-          ex.s4 = '';
+          ex.curW = ''; ex.s1 = ''; ex.s2 = ''; ex.s3 = ''; ex.s4 = '';
         }
       });
-      if (snapExs.length > 0) {
-        snapshot.push({ muscle: g.muscle, exercises: snapExs });
-      }
+      if (snapExs.length > 0) snapshot.push({ muscle: g.muscle, exercises: snapExs });
     });
 
     if (lines.length === 0) {
@@ -2446,7 +1615,7 @@ const DOW_LIST = [
     });
 
     saveAndSync();
-    renderWorkoutTab();
+    renderAll();
     alert('Đã chốt buổi tập! Kỷ lục mới đã cập nhật & lưu vào lịch sử dài hạn.');
   }
 
@@ -2454,7 +1623,7 @@ const DOW_LIST = [
     ensureWorkoutData();
     appData.workoutV2.history = appData.workoutV2.history.filter(h => h.id !== id);
     saveAndSync();
-    renderWorkoutTab();
+    renderAll();
   }
 
   let expandedHistoryId = null;
@@ -2471,10 +1640,7 @@ const DOW_LIST = [
     if (!exSelect || !box) return;
 
     const chosenEx = exSelect.value;
-    if (!chosenEx) {
-      box.style.display = 'none';
-      return;
-    }
+    if (!chosenEx) { box.style.display = 'none'; return; }
 
     const records = [];
     const histAsc = [...(appData.workoutV2?.history || [])].reverse();
@@ -2484,30 +1650,17 @@ const DOW_LIST = [
         h.items.filter(it => it.name.toLowerCase() === chosenEx.toLowerCase()).forEach(it => {
           records.push({ date: dLabel, weight: it.weight, reps: it.reps });
         });
-      } else if (Array.isArray(h.lines)) {
-        h.lines.forEach(ln => {
-          if (ln.toLowerCase().startsWith(chosenEx.toLowerCase() + ':')) {
-            const m = ln.match(/:\s*([^\s(]+)?\s*\(([^)]+)\)/);
-            const wParsed = m && m[1] && m[1] !== '-' ? m[1].replace(/kg$/i, '') : '';
-            const rParsed = m && m[2] ? m[2] : '';
-            records.push({ date: dLabel, weight: wParsed, reps: rParsed });
-          }
-        });
       }
     });
 
-    if (records.length === 0) {
-      box.style.display = 'none';
-      return;
-    }
+    if (records.length === 0) { box.style.display = 'none'; return; }
 
     currentCompareRecords = records;
     box.style.display = 'block';
 
     const first = records[0];
     document.getElementById('woFirstDate').textContent = first.date;
-    document.getElementById('woFirstPerf').textContent =
-      `${first.weight ? first.weight + 'kg' : '-'} • ${first.reps || '-'}`;
+    document.getElementById('woFirstPerf').textContent = `${first.weight ? first.weight + 'kg' : '-'} • ${first.reps || '-'}`;
 
     const targetSel = document.getElementById('woCompareTargetSelect');
     targetSel.innerHTML = records.map((r, idx) =>
@@ -2523,8 +1676,7 @@ const DOW_LIST = [
     const idx = Number(document.getElementById('woCompareTargetSelect').value) || 0;
     const target = currentCompareRecords[idx];
 
-    document.getElementById('woTargetPerf').textContent =
-      `${target.weight ? target.weight + 'kg' : '-'} • ${target.reps || '-'}`;
+    document.getElementById('woTargetPerf').textContent = `${target.weight ? target.weight + 'kg' : '-'} • ${target.reps || '-'}`;
 
     const w1 = parseFloat(first.weight);
     const w2 = parseFloat(target.weight);
@@ -2691,7 +1843,107 @@ const DOW_LIST = [
         `;
       }).join('');
   }
-  
+
+  /* ==================== SETTINGS & FIREBASE SYNC ==================== */
+  function loadSettingsUI() {
+    const s = appData.settings;
+    document.getElementById('cfgResetHour').value = s.resetHour ?? 5;
+    document.getElementById('cfgFirebaseUrl').value = s.firebaseUrl || '';
+    document.getElementById('cfgUserKey').value = s.userKey || 'ngthien52';
+  }
+
+  function saveSettings() {
+    appData.settings.resetHour = Number(document.getElementById('cfgResetHour').value);
+    saveAndSync();
+    renderAll();
+    alert('Đã lưu cài đặt thành công!');
+  }
+
+  function saveFirebaseConfig() {
+    let url = document.getElementById('cfgFirebaseUrl').value.trim();
+    if (url.endsWith('/')) url = url.slice(0, -1);
+    appData.settings.firebaseUrl = url;
+    appData.settings.userKey = document.getElementById('cfgUserKey').value.trim() || 'ngthien52';
+    saveAndSync();
+  }
+
+  function saveLocal() {
+    appData.lastUpdated = Date.now();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }
+
+  async function saveAndSync() {
+    saveLocal();
+    const url = appData.settings.firebaseUrl;
+    const key = appData.settings.userKey || 'ngthien52';
+    if (!url) return;
+
+    const dot = document.getElementById('syncDot');
+    try {
+      const res = await fetch(`${url}/discipline_tracker/${key}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(appData)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      dot.className = 'sync-dot ok';
+    } catch (e) {
+      dot.className = 'sync-dot err';
+    }
+  }
+
+  async function pullFromFirebase() {
+    const url = appData.settings.firebaseUrl;
+    const key = appData.settings.userKey || 'ngthien52';
+    if (!url) return;
+
+    const dot = document.getElementById('syncDot');
+    try {
+      const res = await fetch(`${url}/discipline_tracker/${key}.json`);
+      const remote = await res.json();
+      if (remote && remote.days) {
+        appData = { ...appData, ...remote, settings: { ...appData.settings, ...(remote.settings || {}) } };
+        saveLocal();
+        loadSettingsUI();
+        renderAll();
+        dot.className = 'sync-dot ok';
+      } else {
+        saveAndSync();
+      }
+    } catch (e) {
+      dot.className = 'sync-dot err';
+    }
+  }
+
+  function backupJSON() {
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `LockIn_Backup_${getBioDateKey()}.json`;
+    a.click();
+  }
+
+  function restoreJSON(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed.days && parsed.settings) {
+          appData = { ...appData, ...parsed };
+          saveAndSync();
+          loadSettingsUI();
+          renderAll();
+          alert('Khôi phục dữ liệu thành công!');
+        }
+      } catch (err) {
+        alert('File backup không hợp lệ!');
+      }
+    };
+    reader.readAsText(file);
+  }
+
   function switchTab(tabName, btn) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -2699,63 +1951,30 @@ const DOW_LIST = [
     if (btn) btn.classList.add('active');
     renderAll();
   }
-function restoreActiveTimers() {
+
+  function restoreActiveWoTimer() {
     try {
-      const raw = localStorage.getItem(TIMER_PERSIST_KEY);
+      const raw = localStorage.getItem(WO_TIMER_PERSIST_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw);
-
-      if (saved.main) {
-        const m = saved.main;
-        timerState.category = m.category || 'Học tập';
-        timerState.energy = m.energy || 'high';
-        timerState.baseElapsedSec = m.baseElapsedSec || 0;
-        timerState.startedAt = m.startedAt || null;
-        timerState.running = !!m.running;
-        selectedQuickTag = m.quickTag || '';
-
-        document.querySelectorAll('.cat-pill').forEach(b => {
-          b.classList.toggle('active', b.dataset.cat === timerState.category);
-        });
-        if (document.getElementById('sessionNote')) {
-          document.getElementById('sessionNote').value = m.note || '';
-        }
-        document.getElementById('ringCatBadge').textContent = selectedQuickTag
-          ? `${timerState.category} • ${selectedQuickTag}`
-          : timerState.category;
-
-        const btn = document.getElementById('startPauseBtn');
-        if (timerState.running) {
-          btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
-          btn.classList.add('running');
-          syncMainTimerClock();
-          startMainTickLoop();
-        } else if (timerState.baseElapsedSec > 0) {
-          btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC</span>`;
-          syncMainTimerClock();
-        }
-      }
-
-      if (saved.wo) {
-        woTimerState.baseElapsedSec = saved.wo.baseElapsedSec || 0;
-        woTimerState.startedAt = saved.wo.startedAt || null;
-        woTimerState.running = !!saved.wo.running;
-        if (woTimerState.running) {
-          syncWoTimerClock();
-          woTimerState.intervalId = setInterval(syncWoTimerClock, 500);
-        } else if (woTimerState.baseElapsedSec > 0) {
-          syncWoTimerClock();
-        }
+      woTimerState.baseElapsedSec = saved.baseElapsedSec || 0;
+      woTimerState.startedAt = saved.startedAt || null;
+      woTimerState.running = !!saved.running;
+      if (woTimerState.running) {
+        syncWoTimerClock();
+        woTimerState.intervalId = setInterval(syncWoTimerClock, 500);
+      } else if (woTimerState.baseElapsedSec > 0) {
+        syncWoTimerClock();
       }
     } catch (e) {}
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      if (timerState.running) syncMainTimerClock();
-      if (woTimerState.running) syncWoTimerClock();
+    if (!document.hidden && woTimerState.running) {
+      syncWoTimerClock();
     }
   });
+
   (function init() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -2771,8 +1990,7 @@ function restoreActiveTimers() {
     viewMonth = tM - 1;
 
     loadSettingsUI();
-    updateTimerDisplay();
-    restoreActiveTimers();
+    restoreActiveWoTimer();
     renderAll();
     if (appData.settings.firebaseUrl) {
       pullFromFirebase();
