@@ -941,7 +941,15 @@
         <span>LƯU CÀI ĐẶT</span>
       </button>
     </div>
-
+<div class="forge-card">
+      <div class="card-heading" style="color:var(--fire-bright);">
+        <span>Kiểm tra thông báo nhắc giờ</span>
+      </div>
+      <button class="filter-chip active" style="width:100%; padding:12px; border-radius:14px;" onclick="testNotifyFiveSec()">
+        Test thông báo sau 5 giây (Tắt màn hình thử)
+      </button>
+      <div id="notifyDebugStatus" style="font-size:0.74rem; color:var(--muted); margin-top:8px; text-align:center;"></div>
+    </div>
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
         <svg class="ico" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
@@ -1157,6 +1165,28 @@ async function sendFiveMinReminder(elapsedSec, label) {
       }
       new Notification(title, options);
     } catch (e) {}
+  }
+  async function testNotifyFiveSec() {
+    const statusEl = document.getElementById('notifyDebugStatus');
+    if (!('Notification' in window)) {
+      if (statusEl) statusEl.textContent = 'Lỗi: Trình duyệt không hỗ trợ Notification.';
+      return;
+    }
+
+    const perm = await Notification.requestPermission();
+    const reg = ('serviceWorker' in navigator) ? await navigator.serviceWorker.getRegistration() : null;
+
+    if (statusEl) {
+      statusEl.textContent = `Quyền: ${perm} | Service Worker: ${reg ? 'Đã bật' : 'Chưa có'} — Đợi 5 giây...`;
+    }
+
+    if (perm !== 'granted') {
+      return alert('Bạn chưa cấp quyền Thông báo! Hãy vào Cài đặt trang web -> Thông báo -> Cho phép.');
+    }
+
+    setTimeout(() => {
+      sendFiveMinReminder(300, 'Test thông báo 5 giây');
+    }, 5000);
   }
  const TIMER_PERSIST_KEY = 'lockin_active_timers_v1';
 
