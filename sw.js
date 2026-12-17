@@ -1,5 +1,6 @@
 const CACHE_NAME = 'focus-os-auto-update';
 const ASSETS = ['./', './index.html', './manifest.json'];
+const timerChannel = new BroadcastChannel('lockin_timer_actions');
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -17,7 +18,6 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
-// Chiến lược Network-First: Luôn ưu tiên tải bản mới nhất khi có mạng, mất mạng mới dùng cache
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   if (event.request.url.includes('firebaseio.com') || event.request.url.includes('firebasedatabase.app')) return;
@@ -32,7 +32,20 @@ self.addEventListener('fetch', event => {
       .catch(() => caches.match(event.request))
   );
 });
+
+// Xử lý khi bấm nút "Tạm dừng / Tiếp tục" hoặc "Lưu & Kết thúc" ngay trên thanh thông báo
 self.addEventListener('notificationclick', event => {
+  const action = event.action;
+
+  if (action === 'toggle_pause' || action === 'finish_save') {
+    timerChannel.postMessage({ action });
+    if (action === 'finish_save') {
+      event.notification.close();
+    }
+    return;
+  }
+
+  // Bấm vào thân thông báo thì mở lại giao diện app
   event.notification.close();
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
