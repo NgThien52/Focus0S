@@ -1127,7 +1127,29 @@ function ensureDayRecord(bioKey) {
       osc.stop(ctx.currentTime + 0.75);
     } catch (e) {}
   }
+function requestNotifyPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().catch(() => {});
+    }
+  }
 
+  function sendFiveMinReminder(elapsedSec, label) {
+    const mins = Math.floor(elapsedSec / 60);
+    const title = `Lock In • Đã chạy ${mins} phút`;
+    const body = `Đang đếm: ${label}. Vẫn đang làm hay đã xong việc?`;
+
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification(title, {
+          body,
+          icon: './logo.png',
+          tag: 'lockin-timer-reminder',
+          renotify: true,
+          vibrate: [200, 100, 200]
+        });
+      } catch (e) {}
+    }
+  }
  const TIMER_PERSIST_KEY = 'lockin_active_timers_v1';
 
   function persistTimers() {
@@ -1165,6 +1187,15 @@ function ensureDayRecord(bioKey) {
         playChime();
         finishSession(true);
         return;
+      }
+    }
+    // Nhắc mỗi 5 phút (300 giây)
+    if (timerState.running) {
+      const step5 = Math.floor(timerState.elapsedSec / 300);
+      if (step5 > 0 && step5 !== timerState.lastNotifiedStep) {
+        timerState.lastNotifiedStep = step5;
+        const lbl = selectedQuickTag ? `${timerState.category} (${selectedQuickTag})` : timerState.category;
+        sendFiveMinReminder(timerState.elapsedSec, lbl);
       }
     }
     updateTimerDisplay();
@@ -1324,8 +1355,10 @@ function ensureDayRecord(bioKey) {
       btn.innerHTML = `${ICON_PLAY}<span>TIẾP TỤC</span>`;
       btn.classList.remove('running');
     } else {
+     requestNotifyPermission();
       timerState.baseElapsedSec = timerState.elapsedSec || 0;
       timerState.startedAt = Date.now();
+      timerState.lastNotifiedStep = Math.floor(timerState.baseElapsedSec / 300);
       timerState.running = true;
       btn.innerHTML = `${ICON_PAUSE}<span>TẠM DỪNG</span>`;
       btn.classList.add('running');
@@ -2166,6 +2199,15 @@ const DOW_LIST = [
       ? Math.max(0, Math.floor((Date.now() - woTimerState.startedAt) / 1000))
       : 0;
     woTimerState.elapsedSec = (woTimerState.baseElapsedSec || 0) + extra;
+
+    if (woTimerState.running) {
+      const step5 = Math.floor(woTimerState.elapsedSec / 300);
+      if (step5 > 0 && step5 !== woTimerState.lastNotifiedStep) {
+        woTimerState.lastNotifiedStep = step5;
+        sendFiveMinReminder(woTimerState.elapsedSec, 'Tập luyện');
+      }
+    }
+
     updateWoTimerUI();
   }
 
@@ -2199,8 +2241,10 @@ const DOW_LIST = [
       woTimerState.startedAt = null;
       woTimerState.running = false;
     } else {
+      requestNotifyPermission();
       woTimerState.baseElapsedSec = woTimerState.elapsedSec || 0;
       woTimerState.startedAt = Date.now();
+      woTimerState.lastNotifiedStep = Math.floor(woTimerState.baseElapsedSec / 300);
       woTimerState.running = true;
       woTimerState.intervalId = setInterval(syncWoTimerClock, 500);
     }
