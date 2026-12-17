@@ -1141,29 +1141,75 @@ function requestNotifyPermission() {
     }
   }
 
-async function sendFiveMinReminder(elapsedSec, label) {
-    const mins = Math.floor(elapsedSec / 60);
-    const title = `Lock In • Đã chạy ${mins} phút`;
-    const options = {
-      body: `Đang đếm: ${label}. Vẫn đang làm hay đã xong việc?`,
-      icon: './logo.png',
-      badge: './logo.png',
-      tag: 'lockin-timer-reminder',
-      renotify: true,
-      vibrate: [250, 100, 250]
-    };
+const timerActionChannel = ('BroadcastChannel' in window)
+    ? new BroadcastChannel('lockin_timer_actions')
+    : null;
 
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-
-    try {
-      if ('serviceWorker' in navigator) {
-        const reg = await navigator.serviceWorker.getRegistration();
-        if (reg && reg.showNotification) {
-          await reg.showNotification(title, options);
-          return;
+  if (timerActionChannel) {
+    timerActionChannel.onmessage = (e) => {
+      const act = e.data?.action;
+      if (act === 'toggle_pause') {
+        if (timerState.running || (timerState.baseElapsedSec || 0) > 0) {
+          toggleTimer();
+        } else if (woTimerState.running || (woTimerState.baseElapsedSec || 0) > 0) {
+          toggleWoTimer();
+        }
+      } else if (act === 'finish_save') {
+        if (timerState.running || (timerState.baseElapsedSec || 0) > 0) {
+          finishSession(false);
+        } else if (woTimerState.running || (woTimerState.baseElapsedSec || 0) > 0) {
+          saveWoTimerSession();
         }
       }
-      new Notification(title, options);
+    };
+  }
+
+  async function updateLiveTimerNotification(isAlertMilestone = false) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    if (!('serviceWorker' in navigator)) return;
+
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg || !reg.showNotification) return;
+
+    const isMainActive = timerState.running || (timerState.baseElapsedSec || 0) > 0;
+    const isWoActive = woTimerState.running || (woTimerState.baseElapsedSec || 0) > 0;
+
+    // Nếu cả 2 đồng hồ đều đã dừng hẳn và reset về 0 thì đóng thông báo
+    if (!isMainActive && !isWoActive) {
+      const oldNotes = await reg.getNotifications({ tag: 'lockin-live-timer' });
+      oldNotes.forEach(n => n.close());
+      return;
+    }
+
+    const activeObj = isMainActive ? timerState : woTimerState;
+    const mins = Math.floor((activeObj.elapsedSec || 0) / 60);
+    const label = isMainActive
+      ? (selectedQuickTag ? `${timerState.category} • ${selectedQuickTag}` : timerState.category)
+      : 'Tập luyện';
+
+    const statusPrefix = activeObj.running ? 'Đang chạy' : 'Đang tạm dừng';
+    const title = isMainActive && timerState.mode === 'pomodoro'
+      ? `${statusPrefix}: ${mins}p / ${timerState.presetMinutes}p (${label})`
+      : `${statusPrefix}: ${mins} phút (${label})`;
+
+    try {
+      await reg.showNotification(title, {
+        body: isAlertMilestone
+          ? `Đã trôi qua ${mins} phút. Bấm nút bên dưới để tạm dừng hoặc lưu phiên!`
+          : 'Vuốt xuống để xem phút hiện tại hoặc điều khiển nhanh.',
+        icon: './logo.png',
+        badge: './logo.png',
+        tag: 'lockin-live-timer',
+        ongoing: true,
+        requireInteraction: true,
+        silent: !isAlertMilestone,
+        renotify: isAlertMilestone,
+        vibrate: isAlertMilestone ? [250, 100, 250] : undefined,
+        actions: [
+          { action: 'toggle_pause', title: activeObj.running ? '⏸ Tạm dừng' : '▶ Tiếp tục' },
+          { action: 'finish_save', title: '💾 Lưu & Kết thúc' }
+        ]
+      });
     } catch (e) {}
   }
  async function testNotifyFiveSec() {
@@ -1195,7 +1241,7 @@ async function sendFiveMinReminder(elapsedSec, label) {
     }
 
     setTimeout(() => {
-      sendFiveMinReminder(300, 'Test thông báo 5 giây');
+     updateLiveTimerNotification(true);
     }, 5000);
   }
  const TIMER_PERSIST_KEY = 'lockin_active_timers_v1';
@@ -1239,11 +1285,11 @@ async function sendFiveMinReminder(elapsedSec, label) {
     }
     // Nhắc mỗi 5 phút (300 giây)
     if (timerState.running) {
-      const step5 = Math.floor(timerState.elapsedSec / 300);
-      if (step5 > 0 && step5 !== timerState.lastNotifiedStep) {
-        timerState.lastNotifiedStep = step5;
-        const lbl = selectedQuickTag ? `${timerState.category} (${selectedQuickTag})` : timerState.category;
-        sendFiveMinReminder(timerState.elapsedSec, lbl);
+      const step1 = Math.floor(timerState.elapsedSec / 60);
+      if (step1 !== timerState.lastMinuteNotified) {
+        timerState.lastMinuteNotified = step1;
+        const isFiveMin = step1 > 0 && (step1 % 5 === 0);
+        updateLiveTimerNotification(isFiveMin);
       }
     }
     updateTimerDisplay();
@@ -1413,6 +1459,7 @@ async function sendFiveMinReminder(elapsedSec, label) {
       startMainTickLoop();
     }
     persistTimers();
+    updateLiveTimerNotification(false);
   }
 
   function updateTimerDisplay() {
@@ -1479,6 +1526,7 @@ async function sendFiveMinReminder(elapsedSec, label) {
     persistTimers();
     updateTimerDisplay();
     renderAll();
+    updateLiveTimerNotification(false);
   }
 
   function resetTimerOnly() {
@@ -1493,6 +1541,7 @@ async function sendFiveMinReminder(elapsedSec, label) {
     btn.classList.remove('running');
     persistTimers();
     updateTimerDisplay();
+    updateLiveTimerNotification(false);
   }
   function addGoal() {
     const input = document.getElementById('newGoalInput');
@@ -2249,10 +2298,11 @@ const DOW_LIST = [
     woTimerState.elapsedSec = (woTimerState.baseElapsedSec || 0) + extra;
 
     if (woTimerState.running) {
-      const step5 = Math.floor(woTimerState.elapsedSec / 300);
-      if (step5 > 0 && step5 !== woTimerState.lastNotifiedStep) {
-        woTimerState.lastNotifiedStep = step5;
-        sendFiveMinReminder(woTimerState.elapsedSec, 'Tập luyện');
+      const step1 = Math.floor(woTimerState.elapsedSec / 60);
+      if (step1 !== woTimerState.lastMinuteNotified) {
+        woTimerState.lastMinuteNotified = step1;
+        const isFiveMin = step1 > 0 && (step1 % 5 === 0);
+        updateLiveTimerNotification(isFiveMin);
       }
     }
 
