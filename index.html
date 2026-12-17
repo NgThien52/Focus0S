@@ -698,18 +698,12 @@
     </div>
 
     <div class="forge-card" style="text-align:center;">
-      <div class="ring-wrap">
-        <svg viewBox="0 0 220 220">
-          <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
-          <circle class="ring-prog" id="ringProgress" cx="110" cy="110" r="100"></circle>
-        </svg>
-        <div class="ring-center">
-          <div class="ring-sub">THỜI GIAN ĐÃ CHẠY</div>
-          <div class="ring-time" id="timerDisplay">00:00</div>
-          <div class="ring-tag" id="ringCatBadge">Học tập</div>
-        </div>
+     <div style="padding: 14px 0 18px;">
+        <div class="ring-sub" style="margin-bottom:4px;">THỜI GIAN ĐÃ CHẠY</div>
+        <div id="timerDisplay" style="font-size:3.35rem; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:1.5px; line-height:1.1; color:var(--text);">00:00</div>
+        <div class="ring-tag" id="ringCatBadge" style="margin-top:8px;">Học tập</div>
       </div>
-
+   
       <input type="text" class="forge-input" id="sessionNote" placeholder="Chi tiết nội dung (tự điền khi bấm thẻ ở trên)..."/>
 
    <button class="btn-primary-cta" id="startPauseBtn" onclick="toggleTimer()">
@@ -1420,10 +1414,6 @@ const timerActionChannel = ('BroadcastChannel' in window)
     : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   document.getElementById('timerDisplay').textContent = str;
   document.title = timerState.running ? `(${str}) ${timerState.category}` : 'Lock In - Kỷ Luật & Hiệu Suất';
-
-  const ring = document.getElementById('ringProgress');
-  const cycle = (sec % 3600) / 3600;
-  ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - cycle);
 }
 
  function finishSession() {
