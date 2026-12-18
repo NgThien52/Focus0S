@@ -1,5 +1,5 @@
 const CACHE_NAME = 'focus-os-auto-update';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const ASSETS = ['./', './index.html', './manifest.json', './quotes.js'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
