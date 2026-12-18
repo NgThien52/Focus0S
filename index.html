@@ -23,6 +23,7 @@
       --fire-glow: rgba(255, 107, 0, 0.28);
       --fire-dim: rgba(255, 107, 0, 0.18);
       --green: #10b981;
+      --amber: #f59e0b;
       --red: #ef4444;
       --radius-lg: 20px;
       --radius-md: 14px;
@@ -211,7 +212,7 @@
       opacity: 1;
     }
     .m-cell.selected .m-num { color: #000000; font-weight: 900; }
-   .m-cell.selected.has-item .m-dot,
+    .m-cell.selected.has-item .m-dot,
     .m-cell.selected.hit-standard .m-dot { background: #000000; }
 
     .filter-chip {
@@ -267,19 +268,39 @@
     }
     .goal-item.done .goal-ring { background: var(--green); border-color: var(--green); color: #000; }
 
-    /* Milestones */
+    /* Milestones & Deadline Badges */
     .ms-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-lg); padding: 14px; margin-bottom: 12px;
     }
     .ms-header {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
       margin-bottom: 8px;
     }
     .ms-title { font-size: 0.94rem; font-weight: 900; color: var(--text); }
+    .ms-deadline-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 4px; font-size: 0.69rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 99px; cursor: pointer;
+      background: var(--surface-2); color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+    .ms-deadline-pill.warn {
+      background: rgba(245, 158, 11, 0.16); color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .ms-deadline-pill.urgent {
+      background: rgba(239, 68, 68, 0.18); color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+    .ms-deadline-pill.done-all {
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
     .ms-pct {
       font-size: 0.74rem; font-weight: 900; color: var(--fire-bright);
       background: var(--fire-dim); padding: 3px 9px; border-radius: 99px;
+      white-space: nowrap;
     }
     .ms-track {
       height: 7px; background: var(--surface-3); border-radius: 99px;
@@ -417,7 +438,7 @@
       padding: 7px 2px; border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border); text-align: center;
     }
-    .wo-sheet-table th:first-child { text-align: left; padding-left: 10px; width: 36%; }
+    .wo-sheet-table th:first-child { text-align: left; padding-left: 10px; width: 38%; }
     .wo-sheet-table th:last-child { border-right: none; width: 26px; }
     .wo-sheet-table td {
       border-bottom: 1px solid var(--border);
@@ -433,8 +454,21 @@
     .wo-ex-title { font-weight: 700; color: var(--text); font-size: 0.78rem; line-height: 1.25; }
     .wo-prev-badge {
       display: inline-block; margin-top: 3px;
-      font-size: 0.67rem; font-weight: 700; color: #6ee7b7;
+      font-size: 0.65rem; font-weight: 700; color: #6ee7b7;
       background: rgba(16, 185, 129, 0.12);
+      padding: 1px 6px; border-radius: 5px;
+    }
+    .wo-target-badge {
+      display: inline-block; margin-top: 3px;
+      font-size: 0.65rem; font-weight: 800; color: var(--fire-bright);
+      background: rgba(255, 107, 0, 0.14);
+      padding: 1px 6px; border-radius: 5px;
+    }
+    .wo-plateau-badge {
+      display: inline-block; margin-top: 3px;
+      font-size: 0.64rem; font-weight: 800; color: #fcd34d;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
       padding: 1px 6px; border-radius: 5px;
     }
     .wo-cell-input {
@@ -525,12 +559,12 @@
     <div id="coreGoalList"></div>
   </div>
 
-  <!-- TAB 2: TẬP LUYỆN (ĐỒNG HỒ THEO DÕI BUỔI TẬP + GIÁO ÁN & KỶ LỤC) -->
+  <!-- TAB 2: TẬP LUYỆN (ĐỒNG HỒ THEO DÕI BUỔI TẬP + GỢI Ý TĂNG TIẾN & CẢNH BÁO CHỮNG TẠ) -->
   <div id="tab-workout" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div>
         <div style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:0.6px;">Lịch Tập & Kỷ Lục</div>
-        <div style="font-size:0.72rem; color:var(--muted);">Theo dõi thời gian buổi tập & lưu kỷ lục tạ/reps</div>
+        <div style="font-size:0.72rem; color:var(--muted);">Tự động gợi ý tăng tiến tạ/reps & phát hiện chững tạ</div>
       </div>
       <button class="filter-chip active" style="padding:7px 12px;" onclick="commitWorkoutSession()">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -608,7 +642,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: MỤC TIÊU DÀI HẠN & CHỈ SỐ RÈN LUYỆN -->
+  <!-- TAB 3: MỤC TIÊU DÀI HẠN (CÓ ĐẾM NGƯỢC DEADLINE) & CHỈ SỐ RÈN LUYỆN -->
   <div id="tab-stats" class="tab-pane">
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
@@ -639,13 +673,19 @@
     <div class="sec-title">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Mục tiêu dài hạn</span>
+        <span>Mục tiêu dài hạn & Hạn chót</span>
       </span>
     </div>
 
-    <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newMilestoneTitle" placeholder="Thêm mục tiêu dài hạn (VD: IELTS 7.0, Bằng MOS, Đồ án)..." onkeypress="if(event.key==='Enter') addMilestone()"/>
-      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addMilestone()">Thêm</button>
+    <div class="forge-card" style="padding:11px 12px; margin-bottom:12px;">
+      <input type="text" class="forge-input" style="margin-bottom:8px;" id="newMilestoneTitle" placeholder="Tên mục tiêu dài hạn (VD: IELTS 7.0, Bằng MOS, Đồ án)..." onkeypress="if(event.key==='Enter') addMilestone()"/>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <div style="flex:1; display:flex; align-items:center; gap:6px;">
+          <span style="font-size:0.72rem; color:var(--muted); font-weight:700; white-space:nowrap;">Hạn chót:</span>
+          <input type="date" class="forge-input" style="margin-bottom:0; padding:7px 10px; font-size:0.8rem;" id="newMilestoneDeadline"/>
+        </div>
+        <button class="filter-chip active" style="border-radius:12px; padding:9px 16px;" onclick="addMilestone()">Thêm mục tiêu</button>
+      </div>
     </div>
 
     <div id="milestonesContainer"></div>
@@ -812,6 +852,7 @@
         {
           id: 1,
           title: 'IELTS 7.0 (Mục tiêu ra trường)',
+          deadline: '',
           steps: [
             { id: 101, text: 'Hoàn thiện nền tảng từ vựng & ngữ pháp', done: false },
             { id: 102, text: 'Luyện trọn bộ Cambridge 16 - 17', done: false },
@@ -822,6 +863,7 @@
         {
           id: 2,
           title: 'Chứng chỉ MOS',
+          deadline: '',
           steps: [
             { id: 201, text: 'Hoàn thành bài tập thực hành MOS Word', done: false },
             { id: 202, text: 'Hoàn thành bài tập thực hành MOS Excel', done: false },
@@ -869,8 +911,8 @@
     selectDate(getBioDateKey());
   }
 
-  /* ==================== CÂU NÓI ĐỘNG LỰC MỖI NGÀY (10.000 CÂU KHÔNG LẶP) ==================== */
-function renderDailyQuote() {
+  /* ==================== CÂU NÓI ĐỘNG LỰC MỖI NGÀY (10.000 CÂU ĐỒNG BỘ THEO NGÀY) ==================== */
+  function renderDailyQuote() {
     const box = document.getElementById('dailyQuoteBox');
     if (!box) return;
 
@@ -878,12 +920,10 @@ function renderDailyQuote() {
       ? DAILY_QUOTES
       : [{ t: "Kỷ luật là chọn thứ mình muốn nhất thay vì thứ mình muốn ngay lúc này.", a: "Abraham Lincoln" }];
 
-    const todayKey = getBioDateKey(); // VD: "2026-12-18"
+    const todayKey = getBioDateKey();
     const [y, m, d] = todayKey.split('-').map(Number);
 
-    // Tính số ngày tuyệt đối (UTC) từ mốc 01/01/2026 để cả laptop lẫn điện thoại ra cùng 1 số
     const epochDays = Math.floor(Date.UTC(y, m - 1, d) / 86400000) - Math.floor(Date.UTC(2026, 0, 1) / 86400000);
-    // Bước nhảy nguyên tố cùng nhau với 10.000 (7919 là số nguyên tố) giúp chạy hết 10.000 ngày mới lặp lại
     const idx = (((epochDays * 7919) % pool.length) + pool.length) % pool.length;
 
     const q = pool[idx] || pool[0];
@@ -897,7 +937,7 @@ function renderDailyQuote() {
     `;
   }
 
-  /* ==================== VIỆC NGẮN HẠN TRONG NGÀY ==================== */
+  /* ==================== VIỆC NGẮN HẠN TRONG NGÀY & CHUYỂN SANG MAI ==================== */
   function addCoreGoal() {
     const input = document.getElementById('newCoreInput');
     const text = input.value.trim();
@@ -919,13 +959,6 @@ function renderDailyQuote() {
     renderAll();
   }
 
-  function deleteCoreGoal(id) {
-    const activeKey = selectedBioKey || getBioDateKey();
-    const day = ensureDayRecord(activeKey);
-    day.goals = day.goals.filter(x => x.id !== id);
-    saveAndSync();
-    renderAll();
-  }
   function carryOverGoal(id) {
     const activeKey = selectedBioKey || getBioDateKey();
     const day = ensureDayRecord(activeKey);
@@ -941,18 +974,43 @@ function renderDailyQuote() {
     renderAll();
   }
 
-  /* ==================== MỤC TIÊU DÀI HẠN (MILESTONES) ==================== */
+  function deleteCoreGoal(id) {
+    const activeKey = selectedBioKey || getBioDateKey();
+    const day = ensureDayRecord(activeKey);
+    day.goals = day.goals.filter(x => x.id !== id);
+    saveAndSync();
+    renderAll();
+  }
+
+  /* ==================== MỤC TIÊU DÀI HẠN & ĐẾM NGƯỢC DEADLINE ==================== */
   function addMilestone() {
     ensureMilestones();
     const input = document.getElementById('newMilestoneTitle');
+    const dlInput = document.getElementById('newMilestoneDeadline');
     const title = input.value.trim();
     if (!title) return;
     appData.milestones.unshift({
       id: Date.now(),
       title,
+      deadline: dlInput ? (dlInput.value || '') : '',
       steps: []
     });
     input.value = '';
+    if (dlInput) dlInput.value = '';
+    saveAndSync();
+    renderMilestonesAndStats();
+  }
+
+  function editMilestoneDeadline(msId) {
+    const ms = appData.milestones.find(m => m.id === msId);
+    if (!ms) return;
+    const val = prompt('Nhập ngày hạn chót mới theo định dạng YYYY-MM-DD (để trống để xóa hạn):', ms.deadline || '');
+    if (val === null) return;
+    const trimmed = val.trim();
+    if (trimmed && !/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+      return alert('Định dạng ngày chưa đúng! Hãy nhập dạng YYYY-MM-DD (VD: 2027-05-15).');
+    }
+    ms.deadline = trimmed;
     saveAndSync();
     renderMilestonesAndStats();
   }
@@ -997,6 +1055,28 @@ function renderDailyQuote() {
     }
   }
 
+  function getDeadlineBadgeHTML(ms, pct, todayKey) {
+    if (pct === 100 && ms.steps.length > 0) {
+      return `<span class="ms-deadline-pill done-all" onclick="editMilestoneDeadline(${ms.id})">✓ Đã hoàn thành mục tiêu</span>`;
+    }
+    if (!ms.deadline) {
+      return `<span class="ms-deadline-pill" onclick="editMilestoneDeadline(${ms.id})">+ Đặt hạn chót</span>`;
+    }
+    const [ty, tm, td] = todayKey.split('-').map(Number);
+    const [dy, dm, dd] = ms.deadline.split('-').map(Number);
+    const diffDays = Math.round((Date.UTC(dy, dm - 1, dd) - Date.UTC(ty, tm - 1, td)) / 86400000);
+    const dateLabel = `${String(dd).padStart(2, '0')}/${String(dm).padStart(2, '0')}/${dy}`;
+
+    if (diffDays < 0) {
+      return `<span class="ms-deadline-pill urgent" onclick="editMilestoneDeadline(${ms.id})">Quá hạn ${Math.abs(diffDays)} ngày (${dateLabel})</span>`;
+    }
+    if (diffDays === 0) {
+      return `<span class="ms-deadline-pill urgent" onclick="editMilestoneDeadline(${ms.id})">Hạn chót HÔM NAY (${dateLabel})</span>`;
+    }
+    const cls = diffDays <= 7 ? 'urgent' : (diffDays <= 30 ? 'warn' : '');
+    return `<span class="ms-deadline-pill ${cls}" onclick="editMilestoneDeadline(${ms.id})">Còn ${diffDays} ngày • Đích ${dateLabel}</span>`;
+  }
+
   function renderMilestonesAndStats() {
     const todayKey = getBioDateKey();
     const monthPrefix = todayKey.slice(0, 7);
@@ -1033,11 +1113,15 @@ function renderDailyQuote() {
       const total = ms.steps.length;
       const doneCnt = ms.steps.filter(s => s.done).length;
       const pct = total > 0 ? Math.round((doneCnt / total) * 100) : 0;
+      const dlBadge = getDeadlineBadgeHTML(ms, pct, todayKey);
 
       return `
         <div class="ms-card">
           <div class="ms-header">
-            <div class="ms-title">${ms.title}</div>
+            <div>
+              <div class="ms-title">${ms.title}</div>
+              ${dlBadge}
+            </div>
             <div style="display:flex; align-items:center; gap:6px;">
               <span class="ms-pct">${doneCnt}/${total} (${pct}%)</span>
               <button class="filter-chip" style="padding:4px 7px;" onclick="deleteMilestone(${ms.id})" title="Xóa mục tiêu">${ICON_X}</button>
@@ -1107,7 +1191,7 @@ function renderDailyQuote() {
       }
 
       const key = formatKey(cellYear, cellMonth, cellDay);
-     const rec = appData.days[key];
+      const rec = appData.days[key];
       const hasItem = Boolean(rec && Array.isArray(rec.goals) && rec.goals.length > 0);
       const hitStd = isDayHitStandard(key);
       const isSelected = key === selectedBioKey;
@@ -1165,7 +1249,7 @@ function renderDailyQuote() {
     renderMilestonesAndStats();
   }
 
-  /* ==================== WORKOUT TAB & TIMER ==================== */
+  /* ==================== WORKOUT TAB: PROGRESSIVE OVERLOAD & PLATEAU DETECTOR ==================== */
   let woTimerState = {
     baseElapsedSec: 0,
     startedAt: null,
@@ -1283,6 +1367,51 @@ function renderDailyQuote() {
       }
     });
     if (!Array.isArray(appData.workoutV2.history)) appData.workoutV2.history = [];
+  }
+
+  function getProgressiveAdvice(ex, historyList) {
+    // 1. Kiểm tra chững tạ qua 3 buổi gần nhất trong lịch sử
+    const pastSessions = [];
+    for (const h of (historyList || [])) {
+      if (Array.isArray(h.items)) {
+        const found = h.items.find(it => it.name.toLowerCase() === ex.name.toLowerCase());
+        if (found) {
+          pastSessions.push(found);
+          if (pastSessions.length === 3) break;
+        }
+      }
+    }
+
+    let isPlateau = false;
+    if (pastSessions.length === 3) {
+      const sigs = pastSessions.map(s => `${s.weight || '0'}|${s.reps || ''}`);
+      if (sigs[0] === sigs[1] && sigs[1] === sigs[2]) {
+        isPlateau = true;
+      }
+    }
+
+    // 2. Tính gợi ý tăng tiến từ kỷ lục gần nhất (prevW & prevReps)
+    let targetText = '';
+    const wNum = parseFloat(ex.prevW);
+    const repsParts = (ex.prevReps || '').split('/').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n));
+
+    if (repsParts.length > 0) {
+      const allHigh = repsParts.every(r => r >= 12);
+      if (allHigh && !isNaN(wNum) && wNum > 0) {
+        const nextW = Math.round((wNum + 2.5) * 10) / 10;
+        targetText = `Mục tiêu: ${nextW}kg • 8–10 reps`;
+      } else {
+        const minVal = Math.min(...repsParts);
+        const minIdx = repsParts.indexOf(minVal);
+        const nextReps = [...repsParts];
+        nextReps[minIdx] = minVal + 1;
+        targetText = `Mục tiêu: ${!isNaN(wNum) ? wNum + 'kg • ' : ''}${nextReps.join('/')} (+1 rep)`;
+      }
+    } else if (!isNaN(wNum) && wNum > 0) {
+      targetText = `Mục tiêu: ${wNum}kg • Vượt số rep cũ`;
+    }
+
+    return { isPlateau, targetText };
   }
 
   function selectWoDow(dowKey) {
@@ -1534,7 +1663,7 @@ function renderDailyQuote() {
           <table class="wo-sheet-table">
             <thead>
               <tr>
-                <th>Bài tập & Kỷ lục</th>
+                <th>Bài tập & Mục tiêu</th>
                 <th style="color:var(--fire-bright);">Tạ</th>
                 <th>S1</th>
                 <th>S2</th>
@@ -1546,13 +1675,16 @@ function renderDailyQuote() {
             <tbody>
               ${grp.exercises.map((ex, eIdx) => {
                 const prevText = (ex.prevW || ex.prevReps)
-                  ? `PR: ${ex.prevW ? ex.prevW + 'kg' : ''}${ex.prevW && ex.prevReps ? ' • ' : ''}${ex.prevReps || ''}`
+                  ? `Cũ: ${ex.prevW ? ex.prevW + 'kg' : ''}${ex.prevW && ex.prevReps ? ' • ' : ''}${ex.prevReps || ''}`
                   : '';
+                const advice = getProgressiveAdvice(ex, wo.history);
                 return `
                   <tr>
                     <td class="wo-ex-cell">
                       <div class="wo-ex-title">${ex.name}</div>
                       ${prevText ? `<span class="wo-prev-badge">${prevText}</span>` : ''}
+                      ${advice.targetText ? `<div class="wo-target-badge">${advice.targetText}</div>` : ''}
+                      ${advice.isPlateau ? `<div class="wo-plateau-badge">⚠ Chững 3 buổi • Đổi nhịp/Tăng nhẹ</div>` : ''}
                     </td>
                     <td><input class="wo-cell-input weight" value="${ex.curW || ''}" placeholder="${ex.prevW || '-'}" onchange="updateWorkoutCell(${gIdx},${eIdx},'curW',this.value)"/></td>
                     <td><input class="wo-cell-input" value="${ex.s1 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s1',this.value)"/></td>
