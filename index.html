@@ -1223,7 +1223,6 @@
   }
   function renderAll() {
     const todayKey = getBioDateKey();
-    autoRolloverPendingGoals(todayKey);
     if (!selectedBioKey) selectedBioKey = todayKey;
     const isToday = selectedBioKey === todayKey;
 
@@ -1818,6 +1817,7 @@
       const remote = await res.json();
       if (remote && remote.days) {
         appData = { ...appData, ...remote, settings: { ...appData.settings, ...(remote.settings || {}) } };
+        autoRolloverPendingGoals(getBioDateKey());
         saveLocal();
         loadSettingsUI();
         renderAll();
@@ -1906,6 +1906,7 @@
 
     loadSettingsUI();
     restoreActiveWoTimer();
+    autoRolloverPendingGoals(todayKey);
     renderAll();
     if (appData.settings.firebaseUrl) {
       pullFromFirebase();
