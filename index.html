@@ -189,7 +189,7 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
 
-    /* Core Task Items (Rule of 3) */
+    /* Task Items */
     .goal-item {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 13px 14px 13px 18px;
@@ -428,10 +428,10 @@
     <span>Lock <span style="color:var(--fire);">In</span></span>
   </div>
   <div class="header-right">
-    <div class="total-pill" title="Tiến độ 3 mục tiêu rèn luyện hôm nay">
+    <div class="total-pill" title="Tiến độ việc cần làm hôm nay">
       <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       <span>Hôm nay:</span>
-      <span id="headerCoreBadge">0/3 xong</span>
+      <span id="headerCoreBadge">0/0 xong</span>
     </div>
     <span class="sync-dot" id="syncDot" title="Trạng thái đồng bộ Firebase"></span>
   </div>
@@ -439,7 +439,7 @@
 
 <div class="container">
 
-  <!-- TAB 1: HÔM NAY (3 MỤC TIÊU RÈN LUYỆN CỐT LÕI + KHUNG GIỜ + LỊCH TẬP) -->
+  <!-- TAB 1: HÔM NAY (LỊCH THÁNG + VIỆC CẦN LÀM CỦA NGÀY) -->
   <div id="tab-home" class="tab-pane active">
     <div class="month-cal-card">
       <div class="cal-header">
@@ -470,37 +470,22 @@
       <div class="month-grid" id="monthGrid"></div>
     </div>
 
-    <!-- 3 MỤC TIÊU RÈN LUYỆN CỐT LÕI TRONG NGÀY -->
     <div class="sec-title">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span id="coreSectionTitle">3 Mục tiêu phát triển hôm nay</span>
+        <span id="coreSectionTitle">Việc cần làm hôm nay</span>
       </span>
-      <span class="sub" id="coreCountBadge">0 / 3 Xong</span>
+      <span class="sub" id="coreCountBadge">0 / 0 Xong</span>
     </div>
 
-    <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newCoreInput" placeholder="VD: Giải 1 đề Reading IELTS, 2 bài lab MOS, Tập Ngực..." onkeypress="if(event.key==='Enter') addCoreGoal()"/>
-      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addCoreGoal()" aria-label="Thêm mục tiêu">
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newCoreInput" placeholder="Thêm việc cần làm cho ngày này..." onkeypress="if(event.key==='Enter') addCoreGoal()"/>
+      <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addCoreGoal()" aria-label="Thêm việc cần làm">
         <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
 
     <div id="coreGoalList"></div>
-
-    <!-- LỊCH TẬP & KHUNG GIỜ RÈN LUYỆN CỦA NGÀY ĐANG XEM -->
-    <div class="sec-title" style="margin-top:18px;">
-      <span class="sec-title-left">
-        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span id="todayScheduleTitle">Khung giờ & Lịch tập hôm nay</span>
-      </span>
-      <button class="filter-chip" style="padding:4px 10px; font-size:0.7rem;" onclick="switchTab('schedule', document.querySelectorAll('.nav-btn')[1])">Sửa khung giờ</button>
-    </div>
-
-    <div class="forge-card" style="padding:12px;">
-      <div id="todayWorkoutBanner" style="margin-bottom:10px;"></div>
-      <div id="todayScheduleList"></div>
-    </div>
   </div>
 
   <!-- TAB 2: KHUNG GIỜ RÈN LUYỆN (TIME-BLOCKING) -->
@@ -660,7 +645,7 @@
       </div>
 
       <div style="font-size:0.74rem; color:var(--muted); text-align:center; margin-top:4px;">
-        Ngày đạt chuẩn = Hoàn thành trọn vẹn các mục tiêu phát triển cốt lõi của ngày đó.
+        Ngày đạt chuẩn = Hoàn thành trọn vẹn danh sách việc cần làm của ngày đó.
       </div>
     </div>
 
@@ -831,11 +816,6 @@
     return formatKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
   }
 
-  function getDowFromBioKey(bioKey) {
-    const [y, m, d] = bioKey.split('-').map(Number);
-    return String(new Date(y, m - 1, d).getDay());
-  }
-
   function ensureDayRecord(bioKey) {
     if (!appData.days[bioKey]) {
       appData.days[bioKey] = { goals: [], sessions: [] };
@@ -843,9 +823,6 @@
     const day = appData.days[bioKey];
     if (!Array.isArray(day.goals)) day.goals = [];
     if (!Array.isArray(day.sessions)) day.sessions = [];
-    if (day.goals.length > 3) {
-      day.goals = day.goals.slice(0, 3);
-    }
     return day;
   }
 
@@ -921,16 +898,13 @@
     selectDate(getBioDateKey());
   }
 
-  /* ==================== 3 MỤC TIÊU RÈN LUYỆN CỐT LÕI ==================== */
+  /* ==================== VIỆC CẦN LÀM TRONG NGÀY (KHÔNG GIỚI HẠN SỐ LƯỢNG) ==================== */
   function addCoreGoal() {
     const input = document.getElementById('newCoreInput');
     const text = input.value.trim();
     if (!text) return;
     const activeKey = selectedBioKey || getBioDateKey();
     const day = ensureDayRecord(activeKey);
-    if (day.goals.length >= 3) {
-      return alert('Chỉ giữ tối đa 3 mục tiêu phát triển cốt lõi mỗi ngày để tập trung sâu vào đầu ra!');
-    }
     day.goals.push({ id: Date.now(), text, done: false });
     input.value = '';
     saveAndSync();
@@ -1246,63 +1220,23 @@
 
     const todayCoreDone = todayRec.goals.filter(g => g.done).length;
     const todayCoreTotal = todayRec.goals.length;
-    document.getElementById('headerCoreBadge').textContent = `${todayCoreDone}/${todayCoreTotal || 3} xong`;
+    document.getElementById('headerCoreBadge').textContent = `${todayCoreDone}/${todayCoreTotal} xong`;
 
     document.getElementById('coreSectionTitle').textContent = isToday
-      ? '3 Mục tiêu phát triển hôm nay'
-      : `Mục tiêu ngày ${selD}/${selM}`;
+      ? 'Việc cần làm hôm nay'
+      : `Việc cần làm ngày ${selD}/${selM}`;
     const coreDone = viewDay.goals.filter(g => g.done).length;
     document.getElementById('coreCountBadge').textContent = `${coreDone} / ${viewDay.goals.length} Xong`;
 
     document.getElementById('coreGoalList').innerHTML = viewDay.goals.length === 0
-      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa chốt mục tiêu rèn luyện cho ngày ${selD}/${selM}. Nhập tối đa 3 đầu ra quan trọng nhất ở trên!</div>`
+      ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có việc cần làm nào cho ngày ${selD}/${selM}.</div>`
       : viewDay.goals.map(g => `
         <div class="goal-item ${g.done ? 'done' : ''}">
           <div class="goal-left" onclick="toggleCoreGoal(${g.id})">
             <div class="goal-ring">${g.done ? ICON_CHECK : ''}</div>
-            <span class="goal-text" style="font-weight:800; font-size:0.9rem;">${g.text}</span>
+            <span class="goal-text" style="font-weight:700; font-size:0.9rem;">${g.text}</span>
           </div>
-          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteCoreGoal(${g.id})" aria-label="Xóa mục tiêu">${ICON_X}</button>
-        </div>
-      `).join('');
-
-    const dowKey = getDowFromBioKey(selectedBioKey);
-    const dowObj = DOW_LIST.find(d => d.key === dowKey);
-    document.getElementById('todayScheduleTitle').textContent = `Khung giờ & Lịch tập (${dowObj ? dowObj.label : ''})`;
-
-    ensureWorkoutData();
-    const woGroups = appData.workoutV2.days[dowKey] || [];
-    const woBannerEl = document.getElementById('todayWorkoutBanner');
-    if (woGroups.length > 0) {
-      const muscleText = woGroups.map(g => `${g.muscle} (${g.exercises.length} bài)`).join(' • ');
-      woBannerEl.innerHTML = `
-        <div class="tb-row cat-workout" style="margin-bottom:0; cursor:pointer;" onclick="selectedWoDow='${dowKey}'; switchTab('workout', document.querySelectorAll('.nav-btn')[2])">
-          <div>
-            <div style="font-size:0.68rem; font-weight:800; color:#6ee7b7; text-transform:uppercase;">Lịch tập ${dowObj.label}</div>
-            <div class="tb-title">${muscleText}</div>
-          </div>
-          <span class="filter-chip" style="border-color:var(--green); color:#6ee7b7; font-size:0.7rem;">Mở giáo án →</span>
-        </div>
-      `;
-    } else {
-      woBannerEl.innerHTML = `
-        <div style="font-size:0.76rem; color:var(--muted); padding:6px 10px; background:var(--surface-2); border-radius:10px;">
-          ${dowObj ? dowObj.label : 'Hôm nay'}: Ngày nghỉ tập tạ / Phục hồi
-        </div>
-      `;
-    }
-
-    ensureTimeBlocks();
-    const dayBlocks = appData.timeBlocks[dowKey] || [];
-    const schedListEl = document.getElementById('todayScheduleList');
-    schedListEl.innerHTML = dayBlocks.length === 0
-      ? `<div style="font-size:0.78rem; color:var(--muted); text-align:center; padding-top:4px;">Chưa thiết lập khung giờ rèn luyện cho ${dowObj ? dowObj.label : 'ngày này'}.</div>`
-      : dayBlocks.map(b => `
-        <div class="tb-row cat-${b.cat}" style="margin-bottom:6px; padding:9px 10px;">
-          <div style="display:flex; align-items:center; gap:9px;">
-            <span class="tb-time">${b.start} - ${b.end}</span>
-            <span class="tb-title" style="font-size:0.83rem;">${b.title}</span>
-          </div>
+          <button class="filter-chip" style="padding:6px 8px;" onclick="deleteCoreGoal(${g.id})" aria-label="Xóa việc">${ICON_X}</button>
         </div>
       `).join('');
 
