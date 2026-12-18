@@ -23,8 +23,6 @@
       --fire-glow: rgba(255, 107, 0, 0.28);
       --fire-dim: rgba(255, 107, 0, 0.18);
       --green: #10b981;
-      --green-dim: rgba(16, 185, 129, 0.16);
-      --blue: #3b82f6;
       --red: #ef4444;
       --radius-lg: 20px;
       --radius-md: 14px;
@@ -79,6 +77,65 @@
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    /* Daily Quote Card */
+    .daily-quote-box {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.16) 0%, #313642 65%, #2b303b 100%);
+      border: 1px solid rgba(255, 140, 56, 0.45);
+      border-left: 4px solid var(--fire);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px 13px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .daily-quote-box::after {
+      content: "”";
+      position: absolute;
+      right: 12px;
+      bottom: -26px;
+      font-size: 5.5rem;
+      font-family: Georgia, serif;
+      font-weight: 900;
+      color: rgba(255, 107, 0, 0.12);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .daily-quote-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--fire-bright);
+      background: rgba(255, 107, 0, 0.15);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .daily-quote-text {
+      position: relative;
+      z-index: 1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+    .daily-quote-author {
+      position: relative;
+      z-index: 1;
+      display: block;
+      margin-top: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--fire-bright);
+      text-transform: uppercase;
+    }
 
     /* Monthly Calendar */
     .month-cal-card {
@@ -135,9 +192,7 @@
       width: 5px; height: 5px; border-radius: 50%;
       background: transparent; margin-top: 3px;
     }
-    .m-cell.has-item .m-dot {
-      background: var(--fire-bright);
-    }
+    .m-cell.has-item .m-dot { background: var(--fire-bright); }
     .m-cell.hit-standard {
       border-color: rgba(16, 185, 129, 0.55);
       background: rgba(16, 185, 129, 0.12);
@@ -210,27 +265,6 @@
       color: #000; flex-shrink: 0;
     }
     .goal-item.done .goal-ring { background: var(--green); border-color: var(--green); color: #000; }
-
-    /* Time Blocks */
-    .tb-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 12px; background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: var(--radius-md);
-      margin-bottom: 8px; border-left: 4px solid var(--fire);
-    }
-    .tb-row.cat-skill { border-left-color: var(--blue); }
-    .tb-row.cat-workout { border-left-color: var(--green); }
-    .tb-row.cat-rest { border-left-color: var(--muted); }
-    .tb-time {
-      font-size: 0.78rem; font-weight: 900; color: var(--fire-bright);
-      font-variant-numeric: tabular-nums; white-space: nowrap;
-      background: var(--bg); padding: 4px 8px; border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .tb-row.cat-skill .tb-time { color: #93c5fd; }
-    .tb-row.cat-workout .tb-time { color: #6ee7b7; }
-    .tb-row.cat-rest .tb-time { color: var(--text-dim); }
-    .tb-title { font-size: 0.86rem; font-weight: 800; color: var(--text); }
 
     /* Milestones */
     .ms-card {
@@ -309,7 +343,7 @@
     }
     .card-heading .ico { color: var(--fire-bright); }
 
-   .nav-bar {
+    .nav-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(41, 45, 56, 0.97);
       backdrop-filter: blur(12px);
@@ -319,7 +353,7 @@
     }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
-      font-size: 0.68rem; font-weight: 700;
+      font-size: 0.7rem; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       padding: 4px 2px; cursor: pointer;
     }
@@ -439,8 +473,10 @@
 
 <div class="container">
 
-  <!-- TAB 1: HÔM NAY (LỊCH THÁNG + VIỆC CẦN LÀM CỦA NGÀY) -->
+  <!-- TAB 1: HÔM NAY (CÂU NÓI MỖI NGÀY + LỊCH THÁNG + VIỆC NGẮN HẠN TRONG NGÀY) -->
   <div id="tab-home" class="tab-pane active">
+    <div class="daily-quote-box" id="dailyQuoteBox"></div>
+
     <div class="month-cal-card">
       <div class="cal-header">
         <div class="cal-nav-group">
@@ -479,7 +515,7 @@
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newCoreInput" placeholder="Thêm việc cần làm cho ngày này..." onkeypress="if(event.key==='Enter') addCoreGoal()"/>
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newCoreInput" placeholder="Thêm việc ngắn hạn cần làm trong ngày..." onkeypress="if(event.key==='Enter') addCoreGoal()"/>
       <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addCoreGoal()" aria-label="Thêm việc cần làm">
         <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
@@ -488,7 +524,7 @@
     <div id="coreGoalList"></div>
   </div>
 
-  <!-- TAB 3: TẬP LUYỆN (ĐỒNG HỒ THEO DÕI BUỔI TẬP + GIÁO ÁN & KỶ LỤC) -->
+  <!-- TAB 2: TẬP LUYỆN (ĐỒNG HỒ THEO DÕI BUỔI TẬP + GIÁO ÁN & KỶ LỤC) -->
   <div id="tab-workout" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div>
@@ -571,7 +607,7 @@
     </div>
   </div>
 
-  <!-- TAB 4: MỤC TIÊU PHÁT TRIỂN & THỐNG KÊ KỶ LUẬT -->
+  <!-- TAB 3: MỤC TIÊU DÀI HẠN & CHỈ SỐ RÈN LUYỆN -->
   <div id="tab-stats" class="tab-pane">
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
@@ -602,19 +638,19 @@
     <div class="sec-title">
       <span class="sec-title-left">
         <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Lộ trình mục tiêu nâng cấp bản thân</span>
+        <span>Mục tiêu dài hạn</span>
       </span>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <input type="text" class="forge-input" style="margin-bottom:0;" id="newMilestoneTitle" placeholder="Thêm mục tiêu mới (VD: IELTS 7.0, Bằng MOS, Đồ án)..." onkeypress="if(event.key==='Enter') addMilestone()"/>
+      <input type="text" class="forge-input" style="margin-bottom:0;" id="newMilestoneTitle" placeholder="Thêm mục tiêu dài hạn (VD: IELTS 7.0, Bằng MOS, Đồ án)..." onkeypress="if(event.key==='Enter') addMilestone()"/>
       <button class="filter-chip active" style="border-radius:14px; padding:0 16px;" onclick="addMilestone()">Thêm</button>
     </div>
 
     <div id="milestonesContainer"></div>
   </div>
 
-  <!-- TAB 5: CÀI ĐẶT & ĐỒNG BỘ -->
+  <!-- TAB 4: CÀI ĐẶT & ĐỒNG BỘ -->
   <div id="tab-settings" class="tab-pane">
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
@@ -704,6 +740,7 @@
   </button>
 </nav>
 
+<script src="./quotes.js"></script>
 <script>
   const STORAGE_KEY = 'focus_os_v1_data';
   const WO_TIMER_PERSIST_KEY = 'lockin_wo_timer_v1';
@@ -728,7 +765,6 @@
       userKey: 'ngthien52'
     },
     days: {},
-    timeBlocks: { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [], '0': [] },
     milestones: [],
     workoutV2: {
       days: { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [], '0': [] },
@@ -740,7 +776,6 @@
   let selectedBioKey = null;
   let viewYear = null;
   let viewMonth = null;
-  let selectedTbDow = String(new Date().getDay());
   let selectedWoDow = String(new Date().getDay());
 
   function getBioDateKey(dateObj = new Date()) {
@@ -768,15 +803,6 @@
     if (!Array.isArray(day.goals)) day.goals = [];
     if (!Array.isArray(day.sessions)) day.sessions = [];
     return day;
-  }
-
-  function ensureTimeBlocks() {
-    if (!appData.timeBlocks) {
-      appData.timeBlocks = { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [], '0': [] };
-    }
-    DOW_LIST.forEach(d => {
-      if (!Array.isArray(appData.timeBlocks[d.key])) appData.timeBlocks[d.key] = [];
-    });
   }
 
   function ensureMilestones() {
@@ -842,7 +868,54 @@
     selectDate(getBioDateKey());
   }
 
-  /* ==================== VIỆC CẦN LÀM TRONG NGÀY (KHÔNG GIỚI HẠN SỐ LƯỢNG) ==================== */
+  /* ==================== CÂU NÓI ĐỘNG LỰC MỖI NGÀY (10.000 CÂU KHÔNG LẶP) ==================== */
+  function renderDailyQuote() {
+    const box = document.getElementById('dailyQuoteBox');
+    if (!box) return;
+
+    const pool = (typeof DAILY_QUOTES !== 'undefined' && Array.isArray(DAILY_QUOTES) && DAILY_QUOTES.length > 0)
+      ? DAILY_QUOTES
+      : [{ t: "Kỷ luật là chọn thứ mình muốn nhất thay vì thứ mình muốn ngay lúc này.", a: "Abraham Lincoln" }];
+
+    const todayKey = getBioDateKey();
+    const BAG_KEY = 'lockin_quote_10k_v1';
+    let state = { dateKey: '', cursor: 0, order: [] };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(BAG_KEY) || 'null');
+      if (saved && Array.isArray(saved.order) && saved.order.length === pool.length) {
+        state = saved;
+      }
+    } catch (e) {}
+
+    if (state.order.length !== pool.length || state.cursor >= pool.length) {
+      state.order = Array.from({ length: pool.length }, (_, i) => i);
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.cursor = 0;
+      state.dateKey = todayKey;
+      localStorage.setItem(BAG_KEY, JSON.stringify(state));
+    } else if (state.dateKey !== todayKey) {
+      state.cursor++;
+      if (state.cursor >= pool.length) state.cursor = 0;
+      state.dateKey = todayKey;
+      localStorage.setItem(BAG_KEY, JSON.stringify(state));
+    }
+
+    const q = pool[state.order[state.cursor]] || pool[0];
+    box.innerHTML = `
+      <div class="daily-quote-tag">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" style="width:12px;height:12px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Tư duy hôm nay</span>
+      </div>
+      <div class="daily-quote-text">“${q.t}”</div>
+      <span class="daily-quote-author">— ${q.a}</span>
+    `;
+  }
+
+  /* ==================== VIỆC NGẮN HẠN TRONG NGÀY ==================== */
   function addCoreGoal() {
     const input = document.getElementById('newCoreInput');
     const text = input.value.trim();
@@ -872,103 +945,7 @@
     renderAll();
   }
 
-  /* ==================== TIME-BLOCKING (TAB KHUNG GIỜ) ==================== */
-  function selectTbDow(dowKey) {
-    selectedTbDow = dowKey;
-    renderScheduleTab();
-  }
-
-  function addTimeBlock() {
-    ensureTimeBlocks();
-    const start = document.getElementById('tbStartInput').value || '08:00';
-    const end = document.getElementById('tbEndInput').value || '09:00';
-    const cat = document.getElementById('tbCatInput').value || 'study';
-    const titleInput = document.getElementById('tbTitleInput');
-    const title = titleInput.value.trim();
-    if (!title) return alert('Hãy nhập nội dung khung giờ rèn luyện!');
-
-    appData.timeBlocks[selectedTbDow].push({
-      id: Date.now(),
-      start,
-      end,
-      cat,
-      title
-    });
-    appData.timeBlocks[selectedTbDow].sort((a, b) => a.start.localeCompare(b.start));
-    titleInput.value = '';
-    saveAndSync();
-    renderAll();
-  }
-
-  function deleteTimeBlock(id) {
-    ensureTimeBlocks();
-    appData.timeBlocks[selectedTbDow] = appData.timeBlocks[selectedTbDow].filter(x => x.id !== id);
-    saveAndSync();
-    renderAll();
-  }
-
-  function copyTimeBlocksToWeekdays() {
-    ensureTimeBlocks();
-    const source = appData.timeBlocks[selectedTbDow] || [];
-    ['1', '2', '3', '4', '5'].forEach(k => {
-      if (k !== selectedTbDow) {
-        appData.timeBlocks[k] = source.map((b, i) => ({ ...b, id: Date.now() + Number(k) * 100 + i }));
-      }
-    });
-    saveAndSync();
-    renderAll();
-    alert('Đã áp dụng khung giờ này cho toàn bộ Thứ 2 – Thứ 6!');
-  }
-
-  function copyTimeBlocksToAllWeek() {
-    ensureTimeBlocks();
-    const source = appData.timeBlocks[selectedTbDow] || [];
-    DOW_LIST.forEach(d => {
-      if (d.key !== selectedTbDow) {
-        appData.timeBlocks[d.key] = source.map((b, i) => ({ ...b, id: Date.now() + Number(d.key) * 100 + i }));
-      }
-    });
-    saveAndSync();
-    renderAll();
-    alert('Đã áp dụng khung giờ này cho cả tuần (T2 – CN)!');
-  }
-
-  function renderScheduleTab() {
-    const barEl = document.getElementById('tbWeekBar');
-    if (!barEl) return;
-    ensureTimeBlocks();
-
-    barEl.innerHTML = DOW_LIST.map(d => {
-      const cnt = (appData.timeBlocks[d.key] || []).length;
-      const isAct = d.key === selectedTbDow;
-      return `
-        <div class="wo-dow-btn ${isAct ? 'active' : ''} ${cnt > 0 ? 'has-plan' : ''}" onclick="selectTbDow('${d.key}')">
-          <span class="dow-lbl">${d.label}</span>
-          <span class="dow-tag">${cnt > 0 ? cnt + ' khung' : 'Trống'}</span>
-        </div>
-      `;
-    }).join('');
-
-    const listEl = document.getElementById('tbListContainer');
-    const blocks = appData.timeBlocks[selectedTbDow] || [];
-    const dowLabel = DOW_LIST.find(d => d.key === selectedTbDow)?.label || '';
-
-    if (blocks.length === 0) {
-      listEl.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">${dowLabel} chưa có khung giờ cố định nào. Thêm ở phía trên để định hình lịch rèn luyện!</div>`;
-    } else {
-      listEl.innerHTML = blocks.map(b => `
-        <div class="tb-row cat-${b.cat}">
-          <div style="display:flex; align-items:center; gap:10px; flex:1;">
-            <span class="tb-time">${b.start} - ${b.end}</span>
-            <div class="tb-title">${b.title}</div>
-          </div>
-          <button class="filter-chip" style="padding:5px 8px;" onclick="deleteTimeBlock(${b.id})">${ICON_X}</button>
-        </div>
-      `).join('');
-    }
-  }
-
-  /* ==================== MILESTONES (TAB MỤC TIÊU) ==================== */
+  /* ==================== MỤC TIÊU DÀI HẠN (MILESTONES) ==================== */
   function addMilestone() {
     ensureMilestones();
     const input = document.getElementById('newMilestoneTitle');
@@ -1156,6 +1133,7 @@
     if (!selectedBioKey) selectedBioKey = todayKey;
     const isToday = selectedBioKey === todayKey;
 
+    renderDailyQuote();
     renderMonthCalendar(todayKey);
 
     const viewDay = ensureDayRecord(selectedBioKey);
