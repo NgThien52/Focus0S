@@ -869,7 +869,7 @@
   }
 
   /* ==================== CÂU NÓI ĐỘNG LỰC MỖI NGÀY (10.000 CÂU KHÔNG LẶP) ==================== */
-  function renderDailyQuote() {
+function renderDailyQuote() {
     const box = document.getElementById('dailyQuoteBox');
     if (!box) return;
 
@@ -877,34 +877,15 @@
       ? DAILY_QUOTES
       : [{ t: "Kỷ luật là chọn thứ mình muốn nhất thay vì thứ mình muốn ngay lúc này.", a: "Abraham Lincoln" }];
 
-    const todayKey = getBioDateKey();
-    const BAG_KEY = 'lockin_quote_10k_v1';
-    let state = { dateKey: '', cursor: 0, order: [] };
+    const todayKey = getBioDateKey(); // VD: "2026-12-18"
+    const [y, m, d] = todayKey.split('-').map(Number);
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(BAG_KEY) || 'null');
-      if (saved && Array.isArray(saved.order) && saved.order.length === pool.length) {
-        state = saved;
-      }
-    } catch (e) {}
+    // Tính số ngày tuyệt đối (UTC) từ mốc 01/01/2026 để cả laptop lẫn điện thoại ra cùng 1 số
+    const epochDays = Math.floor(Date.UTC(y, m - 1, d) / 86400000) - Math.floor(Date.UTC(2026, 0, 1) / 86400000);
+    // Bước nhảy nguyên tố cùng nhau với 10.000 (7919 là số nguyên tố) giúp chạy hết 10.000 ngày mới lặp lại
+    const idx = (((epochDays * 7919) % pool.length) + pool.length) % pool.length;
 
-    if (state.order.length !== pool.length || state.cursor >= pool.length) {
-      state.order = Array.from({ length: pool.length }, (_, i) => i);
-      for (let i = state.order.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
-      }
-      state.cursor = 0;
-      state.dateKey = todayKey;
-      localStorage.setItem(BAG_KEY, JSON.stringify(state));
-    } else if (state.dateKey !== todayKey) {
-      state.cursor++;
-      if (state.cursor >= pool.length) state.cursor = 0;
-      state.dateKey = todayKey;
-      localStorage.setItem(BAG_KEY, JSON.stringify(state));
-    }
-
-    const q = pool[state.order[state.cursor]] || pool[0];
+    const q = pool[idx] || pool[0];
     box.innerHTML = `
       <div class="daily-quote-tag">
         <svg class="ico ico-sm" viewBox="0 0 24 24" style="width:12px;height:12px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
