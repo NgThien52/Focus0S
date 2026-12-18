@@ -211,7 +211,8 @@
       opacity: 1;
     }
     .m-cell.selected .m-num { color: #000000; font-weight: 900; }
-    .m-cell.selected .m-dot { background: #000000; }
+   .m-cell.selected.has-item .m-dot,
+    .m-cell.selected.hit-standard .m-dot { background: #000000; }
 
     .filter-chip {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
@@ -1106,8 +1107,8 @@ function renderDailyQuote() {
       }
 
       const key = formatKey(cellYear, cellMonth, cellDay);
-      const rec = appData.days[key];
-      const hasItem = rec && rec.goals && rec.goals.length > 0;
+     const rec = appData.days[key];
+      const hasItem = Boolean(rec && Array.isArray(rec.goals) && rec.goals.length > 0);
       const hitStd = isDayHitStandard(key);
       const isSelected = key === selectedBioKey;
       const isRealToday = key === todayKey;
