@@ -75,7 +75,7 @@
       display: flex; align-items: center; gap: 6px;
     }
     .total-pill .ico { color: var(--fire-bright); }
-    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); transition: 0.2s; }
     .sync-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
@@ -508,7 +508,7 @@
 
 <div class="container">
 
-  <!-- TAB 1: HÔM NAY (CÂU NÓI MỖI NGÀY + LỊCH THÁNG + VIỆC NGẮN HẠN TRONG NGÀY) -->
+  <!-- TAB 1: HÔM NAY -->
   <div id="tab-home" class="tab-pane active">
     <div class="daily-quote-box" id="dailyQuoteBox"></div>
 
@@ -559,7 +559,7 @@
     <div id="coreGoalList"></div>
   </div>
 
-  <!-- TAB 2: TẬP LUYỆN (ĐỒNG HỒ THEO DÕI BUỔI TẬP + GỢI Ý TĂNG TIẾN & CẢNH BÁO CHỮNG TẠ) -->
+  <!-- TAB 2: TẬP LUYỆN -->
   <div id="tab-workout" class="tab-pane">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div>
@@ -572,7 +572,6 @@
       </button>
     </div>
 
-    <!-- Đồng hồ đếm xuôi theo dõi thời lượng buổi tập hôm nay -->
     <div class="forge-card" style="padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
       <div>
         <div style="font-size:0.68rem; color:var(--muted); font-weight:800; text-transform:uppercase;">
@@ -642,7 +641,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: MỤC TIÊU DÀI HẠN (CÓ ĐẾM NGƯỢC DEADLINE) & CHỈ SỐ RÈN LUYỆN -->
+  <!-- TAB 3: MỤC TIÊU DÀI HẠN & CHỈ SỐ RÈN LUYỆN -->
   <div id="tab-stats" class="tab-pane">
     <div class="forge-card">
       <div class="card-heading" style="color:var(--fire-bright);">
@@ -726,7 +725,7 @@
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>Đồng bộ lên</span>
         </button>
-        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="pullFromFirebase()">
+        <button class="filter-chip" style="padding:12px; border-radius:14px;" onclick="pullFromFirebase(false)">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Tải dữ liệu về</span>
         </button>
@@ -819,6 +818,14 @@
   let viewMonth = null;
   let selectedWoDow = String(new Date().getDay());
 
+  function escapeHTML(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function getBioDateKey(dateObj = new Date()) {
     const resetH = Number(appData.settings.resetHour) || 5;
     const shifted = new Date(dateObj.getTime() - resetH * 3600 * 1000);
@@ -837,6 +844,7 @@
   }
 
   function ensureDayRecord(bioKey) {
+    if (!appData.days) appData.days = {};
     if (!appData.days[bioKey]) {
       appData.days[bioKey] = { goals: [], sessions: [] };
     }
@@ -846,14 +854,17 @@
     return day;
   }
 
- function ensureMilestones() {
+  function ensureMilestones() {
     if (!Array.isArray(appData.milestones)) {
       appData.milestones = [];
     }
+    appData.milestones.forEach(m => {
+      if (!Array.isArray(m.steps)) m.steps = [];
+    });
   }
 
   function isDayHitStandard(bioKey) {
-    const rec = appData.days[bioKey];
+    const rec = appData.days?.[bioKey];
     if (!rec || !Array.isArray(rec.goals) || rec.goals.length === 0) return false;
     return rec.goals.every(g => g.done);
   }
@@ -889,7 +900,7 @@
     selectDate(getBioDateKey());
   }
 
-  /* ==================== CÂU NÓI ĐỘNG LỰC MỖI NGÀY (10.000 CÂU ĐỒNG BỘ THEO NGÀY) ==================== */
+  /* ==================== CÂU NÓI ĐỘNG LỰC MỖI NGÀY ==================== */
   function renderDailyQuote() {
     const box = document.getElementById('dailyQuoteBox');
     if (!box) return;
@@ -910,12 +921,12 @@
         <svg class="ico ico-sm" viewBox="0 0 24 24" style="width:12px;height:12px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span>Tư duy hôm nay</span>
       </div>
-      <div class="daily-quote-text">“${q.t}”</div>
-      <span class="daily-quote-author">— ${q.a}</span>
+      <div class="daily-quote-text">“${escapeHTML(q.t)}”</div>
+      <span class="daily-quote-author">— ${escapeHTML(q.a)}</span>
     `;
   }
 
-  /* ==================== VIỆC NGẮN HẠN TRONG NGÀY & CHUYỂN SANG MAI ==================== */
+  /* ==================== VIỆC NGẮN HẠN TRONG NGÀY ==================== */
   function addCoreGoal() {
     const input = document.getElementById('newCoreInput');
     const text = input.value.trim();
@@ -924,7 +935,7 @@
     const day = ensureDayRecord(activeKey);
     day.goals.push({ id: Date.now(), text, done: false });
     input.value = '';
-    saveAndSync();
+    saveAndSync('days');
     renderAll();
   }
 
@@ -933,7 +944,7 @@
     const day = ensureDayRecord(activeKey);
     const g = day.goals.find(x => x.id === id);
     if (g) g.done = !g.done;
-    saveAndSync();
+    saveAndSync('days');
     renderAll();
   }
 
@@ -941,7 +952,7 @@
     const activeKey = selectedBioKey || getBioDateKey();
     const day = ensureDayRecord(activeKey);
     day.goals = day.goals.filter(x => x.id !== id);
-    saveAndSync();
+    saveAndSync('days');
     renderAll();
   }
 
@@ -960,11 +971,12 @@
     });
     input.value = '';
     if (dlInput) dlInput.value = '';
-    saveAndSync();
+    saveAndSync('milestones');
     renderMilestonesAndStats();
   }
 
   function editMilestoneDeadline(msId) {
+    ensureMilestones();
     const ms = appData.milestones.find(m => m.id === msId);
     if (!ms) return;
     const val = prompt('Nhập ngày hạn chót mới theo định dạng YYYY-MM-DD (để trống để xóa hạn):', ms.deadline || '');
@@ -974,14 +986,15 @@
       return alert('Định dạng ngày chưa đúng! Hãy nhập dạng YYYY-MM-DD (VD: 2027-05-15).');
     }
     ms.deadline = trimmed;
-    saveAndSync();
+    saveAndSync('milestones');
     renderMilestonesAndStats();
   }
 
   function deleteMilestone(msId) {
     if (!confirm('Xóa mục tiêu này?')) return;
+    ensureMilestones();
     appData.milestones = appData.milestones.filter(m => m.id !== msId);
-    saveAndSync();
+    saveAndSync('milestones');
     renderMilestonesAndStats();
   }
 
@@ -990,36 +1003,40 @@
     if (!inp) return;
     const text = inp.value.trim();
     if (!text) return;
+    ensureMilestones();
     const ms = appData.milestones.find(m => m.id === msId);
     if (ms) {
       ms.steps.push({ id: Date.now(), text, done: false });
       inp.value = '';
-      saveAndSync();
+      saveAndSync('milestones');
       renderMilestonesAndStats();
     }
   }
 
   function toggleMilestoneStep(msId, stepId) {
+    ensureMilestones();
     const ms = appData.milestones.find(m => m.id === msId);
     const st = ms?.steps.find(s => s.id === stepId);
     if (st) {
       st.done = !st.done;
-      saveAndSync();
+      saveAndSync('milestones');
       renderMilestonesAndStats();
     }
   }
 
   function deleteMilestoneStep(msId, stepId) {
+    ensureMilestones();
     const ms = appData.milestones.find(m => m.id === msId);
     if (ms) {
       ms.steps = ms.steps.filter(s => s.id !== stepId);
-      saveAndSync();
+      saveAndSync('milestones');
       renderMilestonesAndStats();
     }
   }
 
   function getDeadlineBadgeHTML(ms, pct, todayKey) {
-    if (pct === 100 && ms.steps.length > 0) {
+    const steps = Array.isArray(ms.steps) ? ms.steps : [];
+    if (pct === 100 && steps.length > 0) {
       return `<span class="ms-deadline-pill done-all" onclick="editMilestoneDeadline(${ms.id})">✓ Đã hoàn thành mục tiêu</span>`;
     }
     if (!ms.deadline) {
@@ -1056,7 +1073,7 @@
     });
 
     (appData.workoutV2?.history || []).forEach(h => {
-      if ((h.dateKey && h.dateKey.startsWith(monthPrefix)) || h.header.includes(`/${String(m).padStart(2, '0')}/${y}`)) {
+      if ((h.dateKey && h.dateKey.startsWith(monthPrefix)) || (h.header && h.header.includes(`/${String(m).padStart(2, '0')}/${y}`))) {
         monthWoCount++;
       }
     });
@@ -1071,13 +1088,16 @@
     const container = document.getElementById('milestonesContainer');
     if (!container) return;
     ensureMilestones();
-if (appData.milestones.length === 0) {
+
+    if (appData.milestones.length === 0) {
       container.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có mục tiêu dài hạn nào. Nhập tên mục tiêu và hạn chót ở trên để bắt đầu!</div>`;
       return;
     }
+
     container.innerHTML = appData.milestones.map(ms => {
-      const total = ms.steps.length;
-      const doneCnt = ms.steps.filter(s => s.done).length;
+      const steps = Array.isArray(ms.steps) ? ms.steps : [];
+      const total = steps.length;
+      const doneCnt = steps.filter(s => s.done).length;
       const pct = total > 0 ? Math.round((doneCnt / total) * 100) : 0;
       const dlBadge = getDeadlineBadgeHTML(ms, pct, todayKey);
 
@@ -1085,7 +1105,7 @@ if (appData.milestones.length === 0) {
         <div class="ms-card">
           <div class="ms-header">
             <div>
-              <div class="ms-title">${ms.title}</div>
+              <div class="ms-title">${escapeHTML(ms.title)}</div>
               ${dlBadge}
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -1097,11 +1117,11 @@ if (appData.milestones.length === 0) {
             <div class="ms-fill" style="width:${pct}%;"></div>
           </div>
           <div class="ms-steps">
-            ${ms.steps.map(st => `
+            ${steps.map(st => `
               <div class="ms-step ${st.done ? 'done' : ''}">
                 <div class="ms-step-left" onclick="toggleMilestoneStep(${ms.id}, ${st.id})">
                   <div class="ms-box">${st.done ? ICON_CHECK : ''}</div>
-                  <span>${st.text}</span>
+                  <span>${escapeHTML(st.text)}</span>
                 </div>
                 <button style="background:none; border:none; color:var(--muted); cursor:pointer; padding:2px;" onclick="deleteMilestoneStep(${ms.id}, ${st.id})">${ICON_X}</button>
               </div>
@@ -1157,7 +1177,7 @@ if (appData.milestones.length === 0) {
       }
 
       const key = formatKey(cellYear, cellMonth, cellDay);
-      const rec = appData.days[key];
+      const rec = appData.days?.[key];
       const hasItem = Boolean(rec && Array.isArray(rec.goals) && rec.goals.length > 0);
       const hitStd = isDayHitStandard(key);
       const isSelected = key === selectedBioKey;
@@ -1199,9 +1219,10 @@ if (appData.milestones.length === 0) {
     });
 
     if (movedCount > 0) {
-      saveAndSync();
+      saveAndSync('days');
     }
   }
+
   function renderAll() {
     const todayKey = getBioDateKey();
     if (!selectedBioKey) selectedBioKey = todayKey;
@@ -1224,13 +1245,13 @@ if (appData.milestones.length === 0) {
     const coreDone = viewDay.goals.filter(g => g.done).length;
     document.getElementById('coreCountBadge').textContent = `${coreDone} / ${viewDay.goals.length} Xong`;
 
-   document.getElementById('coreGoalList').innerHTML = viewDay.goals.length === 0
+    document.getElementById('coreGoalList').innerHTML = viewDay.goals.length === 0
       ? `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có việc cần làm nào cho ngày ${selD}/${selM}.</div>`
       : viewDay.goals.map(g => `
         <div class="goal-item ${g.done ? 'done' : ''}">
           <div class="goal-left" onclick="toggleCoreGoal(${g.id})">
             <div class="goal-ring">${g.done ? ICON_CHECK : ''}</div>
-            <span class="goal-text" style="font-weight:700; font-size:0.9rem;">${g.text}</span>
+            <span class="goal-text" style="font-weight:700; font-size:0.9rem;">${escapeHTML(g.text)}</span>
           </div>
           <button class="filter-chip" style="padding:6px 8px;" onclick="deleteCoreGoal(${g.id})" aria-label="Xóa việc">${ICON_X}</button>
         </div>
@@ -1240,7 +1261,7 @@ if (appData.milestones.length === 0) {
     renderMilestonesAndStats();
   }
 
-  /* ==================== WORKOUT TAB: PROGRESSIVE OVERLOAD & PLATEAU DETECTOR ==================== */
+  /* ==================== WORKOUT TAB ==================== */
   let woTimerState = {
     baseElapsedSec: 0,
     startedAt: null,
@@ -1340,7 +1361,7 @@ if (appData.milestones.length === 0) {
     woTimerState.startedAt = null;
     woTimerState.elapsedSec = 0;
     persistWoTimer();
-    saveAndSync();
+    saveAndSync('days');
     updateWoTimerUI();
     alert(`Đã lưu ${workedMinutes} phút tập luyện (${planName})!`);
   }
@@ -1361,7 +1382,6 @@ if (appData.milestones.length === 0) {
   }
 
   function getProgressiveAdvice(ex, historyList) {
-    // 1. Kiểm tra chững tạ qua 3 buổi gần nhất trong lịch sử
     const pastSessions = [];
     for (const h of (historyList || [])) {
       if (Array.isArray(h.items)) {
@@ -1381,7 +1401,6 @@ if (appData.milestones.length === 0) {
       }
     }
 
-    // 2. Tính gợi ý tăng tiến từ kỷ lục gần nhất (prevW & prevReps)
     let targetText = '';
     const wNum = parseFloat(ex.prevW);
     const repsParts = (ex.prevReps || '').split('/').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n));
@@ -1431,7 +1450,7 @@ if (appData.milestones.length === 0) {
       curW: '', s1: '', s2: '', s3: '', s4: ''
     });
     eInput.value = '';
-    saveAndSync();
+    saveAndSync('workoutV2');
     renderWorkoutTab();
   }
 
@@ -1440,7 +1459,7 @@ if (appData.milestones.length === 0) {
     const ex = appData.workoutV2.days[selectedWoDow]?.[gIdx]?.exercises?.[eIdx];
     if (ex) {
       ex[field] = val;
-      saveAndSync();
+      saveAndSync('workoutV2');
     }
   }
 
@@ -1450,7 +1469,7 @@ if (appData.milestones.length === 0) {
     if (!groups) return;
     groups[gIdx].exercises.splice(eIdx, 1);
     if (groups[gIdx].exercises.length === 0) groups.splice(gIdx, 1);
-    saveAndSync();
+    saveAndSync('workoutV2');
     renderWorkoutTab();
   }
 
@@ -1506,7 +1525,7 @@ if (appData.milestones.length === 0) {
       snapshot
     });
 
-    saveAndSync();
+    saveAndSync('workoutV2');
     renderAll();
     alert('Đã chốt buổi tập! Kỷ lục mới đã cập nhật & lưu vào lịch sử dài hạn.');
   }
@@ -1514,7 +1533,7 @@ if (appData.milestones.length === 0) {
   function deleteWorkoutHistory(id) {
     ensureWorkoutData();
     appData.workoutV2.history = appData.workoutV2.history.filter(h => h.id !== id);
-    saveAndSync();
+    saveAndSync('workoutV2');
     renderAll();
   }
 
@@ -1587,7 +1606,7 @@ if (appData.milestones.length === 0) {
       return h.snapshot.map(grp => `
         <div class="wo-sheet-card" style="margin-top:8px; margin-bottom:4px;">
           <div class="wo-muscle-banner" style="padding:5px 10px; font-size:0.74rem;">
-            <span>${grp.muscle}</span>
+            <span>${escapeHTML(grp.muscle)}</span>
           </div>
           <table class="wo-sheet-table" style="font-size:0.74rem;">
             <thead>
@@ -1603,12 +1622,12 @@ if (appData.milestones.length === 0) {
             <tbody>
               ${grp.exercises.map(ex => `
                 <tr>
-                  <td class="wo-ex-cell" style="padding:5px 8px !important; font-weight:700;">${ex.name}</td>
-                  <td style="color:var(--fire-bright); font-weight:800;">${ex.weight ? ex.weight + 'kg' : '-'}</td>
-                  <td>${ex.s1 || '-'}</td>
-                  <td>${ex.s2 || '-'}</td>
-                  <td>${ex.s3 || '-'}</td>
-                  <td>${ex.s4 || '-'}</td>
+                  <td class="wo-ex-cell" style="padding:5px 8px !important; font-weight:700;">${escapeHTML(ex.name)}</td>
+                  <td style="color:var(--fire-bright); font-weight:800;">${ex.weight ? escapeHTML(ex.weight) + 'kg' : '-'}</td>
+                  <td>${escapeHTML(ex.s1 || '-')}</td>
+                  <td>${escapeHTML(ex.s2 || '-')}</td>
+                  <td>${escapeHTML(ex.s3 || '-')}</td>
+                  <td>${escapeHTML(ex.s4 || '-')}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -1616,7 +1635,7 @@ if (appData.milestones.length === 0) {
         </div>
       `).join('');
     }
-    return `<div style="font-size:0.75rem; color:var(--text-dim); margin-top:6px; line-height:1.5;">${(h.lines || []).join(' • ')}</div>`;
+    return `<div style="font-size:0.75rem; color:var(--text-dim); margin-top:6px; line-height:1.5;">${escapeHTML((h.lines || []).join(' • '))}</div>`;
   }
 
   function renderWorkoutTab() {
@@ -1633,7 +1652,7 @@ if (appData.milestones.length === 0) {
       return `
         <div class="wo-dow-btn ${isAct ? 'active' : ''} ${grps.length > 0 ? 'has-plan' : ''}" onclick="selectWoDow('${d.key}')">
           <span class="dow-lbl">${d.label}</span>
-          <span class="dow-tag">${tag}</span>
+          <span class="dow-tag">${escapeHTML(tag)}</span>
         </div>
       `;
     }).join('');
@@ -1648,7 +1667,7 @@ if (appData.milestones.length === 0) {
       bodyEl.innerHTML = groups.map((grp, gIdx) => `
         <div class="wo-sheet-card">
           <div class="wo-muscle-banner">
-            <span>${grp.muscle}</span>
+            <span>${escapeHTML(grp.muscle)}</span>
             <span style="font-size:0.68rem; color:var(--muted); font-weight:700;">${grp.exercises.length} bài</span>
           </div>
           <table class="wo-sheet-table">
@@ -1672,16 +1691,16 @@ if (appData.milestones.length === 0) {
                 return `
                   <tr>
                     <td class="wo-ex-cell">
-                      <div class="wo-ex-title">${ex.name}</div>
-                      ${prevText ? `<span class="wo-prev-badge">${prevText}</span>` : ''}
-                      ${advice.targetText ? `<div class="wo-target-badge">${advice.targetText}</div>` : ''}
+                      <div class="wo-ex-title">${escapeHTML(ex.name)}</div>
+                      ${prevText ? `<span class="wo-prev-badge">${escapeHTML(prevText)}</span>` : ''}
+                      ${advice.targetText ? `<div class="wo-target-badge">${escapeHTML(advice.targetText)}</div>` : ''}
                       ${advice.isPlateau ? `<div class="wo-plateau-badge">⚠ Chững 3 buổi • Đổi nhịp/Tăng nhẹ</div>` : ''}
                     </td>
-                    <td><input class="wo-cell-input weight" value="${ex.curW || ''}" placeholder="${ex.prevW || '-'}" onchange="updateWorkoutCell(${gIdx},${eIdx},'curW',this.value)"/></td>
-                    <td><input class="wo-cell-input" value="${ex.s1 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s1',this.value)"/></td>
-                    <td><input class="wo-cell-input" value="${ex.s2 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s2',this.value)"/></td>
-                    <td><input class="wo-cell-input" value="${ex.s3 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s3',this.value)"/></td>
-                    <td><input class="wo-cell-input" value="${ex.s4 || ''}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s4',this.value)"/></td>
+                    <td><input class="wo-cell-input weight" value="${escapeHTML(ex.curW || '')}" placeholder="${escapeHTML(ex.prevW || '-')}" onchange="updateWorkoutCell(${gIdx},${eIdx},'curW',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${escapeHTML(ex.s1 || '')}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s1',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${escapeHTML(ex.s2 || '')}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s2',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${escapeHTML(ex.s3 || '')}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s3',this.value)"/></td>
+                    <td><input class="wo-cell-input" value="${escapeHTML(ex.s4 || '')}" placeholder="-" onchange="updateWorkoutCell(${gIdx},${eIdx},'s4',this.value)"/></td>
                     <td>
                       <button style="background:none; border:none; color:var(--muted); cursor:pointer; padding:2px;" onclick="deleteWorkoutExercise(${gIdx},${eIdx})">${ICON_X}</button>
                     </td>
@@ -1706,7 +1725,7 @@ if (appData.milestones.length === 0) {
     const exSel = document.getElementById('woCompareExSelect');
     const prevExVal = exSel.value;
     exSel.innerHTML = `<option value="">-- Chọn bài tập để so sánh --</option>` +
-      Array.from(exSet).map(name => `<option value="${name}" ${name === prevExVal ? 'selected' : ''}>${name}</option>`).join('');
+      Array.from(exSet).map(name => `<option value="${escapeHTML(name)}" ${name === prevExVal ? 'selected' : ''}>${escapeHTML(name)}</option>`).join('');
 
     const yrSel = document.getElementById('woFilterYearSelect');
     const prevYrVal = yrSel.value || 'ALL';
@@ -1728,7 +1747,7 @@ if (appData.milestones.length === 0) {
           <div class="log-row" style="flex-direction:column; align-items:stretch;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="flex:1; cursor:pointer;" onclick="toggleHistorySnapshot(${h.id})">
-                <strong style="color:var(--fire-bright);">${h.header}</strong>
+                <strong style="color:var(--fire-bright);">${escapeHTML(h.header)}</strong>
                 <span style="font-size:0.7rem; color:var(--muted); margin-left:6px;">${isOpen ? '▲ Thu gọn bảng' : '▼ Xem bảng'}</span>
               </div>
               <button class="filter-chip" style="padding:5px 7px;" onclick="deleteWorkoutHistory(${h.id})">${ICON_X}</button>
@@ -1739,7 +1758,7 @@ if (appData.milestones.length === 0) {
       }).join('');
   }
 
- /* ==================== SETTINGS & FIREBASE SYNC ==================== */
+  /* ==================== SETTINGS & FIREBASE SYNC (PATCH THEO TỪNG NHÁNH) ==================== */
   let isSyncing = false;
 
   function loadSettingsUI() {
@@ -1751,7 +1770,7 @@ if (appData.milestones.length === 0) {
 
   function saveSettings() {
     appData.settings.resetHour = Number(document.getElementById('cfgResetHour').value);
-    saveAndSync();
+    saveAndSync('settings');
     renderAll();
     alert('Đã lưu cài đặt thành công!');
   }
@@ -1761,7 +1780,7 @@ if (appData.milestones.length === 0) {
     if (url.endsWith('/')) url = url.slice(0, -1);
     appData.settings.firebaseUrl = url;
     appData.settings.userKey = document.getElementById('cfgUserKey').value.trim() || 'ngthien52';
-    saveAndSync();
+    saveAndSync('all');
   }
 
   function saveLocal() {
@@ -1769,7 +1788,7 @@ if (appData.milestones.length === 0) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
   }
 
-  async function saveAndSync() {
+  async function saveAndSync(branch = 'all') {
     saveLocal();
     const url = (appData.settings.firebaseUrl || '').trim().replace(/\/+$/, '');
     const key = (appData.settings.userKey || 'ngthien52').trim();
@@ -1778,11 +1797,25 @@ if (appData.milestones.length === 0) {
     const dot = document.getElementById('syncDot');
     isSyncing = true;
     try {
-      const cleanData = JSON.parse(JSON.stringify(appData));
+      let patchBody = { lastUpdated: appData.lastUpdated };
+
+      if (branch === 'days' || branch === 'all') {
+        patchBody.days = appData.days || {};
+      }
+      if (branch === 'milestones' || branch === 'all') {
+        patchBody.milestones = Array.isArray(appData.milestones) ? appData.milestones : [];
+      }
+      if (branch === 'workoutV2' || branch === 'all') {
+        patchBody.workoutV2 = appData.workoutV2;
+      }
+      if (branch === 'settings' || branch === 'all') {
+        patchBody.settings = appData.settings;
+      }
+
       const res = await fetch(`${url}/discipline_tracker/${key}.json`, {
-        method: 'PUT',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cleanData)
+        body: JSON.stringify(JSON.parse(JSON.stringify(patchBody)))
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       if (dot) dot.className = 'sync-dot ok';
@@ -1810,7 +1843,7 @@ if (appData.milestones.length === 0) {
         const remoteTime = Number(remote.lastUpdated) || 0;
         const localTime = Number(appData.lastUpdated) || 0;
 
-        if (!silent || remoteTime > localTime + 2000) {
+        if (!silent || remoteTime > localTime + 1500) {
           appData = {
             ...appData,
             ...remote,
@@ -1819,12 +1852,13 @@ if (appData.milestones.length === 0) {
             workoutV2: remote.workoutV2 || appData.workoutV2,
             settings: { ...appData.settings, ...(remote.settings || {}) }
           };
+          autoRolloverPendingGoals(getBioDateKey());
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
           loadSettingsUI();
           renderAll();
         }
       } else if (!silent) {
-        saveAndSync();
+        saveAndSync('all');
       }
     } catch (e) {
       if (dot) dot.className = 'sync-dot err';
@@ -1848,7 +1882,7 @@ if (appData.milestones.length === 0) {
         const parsed = JSON.parse(ev.target.result);
         if (parsed.days && parsed.settings) {
           appData = { ...appData, ...parsed };
-          saveAndSync();
+          saveAndSync('all');
           loadSettingsUI();
           renderAll();
           alert('Khôi phục dữ liệu thành công!');
@@ -1918,14 +1952,13 @@ if (appData.milestones.length === 0) {
 
     loadSettingsUI();
     restoreActiveWoTimer();
+    autoRolloverPendingGoals(todayKey);
     renderAll();
     if (appData.settings.firebaseUrl) {
       pullFromFirebase(true);
     }
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => {
-        regs.forEach(r => r.unregister());
-      });
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   })();
 </script>
