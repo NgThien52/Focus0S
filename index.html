@@ -1787,32 +1787,35 @@ if (appData.milestones.length === 0) {
     }
   }
 
-  async function pullFromFirebase() {
+  async function pullFromFirebase(silent = false) {
     const url = appData.settings.firebaseUrl;
     const key = appData.settings.userKey || 'ngthien52';
     if (!url) return;
 
     const dot = document.getElementById('syncDot');
     try {
-      const res = await fetch(`${url}/discipline_tracker/${key}.json`);
+      const res = await fetch(`${url}/discipline_tracker/${key}.json?t=${Date.now()}`);
       const remote = await res.json();
-     if (remote && remote.days) {
-        appData = {
-          ...appData,
-          ...remote,
-          milestones: Array.isArray(remote.milestones) ? remote.milestones : [],
-          settings: { ...appData.settings, ...(remote.settings || {}) }
-        };
-        autoRolloverPendingGoals(getBioDateKey());
-        saveLocal();
-        loadSettingsUI();
-        renderAll();
-        dot.className = 'sync-dot ok';
-      } else {
+      if (remote && remote.days) {
+        // Chỉ ghi đè nếu dữ liệu trên Firebase mới hơn dữ liệu hiện tại trên máy
+        if (!remote.lastUpdated || remote.lastUpdated > (appData.lastUpdated || 0)) {
+          appData = {
+            ...appData,
+            ...remote,
+            milestones: Array.isArray(remote.milestones) ? remote.milestones : [],
+            settings: { ...appData.settings, ...(remote.settings || {}) }
+          };
+          autoRolloverPendingGoals(getBioDateKey());
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          loadSettingsUI();
+          renderAll();
+        }
+        if (dot) dot.className = 'sync-dot ok';
+      } else if (!silent) {
         saveAndSync();
       }
     } catch (e) {
-      dot.className = 'sync-dot err';
+      if (dot) dot.className = 'sync-dot err';
     }
   }
 
@@ -1871,10 +1874,21 @@ if (appData.milestones.length === 0) {
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && woTimerState.running) {
-      syncWoTimerClock();
+    if (!document.hidden) {
+      if (woTimerState.running) syncWoTimerClock();
+      if (appData.settings.firebaseUrl) pullFromFirebase(true);
     }
   });
+
+  window.addEventListener('focus', () => {
+    if (appData.settings.firebaseUrl) pullFromFirebase(true);
+  });
+
+  setInterval(() => {
+    if (!document.hidden && appData.settings.firebaseUrl) {
+      pullFromFirebase(true);
+    }
+  }, 15000);
 
   (function init() {
     const saved = localStorage.getItem(STORAGE_KEY);
