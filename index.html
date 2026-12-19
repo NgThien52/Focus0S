@@ -1760,6 +1760,7 @@ if (appData.milestones.length === 0) {
     appData.settings.firebaseUrl = url;
     appData.settings.userKey = document.getElementById('cfgUserKey').value.trim() || 'ngthien52';
     saveAndSync();
+    startRealtimeSync();
   }
 
   function saveLocal() {
@@ -1787,6 +1788,58 @@ if (appData.milestones.length === 0) {
     }
   }
 
+ let firebaseStream = null;
+
+  function applyRemoteData(remote) {
+    if (!remote || typeof remote !== 'object') return;
+    if (!remote.lastUpdated || remote.lastUpdated > (appData.lastUpdated || 0)) {
+      appData = {
+        ...appData,
+        ...remote,
+        days: remote.days || {},
+        milestones: Array.isArray(remote.milestones) ? remote.milestones : [],
+        workoutV2: remote.workoutV2 || appData.workoutV2,
+        settings: { ...appData.settings, ...(remote.settings || {}) }
+      };
+      autoRolloverPendingGoals(getBioDateKey());
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      loadSettingsUI();
+      renderAll();
+    }
+  }
+
+  function startRealtimeSync() {
+    if (firebaseStream) {
+      firebaseStream.close();
+      firebaseStream = null;
+    }
+    const url = appData.settings.firebaseUrl;
+    const key = appData.settings.userKey || 'ngthien52';
+    if (!url || typeof EventSource === 'undefined') return;
+
+    const dot = document.getElementById('syncDot');
+    try {
+      firebaseStream = new EventSource(`${url}/discipline_tracker/${key}.json`);
+      firebaseStream.addEventListener('put', (e) => {
+        try {
+          const payload = JSON.parse(e.data);
+          if (payload && payload.path === '/' && payload.data) {
+            applyRemoteData(payload.data);
+          } else if (payload && payload.path !== '/') {
+            pullFromFirebase(true);
+          }
+          if (dot) dot.className = 'sync-dot ok';
+        } catch (err) {}
+      });
+      firebaseStream.addEventListener('patch', () => {
+        pullFromFirebase(true);
+      });
+      firebaseStream.onerror = () => {
+        if (dot) dot.className = 'sync-dot err';
+      };
+    } catch (e) {}
+  }
+
   async function pullFromFirebase(silent = false) {
     const url = appData.settings.firebaseUrl;
     const key = appData.settings.userKey || 'ngthien52';
@@ -1796,20 +1849,8 @@ if (appData.milestones.length === 0) {
     try {
       const res = await fetch(`${url}/discipline_tracker/${key}.json?t=${Date.now()}`);
       const remote = await res.json();
-      if (remote && remote.days) {
-        // Chỉ ghi đè nếu dữ liệu trên Firebase mới hơn dữ liệu hiện tại trên máy
-        if (!remote.lastUpdated || remote.lastUpdated > (appData.lastUpdated || 0)) {
-          appData = {
-            ...appData,
-            ...remote,
-            milestones: Array.isArray(remote.milestones) ? remote.milestones : [],
-            settings: { ...appData.settings, ...(remote.settings || {}) }
-          };
-          autoRolloverPendingGoals(getBioDateKey());
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-          loadSettingsUI();
-          renderAll();
-        }
+      if (remote && (remote.days || remote.milestones)) {
+        applyRemoteData(remote);
         if (dot) dot.className = 'sync-dot ok';
       } else if (!silent) {
         saveAndSync();
@@ -1910,6 +1951,7 @@ if (appData.milestones.length === 0) {
     renderAll();
     if (appData.settings.firebaseUrl) {
       pullFromFirebase();
+      startRealtimeSync();
     }
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
