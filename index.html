@@ -1740,6 +1740,8 @@ if (appData.milestones.length === 0) {
   }
 
  /* ==================== SETTINGS & FIREBASE SYNC ==================== */
+  let isSyncing = false;
+
   function loadSettingsUI() {
     const s = appData.settings;
     document.getElementById('cfgResetHour').value = s.resetHour ?? 5;
@@ -1774,6 +1776,7 @@ if (appData.milestones.length === 0) {
     if (!url) return;
 
     const dot = document.getElementById('syncDot');
+    isSyncing = true;
     try {
       const cleanData = JSON.parse(JSON.stringify(appData));
       const res = await fetch(`${url}/discipline_tracker/${key}.json`, {
@@ -1785,10 +1788,13 @@ if (appData.milestones.length === 0) {
       if (dot) dot.className = 'sync-dot ok';
     } catch (e) {
       if (dot) dot.className = 'sync-dot err';
+    } finally {
+      isSyncing = false;
     }
   }
 
   async function pullFromFirebase(silent = false) {
+    if (isSyncing) return;
     const url = (appData.settings.firebaseUrl || '').trim().replace(/\/+$/, '');
     const key = (appData.settings.userKey || 'ngthien52').trim();
     if (!url) return;
@@ -1804,8 +1810,7 @@ if (appData.milestones.length === 0) {
         const remoteTime = Number(remote.lastUpdated) || 0;
         const localTime = Number(appData.lastUpdated) || 0;
 
-        // Chỉ cập nhật khi bản trên cloud thực sự mới hơn hoặc khi người dùng chủ động bấm tải về
-        if (!silent || remoteTime > localTime) {
+        if (!silent || remoteTime > localTime + 2000) {
           appData = {
             ...appData,
             ...remote,
@@ -1918,7 +1923,9 @@ if (appData.milestones.length === 0) {
       pullFromFirebase(true);
     }
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister());
+      });
     }
   })();
 </script>
