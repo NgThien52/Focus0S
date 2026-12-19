@@ -846,31 +846,9 @@
     return day;
   }
 
-  function ensureMilestones() {
-    if (!Array.isArray(appData.milestones) || appData.milestones.length === 0) {
-      appData.milestones = [
-        {
-          id: 1,
-          title: 'IELTS 7.0 (Mục tiêu ra trường)',
-          deadline: '',
-          steps: [
-            { id: 101, text: 'Hoàn thiện nền tảng từ vựng & ngữ pháp', done: false },
-            { id: 102, text: 'Luyện trọn bộ Cambridge 16 - 17', done: false },
-            { id: 103, text: 'Luyện trọn bộ Cambridge 18 - 19 (đạt 7.0+)', done: false },
-            { id: 104, text: 'Thi chính thức đạt IELTS 7.0', done: false }
-          ]
-        },
-        {
-          id: 2,
-          title: 'Chứng chỉ MOS',
-          deadline: '',
-          steps: [
-            { id: 201, text: 'Hoàn thành bài tập thực hành MOS Word', done: false },
-            { id: 202, text: 'Hoàn thành bài tập thực hành MOS Excel', done: false },
-            { id: 203, text: 'Thi thử đạt trên 850 điểm & thi lấy bằng', done: false }
-          ]
-        }
-      ];
+ function ensureMilestones() {
+    if (!Array.isArray(appData.milestones)) {
+      appData.milestones = [];
     }
   }
 
@@ -1093,7 +1071,10 @@
     const container = document.getElementById('milestonesContainer');
     if (!container) return;
     ensureMilestones();
-
+if (appData.milestones.length === 0) {
+      container.innerHTML = `<div class="forge-card" style="text-align:center; color:var(--muted); font-size:0.82rem;">Chưa có mục tiêu dài hạn nào. Nhập tên mục tiêu và hạn chót ở trên để bắt đầu!</div>`;
+      return;
+    }
     container.innerHTML = appData.milestones.map(ms => {
       const total = ms.steps.length;
       const doneCnt = ms.steps.filter(s => s.done).length;
@@ -1815,8 +1796,13 @@
     try {
       const res = await fetch(`${url}/discipline_tracker/${key}.json`);
       const remote = await res.json();
-      if (remote && remote.days) {
-        appData = { ...appData, ...remote, settings: { ...appData.settings, ...(remote.settings || {}) } };
+     if (remote && remote.days) {
+        appData = {
+          ...appData,
+          ...remote,
+          milestones: Array.isArray(remote.milestones) ? remote.milestones : [],
+          settings: { ...appData.settings, ...(remote.settings || {}) }
+        };
         autoRolloverPendingGoals(getBioDateKey());
         saveLocal();
         loadSettingsUI();
