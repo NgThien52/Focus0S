@@ -1781,6 +1781,7 @@
     appData.settings.firebaseUrl = url;
     appData.settings.userKey = document.getElementById('cfgUserKey').value.trim() || 'ngthien52';
     saveAndSync('all');
+    watchRemoteTimestamp();
   }
 
   function saveLocal() {
@@ -1919,6 +1920,31 @@
     } catch (e) {}
   }
 
+  let lastUpdatedStream = null;
+
+  function watchRemoteTimestamp() {
+    if (lastUpdatedStream) {
+      lastUpdatedStream.close();
+      lastUpdatedStream = null;
+    }
+    const url = (appData.settings.firebaseUrl || '').trim().replace(/\/+$/, '');
+    const key = (appData.settings.userKey || 'ngthien52').trim();
+    if (!url || typeof EventSource === 'undefined') return;
+
+    try {
+      // Chỉ lắng nghe duy nhất con số lastUpdated (13 bytes), không lắng nghe cả cục dữ liệu
+      lastUpdatedStream = new EventSource(`${url}/discipline_tracker/${key}/lastUpdated.json`);
+      lastUpdatedStream.addEventListener('put', (e) => {
+        try {
+          const payload = JSON.parse(e.data);
+          const remoteTs = Number(payload?.data) || 0;
+          if (remoteTs > (Number(appData.lastUpdated) || 0) + 1500) {
+            pullFromFirebase(true);
+          }
+        } catch (err) {}
+      });
+    } catch (e) {}
+  }
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       if (woTimerState.running) syncWoTimerClock();
@@ -1956,6 +1982,7 @@
     renderAll();
     if (appData.settings.firebaseUrl) {
       pullFromFirebase(true);
+      watchRemoteTimestamp();
     }
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
